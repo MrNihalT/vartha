@@ -1,0 +1,254 @@
+{
+  "early_no_pause": {
+    "skip": 50,
+    "results": {
+      "ml_both": {
+        "word_errors": 35,
+        "reference_words": 100,
+        "character_errors": 114,
+        "reference_characters": 875,
+        "count": 10,
+        "last_two_codepoints": 7,
+        "wer": 0.35,
+        "cer": 0.13028571428571428
+      },
+      "ml_plus": {
+        "word_errors": 34,
+        "reference_words": 100,
+        "character_errors": 101,
+        "reference_characters": 875,
+        "count": 10,
+        "last_two_codepoints": 8,
+        "wer": 0.34,
+        "cer": 0.11542857142857142
+      },
+      "en_both": {
+        "word_errors": 7,
+        "reference_words": 157,
+        "character_errors": 11,
+        "reference_characters": 741,
+        "count": 10,
+        "wer": 0.044585987261146494,
+        "cer": 0.014844804318488529
+      },
+      "en_plus": {
+        "word_errors": 5,
+        "reference_words": 157,
+        "character_errors": 5,
+        "reference_characters": 741,
+        "count": 10,
+        "wer": 0.03184713375796178,
+        "cer": 0.006747638326585695
+      },
+      "pair_both": {
+        "word_errors": 58,
+        "reference_words": 257,
+        "character_errors": 242,
+        "reference_characters": 1616,
+        "count": 10,
+        "exact_join": 6,
+        "wer": 0.22568093385214008,
+        "cer": 0.14975247524752475
+      },
+      "pair_plus": {
+        "word_errors": 84,
+        "reference_words": 257,
+        "character_errors": 320,
+        "reference_characters": 1616,
+        "count": 10,
+        "exact_join": 5,
+        "wer": 0.32684824902723736,
+        "cer": 0.19801980198019803
+      }
+    }
+  },
+  "pause_before_anchor_fix": {
+    "skip": 60,
+    "results": {
+      "ml_both": {
+        "word_errors": 66,
+        "reference_words": 100,
+        "character_errors": 225,
+        "reference_characters": 834,
+        "count": 10,
+        "last_two_codepoints": 9,
+        "wer": 0.66,
+        "cer": 0.2697841726618705
+      },
+      "ml_plus": {
+        "word_errors": 54,
+        "reference_words": 100,
+        "character_errors": 154,
+        "reference_characters": 834,
+        "count": 10,
+        "last_two_codepoints": 9,
+        "wer": 0.54,
+        "cer": 0.18465227817745802
+      },
+      "en_both": {
+        "word_errors": 10,
+        "reference_words": 175,
+        "character_errors": 35,
+        "reference_characters": 789,
+        "count": 10,
+        "wer": 0.05714285714285714,
+        "cer": 0.044359949302915085
+      },
+      "en_plus": {
+        "word_errors": 10,
+        "reference_words": 175,
+        "character_errors": 35,
+        "reference_characters": 789,
+        "count": 10,
+        "wer": 0.05714285714285714,
+        "cer": 0.044359949302915085
+      },
+      "pair_both": {
+        "word_errors": 81,
+        "reference_words": 275,
+        "character_errors": 301,
+        "reference_characters": 1623,
+        "count": 10,
+        "exact_join": 5,
+        "wer": 0.29454545454545455,
+        "cer": 0.18545902649414664
+      },
+      "pair_plus": {
+        "word_errors": 68,
+        "reference_words": 275,
+        "character_errors": 234,
+        "reference_characters": 1623,
+        "count": 10,
+        "exact_join": 6,
+        "wer": 0.24727272727272728,
+        "cer": 0.14417744916820702
+      }
+    }
+  },
+  "intermediate_before_english_fix": {
+    "skip": 70,
+    "results": {
+      "ml_both": {
+        "word_errors": 53,
+        "reference_words": 92,
+        "character_errors": 209,
+        "reference_characters": 796,
+        "count": 10,
+        "last_two_codepoints": 9,
+        "wer": 0.5760869565217391,
+        "cer": 0.26256281407035176
+      },
+      "ml_plus": {
+        "word_errors": 37,
+        "reference_words": 92,
+        "character_errors": 108,
+        "reference_characters": 796,
+        "count": 10,
+        "last_two_codepoints": 10,
+        "wer": 0.40217391304347827,
+        "cer": 0.135678391959799
+      },
+      "en_both": {
+        "word_errors": 14,
+        "reference_words": 164,
+        "character_errors": 38,
+        "reference_characters": 800,
+        "count": 10,
+        "wer": 0.08536585365853659,
+        "cer": 0.0475
+      },
+      "en_plus": {
+        "word_errors": 15,
+        "reference_words": 164,
+        "character_errors": 38,
+        "reference_characters": 800,
+        "count": 10,
+        "wer": 0.09146341463414634,
+        "cer": 0.0475
+      },
+      "pair_both": {
+        "word_errors": 78,
+        "reference_words": 256,
+        "character_errors": 276,
+        "reference_characters": 1596,
+        "count": 10,
+        "exact_join": 6,
+        "wer": 0.3046875,
+        "cer": 0.17293233082706766
+      },
+      "pair_plus": {
+        "word_errors": 64,
+        "reference_words": 256,
+        "character_errors": 201,
+        "reference_characters": 1596,
+        "count": 10,
+        "exact_join": 6,
+        "wer": 0.25,
+        "cer": 0.12593984962406016
+      }
+    }
+  },
+  "final": {
+    "skip": 80,
+    "results": {
+      "ml_both": {
+        "word_errors": 49,
+        "reference_words": 102,
+        "character_errors": 193,
+        "reference_characters": 900,
+        "count": 10,
+        "last_two_codepoints": 10,
+        "wer": 0.4803921568627451,
+        "cer": 0.21444444444444444
+      },
+      "ml_plus": {
+        "word_errors": 48,
+        "reference_words": 102,
+        "character_errors": 191,
+        "reference_characters": 900,
+        "count": 10,
+        "last_two_codepoints": 10,
+        "wer": 0.47058823529411764,
+        "cer": 0.21222222222222223
+      },
+      "en_both": {
+        "word_errors": 15,
+        "reference_words": 171,
+        "character_errors": 33,
+        "reference_characters": 721,
+        "count": 10,
+        "wer": 0.08771929824561403,
+        "cer": 0.04576976421636616
+      },
+      "en_plus": {
+        "word_errors": 15,
+        "reference_words": 171,
+        "character_errors": 33,
+        "reference_characters": 721,
+        "count": 10,
+        "wer": 0.08771929824561403,
+        "cer": 0.04576976421636616
+      },
+      "pair_both": {
+        "word_errors": 80,
+        "reference_words": 273,
+        "character_errors": 317,
+        "reference_characters": 1621,
+        "count": 10,
+        "exact_join": 5,
+        "wer": 0.29304029304029305,
+        "cer": 0.19555829734731647
+      },
+      "pair_plus": {
+        "word_errors": 73,
+        "reference_words": 273,
+        "character_errors": 265,
+        "reference_characters": 1621,
+        "count": 10,
+        "exact_join": 4,
+        "wer": 0.2673992673992674,
+        "cer": 0.1634793337446021
+      }
+    }
+  }
+}

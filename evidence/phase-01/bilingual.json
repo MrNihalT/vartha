@@ -1,0 +1,392 @@
+{
+  "date_ist": "2026-12-27",
+  "device": "Apple M5 arm64 16GB",
+  "offline": "sandbox-exec (version 1)(allow default)(deny network*)",
+  "method": "See docs/bilingual.md. Each offset selects the next 10 eligible FLEURS test rows per language. Keys ending _ml use Gama ml-IN, _both use combined mode. Times on private samples include concurrent evaluation activity. No reference scores on private samples.",
+  "final_offset40": {
+    "ml_ml": {
+      "count": 10,
+      "wer": 0.43617021276595747,
+      "cer": 0.2238219895287958
+    },
+    "ml_both": {
+      "count": 10,
+      "wer": 0.6595744680851063,
+      "cer": 0.36649214659685864
+    },
+    "ml_indic": {
+      "count": 10,
+      "wer": 0.4787234042553192,
+      "cer": 0.12172774869109948
+    },
+    "en_ml": {
+      "count": 10,
+      "wer": 0.16265060240963855,
+      "cer": 0.11378002528445007
+    },
+    "en_both": {
+      "count": 10,
+      "wer": 0.060240963855421686,
+      "cer": 0.0493046776232617
+    },
+    "en_parakeet": {
+      "count": 10,
+      "wer": 0.05421686746987952,
+      "cer": 0.03413400758533502
+    },
+    "pair_ml": {
+      "count": 10,
+      "wer": 0.46923076923076923,
+      "cer": 0.34790996784565914
+    },
+    "pair_both": {
+      "count": 10,
+      "wer": 0.3038461538461538,
+      "cer": 0.23408360128617364
+    },
+    "pair_manglish": {
+      "count": 10,
+      "wer": 0.46923076923076923,
+      "cer": 0.3016077170418006
+    }
+  },
+  "private_sample_metrics": {
+    "rows": [
+      {
+        "sample": 1,
+        "mode": "both",
+        "wall": 8.008300500001496,
+        "chunks": 7,
+        "ml": 267,
+        "latin": 30,
+        "words": 51,
+        "unique": 47,
+        "empty": 0
+      },
+      {
+        "sample": 1,
+        "mode": "gama",
+        "wall": 2.394141832999594,
+        "chunks": 7,
+        "ml": 232,
+        "latin": 38,
+        "words": 47,
+        "unique": 41,
+        "empty": 0
+      },
+      {
+        "sample": 1,
+        "mode": "indic",
+        "wall": 1.1352333329996327,
+        "chunks": 7,
+        "ml": 299,
+        "latin": 0,
+        "words": 50,
+        "unique": 47,
+        "empty": 0
+      },
+      {
+        "sample": 2,
+        "mode": "both",
+        "wall": 1.644278874999145,
+        "chunks": 3,
+        "ml": 0,
+        "latin": 65,
+        "words": 15,
+        "unique": 13,
+        "empty": 0
+      },
+      {
+        "sample": 2,
+        "mode": "gama",
+        "wall": 0.9963874160021078,
+        "chunks": 3,
+        "ml": 25,
+        "latin": 22,
+        "words": 9,
+        "unique": 9,
+        "empty": 0
+      },
+      {
+        "sample": 2,
+        "mode": "parakeet",
+        "wall": 0.43131466600243584,
+        "chunks": 3,
+        "ml": 0,
+        "latin": 65,
+        "words": 15,
+        "unique": 13,
+        "empty": 0
+      },
+      {
+        "sample": 3,
+        "mode": "both",
+        "wall": 6.331827375001012,
+        "chunks": 10,
+        "ml": 334,
+        "latin": 18,
+        "words": 59,
+        "unique": 48,
+        "empty": 0
+      },
+      {
+        "sample": 3,
+        "mode": "gama",
+        "wall": 4.426592208001239,
+        "chunks": 10,
+        "ml": 361,
+        "latin": 24,
+        "words": 55,
+        "unique": 49,
+        "empty": 0
+      },
+      {
+        "sample": 3,
+        "mode": "indic",
+        "wall": 1.569801000001462,
+        "chunks": 10,
+        "ml": 339,
+        "latin": 0,
+        "words": 54,
+        "unique": 46,
+        "empty": 0
+      }
+    ],
+    "peak_bytes": 3913744384
+  },
+  "development_only": {
+    "offset0_first": {
+      "ml_ml": {
+        "count": 10,
+        "wer": 0.5357142857142857,
+        "cer": 0.17676143386897405
+      },
+      "ml_both": {
+        "count": 10,
+        "wer": 0.6190476190476191,
+        "cer": 0.17799752781211373
+      },
+      "ml_indic": {
+        "count": 10,
+        "wer": 0.5238095238095238,
+        "cer": 0.07911001236093942
+      },
+      "en_ml": {
+        "count": 10,
+        "wer": 0.2710843373493976,
+        "cer": 0.1513647642679901
+      },
+      "en_both": {
+        "count": 10,
+        "wer": 0.03614457831325301,
+        "cer": 0.022332506203473945
+      },
+      "en_parakeet": {
+        "count": 10,
+        "wer": 0.03614457831325301,
+        "cer": 0.022332506203473945
+      },
+      "pair_ml": {
+        "count": 10,
+        "wer": 0.472,
+        "cer": 0.2891640866873065
+      },
+      "pair_both": {
+        "count": 10,
+        "wer": 0.444,
+        "cer": 0.2823529411764706
+      }
+    },
+    "offset0_pause": {
+      "ml_ml": {
+        "count": 10,
+        "wer": 0.5357142857142857,
+        "cer": 0.17676143386897405
+      },
+      "ml_both": {
+        "count": 10,
+        "wer": 0.6547619047619048,
+        "cer": 0.17058096415327564
+      },
+      "ml_indic": {
+        "count": 10,
+        "wer": 0.5238095238095238,
+        "cer": 0.07911001236093942
+      },
+      "en_ml": {
+        "count": 10,
+        "wer": 0.2710843373493976,
+        "cer": 0.1513647642679901
+      },
+      "en_both": {
+        "count": 10,
+        "wer": 0.1927710843373494,
+        "cer": 0.1513647642679901
+      },
+      "en_parakeet": {
+        "count": 10,
+        "wer": 0.03614457831325301,
+        "cer": 0.022332506203473945
+      },
+      "pair_ml": {
+        "count": 10,
+        "wer": 0.472,
+        "cer": 0.2891640866873065
+      },
+      "pair_both": {
+        "count": 10,
+        "wer": 0.308,
+        "cer": 0.12693498452012383
+      }
+    },
+    "offset10": {
+      "ml_ml": {
+        "count": 10,
+        "wer": 0.3888888888888889,
+        "cer": 0.17205692108667528
+      },
+      "ml_both": {
+        "count": 10,
+        "wer": 0.4222222222222222,
+        "cer": 0.1448900388098318
+      },
+      "ml_indic": {
+        "count": 10,
+        "wer": 0.4222222222222222,
+        "cer": 0.07115135834411385
+      },
+      "en_ml": {
+        "count": 10,
+        "wer": 0.1270718232044199,
+        "cer": 0.08956916099773243
+      },
+      "en_both": {
+        "count": 10,
+        "wer": 0.19889502762430938,
+        "cer": 0.1836734693877551
+      },
+      "en_parakeet": {
+        "count": 10,
+        "wer": 0.03314917127071823,
+        "cer": 0.015873015873015872
+      },
+      "pair_ml": {
+        "count": 10,
+        "wer": 0.3985239852398524,
+        "cer": 0.27492447129909364
+      },
+      "pair_both": {
+        "count": 10,
+        "wer": 0.30996309963099633,
+        "cer": 0.21450151057401812
+      }
+    },
+    "offset10_manglish": {
+      "count": 10,
+      "wer": 0.44649446494464945,
+      "cer": 0.2580060422960725
+    },
+    "offset20": {
+      "ml_ml": {
+        "count": 10,
+        "wer": 0.3888888888888889,
+        "cer": 0.2018970189701897
+      },
+      "ml_both": {
+        "count": 10,
+        "wer": 0.6444444444444445,
+        "cer": 0.35365853658536583
+      },
+      "ml_indic": {
+        "count": 10,
+        "wer": 0.45555555555555555,
+        "cer": 0.08807588075880758
+      },
+      "en_ml": {
+        "count": 10,
+        "wer": 0.08287292817679558,
+        "cer": 0.040525739320920046
+      },
+      "en_both": {
+        "count": 10,
+        "wer": 0.12154696132596685,
+        "cer": 0.07338444687842278
+      },
+      "en_parakeet": {
+        "count": 10,
+        "wer": 0.049723756906077346,
+        "cer": 0.014238773274917854
+      },
+      "pair_ml": {
+        "count": 10,
+        "wer": 0.39114391143911437,
+        "cer": 0.28770442156268927
+      },
+      "pair_both": {
+        "count": 10,
+        "wer": 0.3800738007380074,
+        "cer": 0.2652937613567535
+      },
+      "pair_manglish": {
+        "count": 10,
+        "wer": 0.4612546125461255,
+        "cer": 0.3010296789824349
+      }
+    },
+    "offset30": {
+      "ml_ml": {
+        "count": 10,
+        "wer": 0.375,
+        "cer": 0.13503649635036497
+      },
+      "ml_both": {
+        "count": 10,
+        "wer": 0.4431818181818182,
+        "cer": 0.21532846715328466
+      },
+      "ml_indic": {
+        "count": 10,
+        "wer": 0.3409090909090909,
+        "cer": 0.057177615571776155
+      },
+      "en_ml": {
+        "count": 10,
+        "wer": 0.1320754716981132,
+        "cer": 0.07073509015256588
+      },
+      "en_both": {
+        "count": 10,
+        "wer": 0.10062893081761007,
+        "cer": 0.08183079056865465
+      },
+      "en_parakeet": {
+        "count": 10,
+        "wer": 0.012578616352201259,
+        "cer": 0.013869625520110958
+      },
+      "pair_ml": {
+        "count": 10,
+        "wer": 0.43724696356275305,
+        "cer": 0.3020090732339598
+      },
+      "pair_both": {
+        "count": 10,
+        "wer": 0.3157894736842105,
+        "cer": 0.21646143875567078
+      },
+      "pair_manglish": {
+        "count": 10,
+        "wer": 0.582995951417004,
+        "cer": 0.41607258587167856
+      }
+    }
+  },
+  "hashes": {
+    "fleurs-ml_in.parquet": "8b609c11b4ac862f6376a4b4887d59a75791fbc5cffc5bcf3431edb56ced5bf5",
+    "fleurs-en_us.parquet": "6428a4d04d3aac29e16b45e039bb1470a8bd7aa334cf92f7984c9c520d1f234d",
+    "server.py": "b5dde9c17c79bc9f9d0e32067e7b1d6690851c39896d95997273ef1a957a1a8d",
+    "gama.py": "2ea59795a98721ecf607786afadb307a910d655295909449cc066e02e52bdcde",
+    "check_languages.py": "c580fd54dbc804a8ff3e6a92cb024bd42632c41de412913ab480856fac2b4336",
+    "bilingual.py": "45f39085bb9c86e1f79bba4f5cd7e93961db795266145ddb75ffc4d7a0386974"
+  }
+}

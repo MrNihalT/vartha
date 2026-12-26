@@ -21,8 +21,14 @@ pub fn model_spec(id: &str) -> Result<ModelSpec> {
         .ok_or("invalid bundled model registry")?;
     let entry = models
         .iter()
+        .chain(
+            registry["experimental_models"]
+                .as_array()
+                .into_iter()
+                .flatten(),
+        )
         .find(|model| model["id"].as_str() == Some(id))
-        .ok_or("unknown model ID; use small or large-v3-turbo-q5_0")?;
+        .ok_or("unknown model ID; see --help")?;
     Ok(ModelSpec {
         id: id.into(),
         size_bytes: entry["size_bytes"].as_u64().ok_or("invalid model size")?,

@@ -1,0 +1,417 @@
+{
+  "timestamp": "2026-12-27T01:13:24.289853+05:30",
+  "source": "pair/pcm.json sample 1 verified PCM hash",
+  "settings": "pair/probe.cpp ml greedy, CPU 4 threads, no translation, temperature 0, no fallback. windows uses consecutive 10s slices. plain uses separate build. text sets no_timestamps=true. prompt sets initial_prompt to മലയാളം. including final dot. Each change isolated. Bounds centiseconds relative to slice. ml counts U+0D00–U+0D7F after replacement decoding. words counts whitespace tokens.",
+  "commands": [
+    "cmake -S .cache/cargo/registry/src/*/whisper-rs-sys-0.15.0/whisper.cpp -B target/ml-check -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_METAL=OFF -DGGML_ACCELERATE=OFF -DGGML_BLAS=OFF -DGGML_NATIVE=ON -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_EXAMPLES=OFF -DFETCHCONTENT_FULLY_DISCONNECTED=ON",
+    "cmake --build target/ml-check --target whisper -j 4",
+    "clang++ -std=c++17 -O2 -I target/cpu/release/build/whisper-rs-sys-*/out/include evidence/phase-01/pair/probe.cpp -L target/ml-check/src -L target/ml-check/ggml/src -lwhisper -lggml -lggml-cpu -lggml-base -o target/ml-check/probe",
+    "clang++ -std=c++17 -O2 -Wall -Wextra -Werror -I target/cpu/release/build/whisper-rs-sys-*/out/include target/ml-check/text.cpp -L target/cpu/release/build/whisper-rs-sys-*/out/lib -lwhisper -lggml -lggml-cpu -lggml-blas -lggml-base -framework Accelerate -o target/ml-check/text",
+    "clang++ -std=c++17 -O2 -Wall -Wextra -Werror -I target/cpu/release/build/whisper-rs-sys-*/out/include target/ml-check/prompt.cpp -L target/cpu/release/build/whisper-rs-sys-*/out/lib -lwhisper -lggml -lggml-cpu -lggml-blas -lggml-base -framework Accelerate -o target/ml-check/prompt",
+    "python3 private/phase-01/ml-check/test.py windows",
+    "python3 private/phase-01/ml-check/test.py plain",
+    "python3 private/phase-01/ml-check/test.py text",
+    "python3 private/phase-01/ml-check/prompt.py prompt"
+  ],
+  "command_exits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "results": [
+    {
+      "case": "plain",
+      "start": 0,
+      "model": "large-v3-turbo-q5_0",
+      "version": "1.8.3",
+      "lang": 37,
+      "exit": 0,
+      "seconds": 29.8535,
+      "ml": 0,
+      "distinct_ml": 0,
+      "invalid": false,
+      "words": 100,
+      "unique": 26,
+      "bounds_cs": [
+        [
+          0,
+          200
+        ],
+        [
+          200,
+          300
+        ],
+        [
+          300,
+          500
+        ],
+        [
+          500,
+          700
+        ],
+        [
+          700,
+          900
+        ],
+        [
+          900,
+          1000
+        ],
+        [
+          1000,
+          1300
+        ],
+        [
+          1300,
+          1500
+        ],
+        [
+          1500,
+          1700
+        ],
+        [
+          1700,
+          1800
+        ],
+        [
+          1800,
+          1900
+        ],
+        [
+          1900,
+          2000
+        ],
+        [
+          2000,
+          2100
+        ],
+        [
+          2100,
+          2200
+        ],
+        [
+          2200,
+          2300
+        ],
+        [
+          2300,
+          2500
+        ],
+        [
+          2500,
+          2600
+        ],
+        [
+          2600,
+          2800
+        ],
+        [
+          2800,
+          2900
+        ],
+        [
+          2900,
+          2986
+        ]
+      ]
+    },
+    {
+      "case": "plain",
+      "start": 0,
+      "model": "small",
+      "version": "1.8.3",
+      "lang": 37,
+      "exit": 0,
+      "seconds": 29.8535,
+      "ml": 0,
+      "distinct_ml": 0,
+      "invalid": true,
+      "words": 72,
+      "unique": 40,
+      "bounds_cs": [
+        [
+          0,
+          200
+        ],
+        [
+          200,
+          300
+        ],
+        [
+          300,
+          500
+        ],
+        [
+          500,
+          700
+        ],
+        [
+          700,
+          900
+        ],
+        [
+          900,
+          1500
+        ],
+        [
+          1500,
+          1700
+        ],
+        [
+          1700,
+          1900
+        ],
+        [
+          1900,
+          2000
+        ],
+        [
+          2000,
+          2100
+        ],
+        [
+          2100,
+          2200
+        ],
+        [
+          2200,
+          2300
+        ],
+        [
+          2300,
+          2400
+        ],
+        [
+          2400,
+          2500
+        ],
+        [
+          2500,
+          2600
+        ],
+        [
+          2600,
+          2900
+        ],
+        [
+          2900,
+          5900
+        ]
+      ]
+    },
+    {
+      "case": "prompt",
+      "start": 0,
+      "model": "large-v3-turbo-q5_0",
+      "version": "1.8.3",
+      "lang": 37,
+      "exit": 0,
+      "seconds": 29.8535,
+      "ml": 0,
+      "distinct_ml": 0,
+      "invalid": false,
+      "words": 1,
+      "unique": 1,
+      "bounds_cs": [
+        [
+          0,
+          2998
+        ]
+      ]
+    },
+    {
+      "case": "prompt",
+      "start": 0,
+      "model": "small",
+      "version": "1.8.3",
+      "lang": 37,
+      "exit": 0,
+      "seconds": 29.8535,
+      "ml": 109,
+      "distinct_ml": 5,
+      "invalid": false,
+      "words": 1,
+      "unique": 1,
+      "bounds_cs": [
+        [
+          0,
+          3000
+        ]
+      ]
+    },
+    {
+      "case": "text",
+      "start": 0,
+      "model": "large-v3-turbo-q5_0",
+      "version": "1.8.3",
+      "lang": 37,
+      "exit": 0,
+      "seconds": 29.8535,
+      "ml": 0,
+      "distinct_ml": 0,
+      "invalid": false,
+      "words": 79,
+      "unique": 18,
+      "bounds_cs": [
+        [
+          -100730,
+          3000
+        ]
+      ]
+    },
+    {
+      "case": "text",
+      "start": 0,
+      "model": "small",
+      "version": "1.8.3",
+      "lang": 37,
+      "exit": 0,
+      "seconds": 29.8535,
+      "ml": 0,
+      "distinct_ml": 0,
+      "invalid": false,
+      "words": 69,
+      "unique": 42,
+      "bounds_cs": [
+        [
+          -100728,
+          3000
+        ]
+      ]
+    },
+    {
+      "case": "windows",
+      "start": 0,
+      "model": "large-v3-turbo-q5_0",
+      "version": "1.8.3",
+      "lang": 37,
+      "exit": 0,
+      "seconds": 10.0,
+      "ml": 109,
+      "distinct_ml": 3,
+      "invalid": false,
+      "words": 1,
+      "unique": 1,
+      "bounds_cs": [
+        [
+          0,
+          3000
+        ]
+      ]
+    },
+    {
+      "case": "windows",
+      "start": 0,
+      "model": "small",
+      "version": "1.8.3",
+      "lang": 37,
+      "exit": 0,
+      "seconds": 10.0,
+      "ml": 0,
+      "distinct_ml": 0,
+      "invalid": true,
+      "words": 55,
+      "unique": 2,
+      "bounds_cs": [
+        [
+          0,
+          3000
+        ]
+      ]
+    },
+    {
+      "case": "windows",
+      "start": 10,
+      "model": "large-v3-turbo-q5_0",
+      "version": "1.8.3",
+      "lang": 37,
+      "exit": 0,
+      "seconds": 10.0,
+      "ml": 109,
+      "distinct_ml": 2,
+      "invalid": false,
+      "words": 1,
+      "unique": 1,
+      "bounds_cs": [
+        [
+          0,
+          3000
+        ]
+      ]
+    },
+    {
+      "case": "windows",
+      "start": 10,
+      "model": "small",
+      "version": "1.8.3",
+      "lang": 37,
+      "exit": 0,
+      "seconds": 10.0,
+      "ml": 0,
+      "distinct_ml": 0,
+      "invalid": true,
+      "words": 55,
+      "unique": 2,
+      "bounds_cs": [
+        [
+          0,
+          3000
+        ]
+      ]
+    },
+    {
+      "case": "windows",
+      "start": 20,
+      "model": "large-v3-turbo-q5_0",
+      "version": "1.8.3",
+      "lang": 37,
+      "exit": 0,
+      "seconds": 9.8535,
+      "ml": 71,
+      "distinct_ml": 1,
+      "invalid": false,
+      "words": 6,
+      "unique": 6,
+      "bounds_cs": [
+        [
+          0,
+          3000
+        ]
+      ]
+    },
+    {
+      "case": "windows",
+      "start": 20,
+      "model": "small",
+      "version": "1.8.3",
+      "lang": 37,
+      "exit": 0,
+      "seconds": 9.8535,
+      "ml": 0,
+      "distinct_ml": 0,
+      "invalid": false,
+      "words": 24,
+      "unique": 19,
+      "bounds_cs": [
+        [
+          0,
+          300
+        ],
+        [
+          300,
+          500
+        ],
+        [
+          500,
+          900
+        ]
+      ]
+    }
+  ]
+}

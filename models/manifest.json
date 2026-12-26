@@ -14,8 +14,7 @@
       "size_bytes": 487601967,
       "sha256": "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b",
       "metadata_source": "https://huggingface.co/ggerganov/whisper.cpp/raw/main/ggml-small.bin",
-      "download_url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small.bin",
-      "local_status": "NOT_PROVISIONED"
+      "download_url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small.bin"
     },
     {
       "id": "large-v3-turbo-q5_0",
@@ -25,13 +24,29 @@
       "size_bytes": 574041195,
       "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
       "metadata_source": "https://huggingface.co/ggerganov/whisper.cpp/raw/main/ggml-large-v3-turbo-q5_0.bin",
-      "download_url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo-q5_0.bin",
-      "local_status": "NOT_PROVISIONED"
+      "download_url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo-q5_0.bin"
     }
   ],
   "limitations": [
-    "Expected sizes and SHA-256 are upstream pointer metadata, not hashes of downloaded local files.",
-    "No weights downloaded and no integration, speed or accuracy result exists yet.",
-    "Keep weights ignored. Preserve licenses/notices with later distributions."
+    "Local verification and diagnostic results in evidence/phase-01/. Availability depends on local files.",
+    "Experimental candidates are separate from the original benchmark pair.",
+    "Keep weights ignored. Verify licenses and notices before distribution."
+  ],
+  "experimental_models": [
+    {
+      "id": "small-manglish",
+      "name": "Whisper Small Manglish",
+      "file": "ggml-small-manglish.bin",
+      "representation": "GGML F16",
+      "size_bytes": 487601967,
+      "sha256": "a2e419f699acc82fd7cdc42a1779221ad08f1495bd65837c21d647b18ecf9eb3",
+      "repository": "jona276/whisper-small-manglish",
+      "revision": "9a5c02b69f9b53ca2c348e55ab0fa5232d18da62",
+      "source_url": "https://huggingface.co/jona276/whisper-small-manglish/resolve/9a5c02b69f9b53ca2c348e55ab0fa5232d18da62/model.safetensors",
+      "source_bytes": 966995080,
+      "source_sha256": "4bb0d5be7534f72d09866f798f9bfd4d51085954b41be70badde98458e966de8",
+      "license_metadata": "Apache-2.0",
+      "conversion": "scripts/convert_manglish.py"
+    }
   ]
 }

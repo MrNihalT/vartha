@@ -10,7 +10,7 @@ use vartha_asr::{
     domain::{Backend, DecodeOptions, Language},
 };
 
-const USAGE: &str = "vartha-asr --model small|large-v3-turbo-q5_0 --model-path FILE --audio PCM16_WAV [--backend cpu|metal] [--language auto|en|ml] [--threads 4]";
+const USAGE: &str = "vartha-asr --model small|large-v3-turbo-q5_0|small-manglish --model-path FILE --audio PCM16_WAV [--backend cpu|metal] [--language auto|en|ml] [--threads 4] [--timing native|windows]";
 
 fn main() {
     if let Err(error) = run() {
@@ -34,6 +34,7 @@ fn run() -> vartha_asr::Result<()> {
             "--backend",
             "--language",
             "--threads",
+            "--timing",
         ]
         .contains(&key.as_str())
         {
@@ -64,6 +65,43 @@ fn run() -> vartha_asr::Result<()> {
     let verification_ms = total.elapsed().as_secs_f64() * 1000.0;
     let audio = AudioBuffer::read_wav(audio_path)?;
     let engine = WhisperEngine::load(&model, backend)?;
+    let timing = values.get("--timing").map_or("native", String::as_str);
+    if timing == "windows" {
+        let result = engine.transcribe_windows(&audio, options)?;
+        let windows = result.windows;
+        let retries: Vec<_> = result
+            .retries
+            .iter()
+            .map(|w| {
+                json!({
+                    "start_ms": w.start_ms, "end_ms": w.end_ms, "invalid_utf8_hex": w.invalid_bytes
+                })
+            })
+            .collect();
+        let rows: Vec<_> = windows
+            .iter()
+            .map(|w| {
+                json!({
+                    "start_ms": w.start_ms, "end_ms": w.end_ms, "language": w.language,
+                    "text": w.text, "invalid_utf8_hex": w.invalid_bytes
+                })
+            })
+            .collect();
+        let output = json!({
+            "schema_version": 2, "retried_windows": retries, "timing": "input_windows_only", "windows": rows,
+            "model_id": model.spec.id, "model_sha256": model.spec.sha256,
+            "native_engine_version": WHISPER_CPP_VERSION, "language_mode": language_text,
+            "audio_duration_ms": audio.duration_ms, "translate": false,
+            "transcript_review_required": true,
+            "transcript_had_invalid_utf8": windows.iter().any(|w| w.invalid_bytes.is_some()),
+            "total_seconds": total.elapsed().as_secs_f64()
+        });
+        serde_json::to_writer_pretty(io::stdout().lock(), &output)?;
+        return Ok(());
+    }
+    if timing != "native" {
+        return Err("timing must be native or windows".into());
+    }
     let result = engine.transcribe(&audio, options)?;
     let segments: Vec<_> = result.segments.iter().enumerate().map(|(id, segment)| json!({
         "id": id, "start_ms": segment.start_ms, "end_ms": segment.end_ms,

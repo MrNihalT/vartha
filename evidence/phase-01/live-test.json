@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-27T01:44:23.699190+05:30",
+  "source": "https://huggingface.co/akm9191/sherpa-onnx-indicconformer-ml-int8",
+  "sha256": {
+    "model.int8.onnx": "390b8f9e7092324d9da586829114db62f792e917d59e86e57771f058ff0d6733",
+    "tokens.txt": "6b025c3055708763a952d21b73556ed02c9abd88cc706ff42e3cb94a984bdb88"
+  },
+  "backend": "sherpa-onnx 2.0.4 CPU 4 threads",
+  "offline": "sandbox-exec deny network*, TCP loopback EPERM. Fixed 5 s blocks, warmed recognizer excluding initialization. No reference. Whitespace counts only.",
+  "measurements": [
+    {
+      "sample": 1,
+      "seconds": 29.8535,
+      "wall": 0.804369625,
+      "chunks": 6,
+      "ml": 293,
+      "words": 50,
+      "distinct": 47
+    },
+    {
+      "sample": 3,
+      "seconds": 42.4533125,
+      "wall": 1.128700542,
+      "chunks": 9,
+      "ml": 343,
+      "words": 56,
+      "distinct": 47
+    }
+  ],
+  "browser": "Chrome headless with fake media, local loopback service. Consent block, keyless sample rejection, live, stop, matched sample times, playback, rerun, clear, WAV import, English decoding and 380px width passed. Actual microphone and human accuracy unverified."
+}

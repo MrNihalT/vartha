@@ -1,0 +1,146 @@
+{
+  "exploratory": {
+    "skip": 90,
+    "results": {
+      "ml_both": {
+        "word_errors": 44,
+        "reference_words": 88,
+        "character_errors": 175,
+        "reference_characters": 736,
+        "count": 10,
+        "last_two_codepoints": 8,
+        "wer": 0.5,
+        "cer": 0.23777173913043478
+      },
+      "ml_review": {
+        "word_errors": 43,
+        "reference_words": 88,
+        "character_errors": 173,
+        "reference_characters": 736,
+        "count": 10,
+        "changed": 1,
+        "better": 1,
+        "worse": 0,
+        "last_two_codepoints": 8,
+        "wer": 0.48863636363636365,
+        "cer": 0.23505434782608695
+      },
+      "en_both": {
+        "word_errors": 13,
+        "reference_words": 174,
+        "character_errors": 41,
+        "reference_characters": 848,
+        "count": 10,
+        "wer": 0.07471264367816093,
+        "cer": 0.04834905660377359
+      },
+      "en_review": {
+        "word_errors": 12,
+        "reference_words": 174,
+        "character_errors": 39,
+        "reference_characters": 848,
+        "count": 10,
+        "changed": 1,
+        "better": 1,
+        "worse": 0,
+        "wer": 0.06896551724137931,
+        "cer": 0.045990566037735846
+      },
+      "pair_both": {
+        "word_errors": 68,
+        "reference_words": 262,
+        "character_errors": 352,
+        "reference_characters": 1584,
+        "count": 10,
+        "exact_join": 6,
+        "wer": 0.2595419847328244,
+        "cer": 0.2222222222222222
+      },
+      "pair_review": {
+        "word_errors": 67,
+        "reference_words": 262,
+        "character_errors": 350,
+        "reference_characters": 1584,
+        "count": 10,
+        "changed": 1,
+        "better": 1,
+        "worse": 0,
+        "exact_join": 6,
+        "wer": 0.25572519083969464,
+        "cer": 0.22095959595959597
+      }
+    }
+  },
+  "final": {
+    "skip": 100,
+    "results": {
+      "ml_both": {
+        "word_errors": 45,
+        "reference_words": 89,
+        "character_errors": 174,
+        "reference_characters": 756,
+        "count": 10,
+        "last_two_codepoints": 9,
+        "wer": 0.5056179775280899,
+        "cer": 0.23015873015873015
+      },
+      "ml_review": {
+        "word_errors": 43,
+        "reference_words": 89,
+        "character_errors": 170,
+        "reference_characters": 756,
+        "count": 10,
+        "changed": 2,
+        "better": 2,
+        "worse": 0,
+        "last_two_codepoints": 9,
+        "wer": 0.48314606741573035,
+        "cer": 0.22486772486772486
+      },
+      "en_both": {
+        "word_errors": 18,
+        "reference_words": 187,
+        "character_errors": 57,
+        "reference_characters": 876,
+        "count": 10,
+        "wer": 0.0962566844919786,
+        "cer": 0.06506849315068493
+      },
+      "en_review": {
+        "word_errors": 15,
+        "reference_words": 187,
+        "character_errors": 45,
+        "reference_characters": 876,
+        "count": 10,
+        "changed": 2,
+        "better": 2,
+        "worse": 0,
+        "wer": 0.08021390374331551,
+        "cer": 0.05136986301369863
+      },
+      "pair_both": {
+        "word_errors": 70,
+        "reference_words": 276,
+        "character_errors": 266,
+        "reference_characters": 1632,
+        "count": 10,
+        "exact_join": 5,
+        "wer": 0.2536231884057971,
+        "cer": 0.16299019607843138
+      },
+      "pair_review": {
+        "word_errors": 60,
+        "reference_words": 276,
+        "character_errors": 252,
+        "reference_characters": 1632,
+        "count": 10,
+        "changed": 5,
+        "better": 5,
+        "worse": 0,
+        "exact_join": 5,
+        "wer": 0.21739130434782608,
+        "cer": 0.15441176470588236
+      }
+    }
+  }
+}

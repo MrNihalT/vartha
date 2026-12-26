@@ -1,0 +1,50 @@
+{
+  "ml": {
+    "groups": 10,
+    "revised": 4,
+    "alternatives": 9,
+    "clips": 10,
+    "draft_words": 55,
+    "draft_chars": 267,
+    "prior_words": 52,
+    "prior_chars": 261,
+    "context_words": 51,
+    "context_chars": 260,
+    "better_than_prior": 1,
+    "worse_than_prior": 0,
+    "words": 90,
+    "chars": 775
+  },
+  "en": {
+    "groups": 10,
+    "revised": 3,
+    "alternatives": 3,
+    "clips": 10,
+    "draft_words": 18,
+    "draft_chars": 48,
+    "prior_words": 16,
+    "prior_chars": 45,
+    "context_words": 11,
+    "context_chars": 28,
+    "better_than_prior": 2,
+    "worse_than_prior": 0,
+    "words": 173,
+    "chars": 874
+  },
+  "pair": {
+    "groups": 20,
+    "revised": 8,
+    "alternatives": 12,
+    "clips": 10,
+    "draft_words": 77,
+    "draft_chars": 372,
+    "prior_words": 74,
+    "prior_chars": 365,
+    "context_words": 70,
+    "context_chars": 353,
+    "better_than_prior": 2,
+    "worse_than_prior": 1,
+    "words": 263,
+    "chars": 1649
+  }
+}

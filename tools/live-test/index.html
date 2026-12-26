@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vartha · Speech lab</title>
+<link rel="stylesheet" href="/style.css">
+<header><nav><strong><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#116955"/><path d="M7 15v5m5-11v16m5-19v22m5-17v12m5-9v6" stroke="#dcf99f" stroke-width="2.7" stroke-linecap="round"/></svg>Vartha</strong><span>Speech lab · Bilingual</span><small>● &nbsp; On this Mac</small></nav></header>
+<main>
+<div class="title"><div><h1>Test transcription</h1><p>Switch between Malayalam and English as you speak. Replay a section to check the words.</p></div><button id="clear">Clear session</button></div>
+<section class="panel">
+<div class="source"><div class="tabs"><button id="mic" aria-pressed="true">Microphone</button><button id="saved" aria-pressed="false">Samples</button><button id="upload" aria-pressed="false">Audio file</button></div>
+<select id="sample" hidden aria-label="Saved recording"><option>Mixed · 00:30</option><option>English · 00:12</option><option>Malayalam · 00:42</option></select>
+<input id="file" hidden type="file" accept="audio/*" aria-label="Local audio file">
+<span id="info">Live preview · about every 5 s</span></div>
+<div class="deck">
+<div class="line"><span id="state" role="status">Ready to record</span><b id="timer">00:00</b></div>
+<canvas id="wave" height="80" aria-hidden="true"></canvas>
+<div class="line"><audio controls hidden id="player"></audio><span id="hint">Up to 10 minutes</span><button id="go">● &nbsp; Start recording</button></div>
+</div>
+<label id="agreement"><input type="checkbox" id="consent"> Everyone being recorded has agreed. I’m ready to use the microphone.</label>
+</section>
+<div class="tools"><h2>Transcripts</h2><label title="Wait longer for a pause before cutting speech">Longer phrases · 8 s <input type="checkbox" id="longer"></label><label>Compare <input type="checkbox" id="compare" checked></label><button id="again" disabled>Run again</button></div>
+<p id="reviewNote" role="status"></p>
+<div id="cards">
+<article><div class="line"><select id="a" aria-label="First model"><option value="both">Bilingual · ML + EN</option><option value="plus">Bilingual+ · ML + EN</option><option value="gama">Gama · Mixed</option><option value="indic">IndicConformer · Malayalam</option><option value="parakeet">Parakeet · English</option><option value="mixed">Manglish · Mixed</option><option value="english">Whisper Small · English</option></select><button id="copya" disabled>Copy</button></div><div id="outa" class="transcript"></div></article>
+<article id="second"><div class="line"><select id="b" aria-label="Second model"><option value="context">Second pass · Full phrases</option><option value="review">Second pass · Strict</option><option value="plus">Bilingual+ · ML + EN</option><option value="both">Bilingual · ML + EN</option><option value="gama">Gama · Mixed</option><option value="indic">IndicConformer · Malayalam</option><option value="parakeet">Parakeet · English</option><option value="mixed">Manglish · Mixed</option><option value="english">Whisper Small · English</option></select><button id="copyb" disabled>Copy</button></div><div id="outb" class="transcript"></div></article>
+</div>
+<details id="scoring">
+<summary>Check accuracy against your words</summary>
+<label for="reference">Type the exact words spoken, using Malayalam script and English. Lower error rates are better.</label>
+<textarea id="reference" rows="3" maxlength="2500" spellcheck="false" autocorrect="off" autocomplete="off" placeholder="ഇന്ന് meeting എത്ര മണിക്കാണ്?"></textarea>
+<p id="scores" aria-live="polite"></p>
+</details>
+<footer>Drafts only. Select a time to replay that section. Audio stays on this Mac. Clear the session to discard this take.</footer>
+</main>
+<script src="/app.js"></script>
+</html>
