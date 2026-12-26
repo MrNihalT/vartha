@@ -139,3 +139,6 @@ Extend DEC-0030 in a separate experimental build. Preserve longer sections, chec
 
 ## DEC-0032 — 2026-12-27 04:35 IST — Phase 01
 Extend DEC-0031. Use both specialists for sustained switches around verified pauses, require multiple distinct isolated switches before automatic joint substitution and retain selectable alternatives. Wider rule rejected after public regressions. Additional runtime accepted for evaluation. No production selection.
+
+## DEC-0033 — 2026-12-27 04:51 IST — Phase 01
+Extend DEC-0032 with quiet-speech recovery, corroborated gap checks and visible review flags. Preserve older readings. Keep Mixed 5 as a local evaluation build. The final public comparison was neutral. The cross-boundary diagnosis is unresolved and requires a separate experiment. No release or gate change.

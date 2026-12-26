@@ -1,16 +1,17 @@
 # Vartha · Phase 01 technical feasibility
 
-**BLOCKED** · Required 1/10 · Optional 0/2 · Updated 2026-12-27 04:35 IST
+**BLOCKED** · Required 1/10 · Optional 0/2 · Updated 2026-12-27 04:51 IST
 
-[Resume here](RESUME.md) · [Gate](evidence/phase-01/gate.md) · HND-0051 · DEC-0032 · CHG-0063
+[Resume here](RESUME.md) · [Gate](evidence/phase-01/gate.md) · HND-0053 · DEC-0033 · CHG-0065
 
-At transfer, main is at `6970778` with local Mac app, training, evidence and documentation changes. Preserve untracked files. The earlier browser lab is in `4a541dd`. Git alone cannot restore the native experiment.
-
-[Malayalam comparison](evidence/phase-01/mac-consensus.json) reduced word edits from 437 to 421 over 1,607 words. Enabled for Malayalam only. Original Vartha.app retained.
+Main at `fc973ef` includes Mixed 4. Preserve uncommitted Mixed 5 source, tests and updated [user guide](README.md). Mixed 5 is installed alongside earlier builds. There was no public GitHub release at the last check.
 
 ## Next experiment
 
-Use [Vartha Mixed 4](docs/mac-evaluation.md) with spelling enabled, tuned and Extra review off. Preserve all prior builds and any open takes. The owner reports good individual language modes and mixed errors. Mixed 4 now offers both individual readings per section. [Public repeat](evidence/phase-01/mac-specialists.json) reduced edits from 174 to 166 in 561 words, entirely from one pair. Public pairs 0–59 already used. Need independent human wording for conversational accuracy and the 90% goal. Keep private inputs and comparisons local and out of training.
+Fix the unresolved split at 35.76 s in the existing 42.453 s mixed sample. See [reproduction notes](RESUME.md#next-experiment). A local overlap probe ran but no boundary fix was made. The owner wants fewer missing words and over 90% accuracy. No independent conversational score yet.
+
+- 38 Python tests, Swift review checks, signature and installed quiet-audio replay passed. Mixed 5 transcribed three previously skipped quiet sections with 15 errors in 31 reference words.
+- Development pairs 60–71 improved on one pair. Final pairs 72–83 were unchanged at 178 edits in 557 words, including eight deletions. No broad accuracy gain established. Do not reuse these as unseen tests.
 
 ## Verified and remaining
 
@@ -124,3 +125,5 @@ CHG-0059 — Mixed routing failure reproduced. Test the final guard in a separat
 Plan 04:29 IST — compare installed three modes on current take offline. Test time-aligned specialist routing and preserve manual review, use public tests for scoring.
 CHG-0061 — three installed modes compared offline, initial automatic rule regressed. Narrow the rule and keep section review.
 CHG-0062 — public pairs 48–59, 174 to 166 edits in 561 words. Verify exact installed specialist outputs and repeat earlier regressions.
+Plan 04:39 IST — compare omissions against Mixed 4, verify offline, update end-user README with truthful installation and recovery instructions. Gate still blocked.
+CHG-0064 — README updated, 6 focused tests passed. Validate the final build before transfer.

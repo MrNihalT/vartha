@@ -271,3 +271,9 @@ Narrowed replacement of isolated words after three lone-word regressions. Public
 
 ## CHG-0063 — 2026-12-27 04:35 IST — Phase 01
 Mixed 4 installed separately and launched. Network-denied installed output contained both standalone readings exactly in each section of the current take and kept the previous mixed readings. Wrote private comparison. Final development repeat unchanged. See evidence/phase-01/mac-specialists.json.
+
+## CHG-0064 — 2026-12-27 04:41 IST — Phase 01
+Replaced the developer-first README with bilingual user instructions for the local preview. GitHub CLI returned no published releases. Added recovery prototype and six focused tests, all passed using unittest discovery. Public checks pending.
+
+## CHG-0065 — 2026-12-27 04:51 IST — Phase 01
+Installed and verified Vartha Mixed 5, updated README and Mac evaluation notes, corrected checkout spelling/model paths, added recovery and public comparison tests. Confirmed quiet-audio recovery with remaining errors. Isolated a split at 35.76 s on the existing AAC. Owner requested transfer before a boundary fix. Updated RESUME, PROMPTS, PROGRESS and HND-0053.

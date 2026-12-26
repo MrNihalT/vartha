@@ -1,6 +1,26 @@
 # Vartha for Mac · Malayalam training trial
 
-## Current build · Vartha Mixed 4
+## Current build · Vartha Mixed 5
+
+For installation and use see the [user guide](../README.md). This is a local Phase 01 evaluation bundle. No public installer was listed by GitHub CLI at the 27 December check. The builder requires the existing Apple Silicon toolchain, standalone Python 3.12 environment, local models, adapted weights and spelling table. A checkout alone is insufficient. Run from the root of the provisioned Mac using a fresh build destination. The full builder copies dependencies, weights and code. Historical commands for prior names below refer to their respective revisions.
+
+```sh
+.cache/bilingual/bin/python tools/mac/build.py
+codesign --verify --strict "dist/Vartha Mixed 5.app"
+```
+
+Mixed 5 keeps the single-language paths unchanged. In mixed mode it lifts low-amplitude sections with a varying energy envelope before the existing peak check. Constant inputs, steady noise and digital silence are excluded from amplification by level and variation tests. Variable noise can still be amplified. The extra pass costs more processing time. A new gap must agree with the joint reading, the adjacent words in a specialist reading and a shorter-window repeat. A stricter English check addresses sections partly rendered in Malayalam script. It must preserve all recognized English words in order, protect numbers and avoid overriding Malayalam supported by the joint and Malayalam readings. Changed drafts remain reversible in Review audio. An ear icon indicates sections to check, not proof of an error.
+
+Use the offline_python function below. The public development cache is private and the collector refuses overwrites. Use --replay on existing data. The installed quiet test needs both builds on this Mac and attenuates the first public pair to a peak of 72 PCM16 units. This is an artificial stress test.
+
+```sh
+offline_python -m unittest discover -s tools/mac
+offline_python tools/malayalam/collect_coverage.py 60 12 --replay
+offline_python tools/malayalam/check_recovery.py 72 12
+offline_python tools/malayalam/check_installed_quiet.py
+```
+
+## Previous build · Vartha Mixed 4
 
 Open `~/Applications/Vartha Mixed 4.app`. Leave Malayalam + English, spelling on, tuned off and Extra review off. In Review audio, each section can show Malayalam only, English only and an alternate mixed draft alongside the primary text. Select Use for this section or Restore original before manually editing. After manual edits, copy words instead. Duplicate primary readings are hidden. These checks add CPU time even with Extra review off.
 
@@ -96,7 +116,7 @@ offline_python tools/malayalam/evaluate.py ml-v1 --spell
 codesign --verify --strict "dist/Vartha Malayalam.app"
 ```
 
-The local builder expects Swift, macOS SDK, the provisioned standalone Python 3.12 interpreter and its existing environment. It writes "dist/Vartha Malayalam.app". To check a provisioned build without printing transcripts, use a consented WAV and one of ml, en or both with base or adapted.
+The local builder expects Swift, macOS SDK, the provisioned standalone Python 3.12 interpreter and its existing environment. That revision wrote `dist/Vartha Malayalam.app`. To check a provisioned build without printing transcripts, use a consented WAV and one of ml, en or both with base or adapted.
 
 ```sh
 /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' "$HOME/Applications/Vartha Malayalam.app/Contents/MacOS/Vartha" --check-audio private/phase-01/sample-003/sample-003-16k-mono.wav ml base
@@ -106,7 +126,7 @@ The bundled worker was exercised under network denial for all three modes on the
 
 ## Malayalam interface and repeated decoding
 
-The current builder targets `dist/Vartha Malayalam.app` with a separate app identifier. It leaves the earlier Vartha.app alone. Use the top English / മലയാളം button to change the interface independently from the speech selector. **ഓഡിയോ തുറക്കുക** opens audio. **വീണ്ടും പ്രവർത്തിപ്പിക്കുക** reruns recognition and replaces the draft after confirmation. Save edits first.
+The earlier builder targeted `dist/Vartha Malayalam.app` with a separate app identifier. It leaves the earlier Vartha.app alone. Use the top English / മലയാളം button to change the interface independently from the speech selector. **ഓഡിയോ തുറക്കുക** opens audio. **വീണ്ടും പ്രവർത്തിപ്പിക്കുക** reruns recognition and replaces the draft after confirmation. Save edits first.
 
 For Malayalam-only speech, the comparison switch decodes the same segment with silence before and after (0/0, 120/200 and 280/100 ms). Stop on an empty original or agreement of the first two. Otherwise choose a complete draft with minimum summed word edit distance, preferring earlier readings on ties and keeping the original over an empty result. Each reading gets the selected spelling treatment. This costs up to three decodes. The mixed and English routes remain unchanged. Scores cover the original model with spelling enabled.
 

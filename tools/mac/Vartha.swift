@@ -9,6 +9,7 @@ struct Segment: Decodable {
     let alternate: String?
     let missed: Bool?
     let reviewFailed: Bool?
+    var checkAudio: Bool? = nil
     let malayalam: String?
     let english: String?
 }
@@ -511,6 +512,10 @@ struct Workspace: View {
                                     Image(systemName:studio.playing ? "stop.fill" : "play.fill")
                                 }.buttonStyle(.bordered)
                                 Text(clock(row.start)+" – "+clock(row.end)).monospacedDigit()
+                                if row.checkAudio == true {
+                                    Label(malayalam ? "കേട്ട് ഉറപ്പാക്കുക" : "Check this section",
+                                          systemImage:"ear").foregroundStyle(.orange)
+                                }
                             }
                             Text(row.text.isEmpty ? (malayalam ? "എഴുത്തില്ല · കേട്ട് പരിശോധിക്കുക" : "No text · check audio") : row.text)
                                 .font(.system(size:17)).textSelection(.enabled)
@@ -544,7 +549,7 @@ struct Vartha: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
     @StateObject private var studio = Studio()
     var body: some Scene {
-        Window("Vartha Mixed 4",id:"main") {
+        Window("Vartha Mixed 5",id:"main") {
             Workspace(studio:studio)
                 .onDisappear { studio.clear() }
                 .onReceive(NotificationCenter.default.publisher(for:NSApplication.willTerminateNotification)) { _ in studio.clear() }

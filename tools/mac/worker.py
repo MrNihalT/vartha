@@ -10,14 +10,21 @@ sys.path.insert(0,str(ROOT/'tools/mac'))
 from orthography import correct
 import numpy as np
 from consensus import compare
+from recover import prepare, select, uncertain
 from server import ML, recognizer, sherpa_onnx
+
+
+ADAPTED = ML.parent/'indic-adapted'
+if (ADAPTED/'ml-v1').is_dir():
+    ADAPTED = ADAPTED/'ml-v1'
 
 
 def engine(adapted):
     if not adapted:
         return recognizer()
-    path=ML.parent/'indic-adapted'/'model.int8.onnx'
-    expected=(path.parent/'sha256.txt').read_text().strip()
+    path=ADAPTED/'model.int8.onnx'
+    expected=(json.loads((ADAPTED/'report.json').read_text())['sha256']
+              if ADAPTED.name=='ml-v1' else (ADAPTED/'sha256.txt').read_text().strip())
     if hashlib.sha256(path.read_bytes()).hexdigest()!=expected:
         raise ValueError('Invalid adapted weights')
     if hashlib.sha256((ML/'tokens.txt').read_bytes()).hexdigest()!='6b025c3055708763a952d21b73556ed02c9abd88cc706ff42e3cb94a984bdb88':
@@ -40,7 +47,7 @@ def sections(audio):
 def transcribe(audio,mode,adapted,spelling,consensus=False):
     table=None
     if spelling and mode!='en':
-        table=json.loads((ML.parent/'indic-adapted/spelling.json').read_text())
+        table=json.loads((ADAPTED/'spelling.json').read_text())
     if mode=='en':
         from bilingual import english_model
         model=english_model()
@@ -53,6 +60,11 @@ def transcribe(audio,mode,adapted,spelling,consensus=False):
         raise ValueError('Unknown language')
     for i,j in sections(audio):
         part=audio[i:j]
+        quiet=False
+        if mode=='both':
+            prepared=prepare(part)
+            quiet=prepared is not part
+            part=prepared
         text=''
         original=joint=''
         if len(part)>=1600 and np.max(np.abs(part))>=0.003:
@@ -79,19 +91,23 @@ def transcribe(audio,mode,adapted,spelling,consensus=False):
                 except (RuntimeError, ValueError):
                     row['reviewFailed'] = True
             previous = correct(original,table) if table else original
-            if previous and previous != text:
-                row['alternate'] = previous
-            elif consensus and np.any(part):
-                # Review the exact same time window. Suggestions never own the draft.
+            ml,en = row.get('malayalam',''),row.get('english','')
+            short = ''
+            needs_check = uncertain(text,ml,en,joint)
+            if (consensus or needs_check) and np.max(np.abs(part))>=0.003:
                 try:
                     from coverage_ml import decode
-                    suggestion = ' '.join(s['text'] for s in decode(model,part,table) if s['text'])
-                    if suggestion and suggestion.split() != text.split():
-                        row['alternate'] = suggestion
+                    short = ' '.join(s['text'] for s in decode(model,part,table) if s['text'])
                 except (RuntimeError, ValueError, OSError, ImportError):
                     row['reviewFailed'] = True
-            if joint and joint.split()!=text.split() and 'alternate' not in row:
-                row['alternate'] = joint
+            # An optional review must never change the primary draft.
+            if needs_check:
+                row['text'] = select(text,joint,ml,en,short)
+            row['checkAudio'] = quiet or row['text']!=text or (needs_check and len(short.split())>len(text.split()))
+            for proposal in (text, short if row['checkAudio'] else '', previous, short, joint):
+                if proposal and proposal.split()!=row['text'].split():
+                    row['alternate'] = proposal
+                    break
         yield row
 
 

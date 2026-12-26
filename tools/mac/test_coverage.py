@@ -61,7 +61,7 @@ class MixedReview(unittest.TestCase):
         from worker import transcribe
         model = Mock()
         model.phrase.return_value = "ഇന്ന് meeting"
-        with patch('worker.engine'), patch('bilingual.Bilingual',return_value=model), patch('worker.compare',return_value=('','നാളെ')), patch('bilingual.recognize',return_value='Tomorrow'), \
+        with patch('worker.engine'), patch('bilingual.Bilingual',return_value=model), patch('worker.compare',return_value=('','ഇന്ന്')), patch('bilingual.recognize',return_value='meeting'), \
              patch('coverage_ml.decode',return_value=[dict(text='മറ്റൊരു'),dict(text='reading')],side_effect=error) as decoder:
             rows = list(transcribe(np.ones(16000,np.float32),'both',False,False,enabled))
             self.assertEqual(decoder.call_count,int(enabled))
