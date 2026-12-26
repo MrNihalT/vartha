@@ -118,3 +118,24 @@ Extends DEC-0024. Keep the strict check before the longer decode to preserve ear
 ## DEC-0026 — 2026-12-27T03:11:58.090786+05:30 — Phase 01 — Codex
 
 Owner authorized a commit and push of accumulated Phase 01 work. Separate the implementation checkpoint from the documentation commit so the handoff can name the tested revision. Keep historical measurements and append-only logs. The current resume guide supersedes earlier startup prompts. No model, release or phase approval follows from this transfer.
+
+## DEC-0027 — 2026-12-27T03:41:27.575661+05:30 — Phase 01 — Codex
+
+[Native Vartha for Mac](docs/mac-evaluation.md) is installed at `~/Applications/Vartha.app` on the provisioned Mac. Start with Malayalam and Spelling enabled. The optional Tuned Malayalam decoder was trained on 814 public recordings. It did not consistently lower word error. English weights are unchanged. Next compare the same natural take against human references. Phase 01 remains BLOCKED, required 1/10 and optional 0/2.
+
+Owner requested an offline Mac app and supervised training. Use a native SwiftUI lab with bundled dependencies for local evaluation, preserving the Rust product plan. The original plus spelling had the fewest errors in the second comparison. Keep the trained acoustic head optional. No release or push authorization.
+
+## DEC-0028 — 2026-12-27 03:56 IST — Phase 01
+Extend DEC-0027. Retain original plus spelling and enable repeated Malayalam decoding in the separate evaluation build. Both validation groups improved in aggregate with three clip regressions and extra CPU cost. Keep the switch and previous bundle. Reject additional spacing changes per CHG-0051. No production selection.
+
+## DEC-0029 — 2026-12-27 04:09 IST — Phase 01
+Extend DEC-0028 with a mixed-first evaluation build. Select shorter cuts, switch checking and human review based on lower overall errors and fewer deletions in both public groups. Retain original route via switch. Added latency and remaining omissions preclude a production claim.
+
+## DEC-0030 — 2026-12-27 04:18 IST — Phase 01
+Supersedes DEC-0029 default. Owner found switch checking worse on natural speech despite constructed gains. Keep the preferred original route in both settings and present slower switch readings for explicit review only. No new model or accuracy claim.
+
+## DEC-0031 — 2026-12-27 04:25 IST — Phase 01
+Extend DEC-0030 in a separate experimental build. Preserve longer sections, check for lost Malayalam in English output and shifted loans with repeated mixed evidence. Keep the older draft selectable. Shorter cuts remain optional only. Owner confirmed the missed language switch but no independent full reference exists. Public word edits unchanged. No production recommendation.
+
+## DEC-0032 — 2026-12-27 04:35 IST — Phase 01
+Extend DEC-0031. Use both specialists for sustained switches around verified pauses, require multiple distinct isolated switches before automatic joint substitution and retain selectable alternatives. Wider rule rejected after public regressions. Additional runtime accepted for evaluation. No production selection.

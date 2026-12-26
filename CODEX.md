@@ -208,6 +208,10 @@ Development downloads are authorized. Inference must work offline. [Manglish tri
 
 The [bilingual lab](docs/bilingual.md) compares Bilingual · ML + EN with Gama · Mixed. Owner reports good Malayalam from IndicConformer but poor English and weak Malayalam from Manglish. New drafts require human review. Development downloads allowed, offline inference required. Phase 01 remains BLOCKED. No approval to advance.
 
-## 18. Current session transfer
+## 18. Historical browser lab transfer · HND-0037
 
 The owner authorized committing and pushing this Phase 01 checkpoint. Future pushes require their own authorization. Use the [lab](docs/live-test.md) to evaluate the first draft, Strict and Full phrases on identical consented speech. Only human-verified references can establish the accuracy of natural language switches. Development downloads are permitted, inference stays offline. The Python lab is an experiment. Rust remains the product core. No Phase 02 or distribution approval.
+
+## 19. Native Mac evaluation · Phase 01
+
+Use [RESUME.md](RESUME.md) and the latest handoff. The owner authorized an offline Mac evaluation app and Malayalam training on public material. The [native app](docs/mac-evaluation.md) is the current experiment. The browser lab remains a separate comparison tool. Preserve the local sources, app, training artifacts and original weights. This work does not pass the Phase 01 gate or authorize a push.

@@ -1,0 +1,118 @@
+{
+  "report": {
+    "source": "google/fleurs ml_in train shard 0",
+    "limit": 1400,
+    "train": 814,
+    "validation": 78,
+    "seconds": 8950.1,
+    "seed": 2712,
+    "history": [
+      {
+        "epoch": 0,
+        "word_errors": 195,
+        "char_errors": 262,
+        "loss": null
+      },
+      {
+        "epoch": 1,
+        "word_errors": 197,
+        "char_errors": 256,
+        "loss": 0.28363657107248025
+      },
+      {
+        "epoch": 2,
+        "word_errors": 198,
+        "char_errors": 251,
+        "loss": 0.270854664637762
+      },
+      {
+        "epoch": 3,
+        "word_errors": 202,
+        "char_errors": 251,
+        "loss": 0.2621825709939003
+      },
+      {
+        "epoch": 4,
+        "word_errors": 194,
+        "char_errors": 247,
+        "loss": 0.25560214951196136
+      },
+      {
+        "epoch": 5,
+        "word_errors": 187,
+        "char_errors": 237,
+        "loss": 0.2495616144117187
+      },
+      {
+        "epoch": 6,
+        "word_errors": 186,
+        "char_errors": 239,
+        "loss": 0.2446939470794271
+      }
+    ],
+    "epoch": 6,
+    "sha256": "65c5a639d9ca29ac38585fd26e43cfa92437957725f3da7dd60bfa693ec17e1c",
+    "train_sha256": "5f012b18e0e2137e6c29bcd1e1758a7b336a7ed12205f33bc81979bbeab1c14d"
+  },
+  "test": {
+    "test_clips": 60,
+    "better": 16,
+    "worse": 18,
+    "counts": {
+      "base": {
+        "word_errors": 232,
+        "character_errors": 548,
+        "reference_words": 878,
+        "reference_characters": 7574,
+        "ending_matches": 60
+      },
+      "adapted": {
+        "word_errors": 238,
+        "character_errors": 539,
+        "reference_words": 878,
+        "reference_characters": 7574,
+        "ending_matches": 60
+      }
+    }
+  },
+  "spell-test": {
+    "test_clips": 60,
+    "better": 12,
+    "worse": 10,
+    "counts": {
+      "base": {
+        "word_errors": 213,
+        "character_errors": 407,
+        "reference_words": 861,
+        "reference_characters": 7619,
+        "ending_matches": 60
+      },
+      "adapted": {
+        "word_errors": 213,
+        "character_errors": 403,
+        "reference_words": 861,
+        "reference_characters": 7619,
+        "ending_matches": 60
+      },
+      "base_spell": {
+        "word_errors": 210,
+        "character_errors": 401,
+        "reference_words": 861,
+        "reference_characters": 7619,
+        "ending_matches": 60
+      },
+      "adapted_spell": {
+        "word_errors": 212,
+        "character_errors": 397,
+        "reference_words": 861,
+        "reference_characters": 7619,
+        "ending_matches": 60
+      }
+    }
+  },
+  "date": "2026-12-27T03:40:42.205816+05:30",
+  "host": "macOS arm64 CPU",
+  "phase": "01",
+  "default": "original CTC with spelling",
+  "test_groups": "Different sets of 60 unique FLEURS test sentences longer than 9 and up to 16 seconds, excluding transcripts present in training or short test recordings."
+}

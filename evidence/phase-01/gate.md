@@ -1,6 +1,6 @@
 # Phase 01 acceptance gate — BLOCKED
 
-[Resume](../../RESUME.md) · [Lab comparison](../../docs/bilingual.md#review-across-adjacent-sections) · [Aggregate counts](context.json)
+[Resume](../../RESUME.md) · [Mac evaluation](../../docs/mac-evaluation.md) · [Browser lab comparison](../../docs/bilingual.md#review-across-adjacent-sections) · [Aggregate counts](context.json)
 
 On ten constructed pairs Full phrases reduced errors from 74 to 70 out of 263 words compared with Strict. One pair regressed. The three private recordings have no human reference scores. Natural Malayalam endings and switches require independent review. The lab is a development tool and no production decoder has been selected.
 
@@ -35,3 +35,7 @@ On ten constructed pairs Full phrases reduced errors from 74 to 70 out of 263 wo
 | Baseline recommendation | Withheld; faster Small still fails quality on this clip | Measured corpus-based reliable baseline |
 
 [First recording](../../docs/phase-01-single-recording.md). Earlier zero-run/blocked reports are historical, not current counters. Seven earlier engine invocations include three earlier problematic attempts and four final diagnostic comparisons, not a full multilingual benchmark. Raw conversation data is private, no output approved for sharing. Do not mark passed from execution success or tune away recorded failures.
+
+## Native Mac evaluation
+
+[Experiment](../../docs/mac-evaluation.md) · [Counts](mac-ml-v1.json). Offline file decoding worked on this host. Natural speech accuracy and the remaining gates are open.

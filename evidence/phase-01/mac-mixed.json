@@ -1,0 +1,14 @@
+{
+  "scope": "Constructed FLEURS sentence pairs, original versus Vartha Mixed. No natural references.",
+  "development": {
+    "pairs": 12, "words": 566, "samples": 6047040,
+    "original": {"errors":204,"deletions":15,"insertions":28,"substitutions":161,"seconds":33.395},
+    "rejected": {"errors":132,"deletions":17,"insertions":12,"substitutions":103,"seconds":58.330},
+    "coverage": {"errors":116,"deletions":6,"insertions":14,"substitutions":96,"seconds":82.551}
+  },
+  "repeat": {
+    "pairs": 12, "words": 555, "samples": 6528640,
+    "original": {"errors":191,"deletions":34,"insertions":31,"substitutions":126,"seconds":68.892},
+    "coverage": {"errors":123,"deletions":19,"insertions":11,"substitutions":93,"seconds":95.879}
+  }
+}

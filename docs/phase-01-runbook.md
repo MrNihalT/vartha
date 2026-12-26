@@ -1,6 +1,6 @@
 # Phase 01 runbook
 
-Start with [RESUME.md](../RESUME.md) and the [current gate](../evidence/phase-01/gate.md). The active experiment uses [Full phrases](live-test.md) at implementation checkpoint `4a541dd`. Verify the working tree first, then use the [offline checks](development.md) and [evaluation protocol](bilingual.md#review-across-adjacent-sections). Keep recordings, typed references and local launch URLs private.
+Start with [RESUME.md](../RESUME.md) and the [current gate](../evidence/phase-01/gate.md). The active experiment uses the [native Mac app and Malayalam evaluation](mac-evaluation.md). The [browser lab](live-test.md) remains available separately. Verify the working tree first, then use the [offline checks](development.md) and [Mac comparison steps](../RESUME.md#next-experiment). Keep recordings, typed references and local launch URLs private.
 
 ## Historical setup record
 

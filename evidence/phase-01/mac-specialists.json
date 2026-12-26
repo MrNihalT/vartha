@@ -1,0 +1,13 @@
+{
+  "scope": "Constructed public Malayalam and English sentence pairs. No conversational WER.",
+  "development": {
+    "offset":36, "pairs":12, "words":529, "mixed3_errors":155,
+    "rejected_errors":163, "mixed4_errors":155, "changed":0,
+    "mixed4_deletions":17, "mixed4_insertions":26, "mixed4_substitutions":112
+  },
+  "repeat": {
+    "offset":48, "pairs":12, "words":561, "mixed3_errors":174, "mixed4_errors":166,
+    "better":1, "worse":0, "unchanged":11,
+    "mixed4_deletions":5, "mixed4_insertions":29, "mixed4_substitutions":132
+  }
+}

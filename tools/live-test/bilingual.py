@@ -65,12 +65,14 @@ class Bilingual:
             return " ".join(filter(None, (self.phrase(x) for x in phrases(samples))))
         return self.joint.transcribe(samples)
 
-    def phrase(self, samples):
+    def phrase(self, samples, evidence=None):
         en = recognize(self.english, samples)
         letters = re.sub("[^a-z]", "", en.lower())
         check = re.sub("[^a-z]", "", recognize(self.verifier, samples).lower())
         agreement = SequenceMatcher(None, letters, check, autojunk=False).ratio()
         words = self.joint.words(samples)
+        if evidence is not None:
+            evidence.extend(words)
         groups = [(ml, list(ws)) for ml, ws in groupby(words, is_ml)]
         english = set(re.findall("[a-z]+", en.lower()))
         switches = [w for word, _, _ in words for w in re.findall("[a-z]+", word.lower())]

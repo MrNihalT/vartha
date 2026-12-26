@@ -1,6 +1,6 @@
 # Copy/paste prompts for Codex and Antigravity
 
-Use [the current transfer prompt](#6-continue-the-current-phase-01-investigation) for this checkout. Phase 00 has already passed.
+Use [the current transfer prompt](#6-continue-the-native-mac-evaluation) for this checkout. Phase 00 has already passed.
 
 ## 1. Historical bootstrap prompt (completed)
 Open the dedicated Vartha project root containing AGENTS.md and CODEX.md.
@@ -18,6 +18,6 @@ You are taking over the existing Vartha project from another coding agent. Read 
 ## 5. Final audit
 Read the full project docs and actual release tree. Verify every MUST HAVE independently against actual installed-app tests, consenting real 120+ second multi-speaker discussion, timed novice setup, and visible recording consent. Check offline claims and both tested OSs. Run relevant regression checks, prepare checksums, install guide, known limitations, demo and submission checklist. Report any unverified or unmet gate, don't submit or publish without my approval.
 
-## 6. Continue the current Phase 01 investigation
+## 6. Continue the native Mac evaluation
 
-> Continue Vartha Phase 01 in /Users/nihalt/Documents/projects/vartha. Read RESUME.md, AGENTS.md, CODEX.md, PROGRESS.md, DECISIONS.md, CHANGELOG.md and the newest HANDOFF.md entry (HND-0037 at transfer). Check Git and preserve existing work. Start with natural Malayalam endings and English switches in Full phrases. Compare the same take against Strict and the original using a human reference. Keep private data local and inference offline. Development downloads are allowed. Stop at the Phase 01 gate.
+> Continue Vartha Phase 01 in /Users/nihalt/Documents/projects/vartha. Read RESUME.md, AGENTS.md, CODEX.md, PROGRESS.md, DECISIONS.md, CHANGELOG.md and the latest HANDOFF.md entry (HND-0041 at transfer). Verify Git and preserve all local work, including untracked Mac and training files. Focus on conversational Malayalam accuracy in the native app while preserving English. Compare against the original decoder with Spelling on using independent references. Keep inference offline and private audio out of training. Stop at the Phase 01 gate.

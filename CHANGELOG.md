@@ -212,3 +212,62 @@ Received HND-0035. Owner requests all project Markdown updated, a session handof
 ## CHG-0046 — 2026-12-27T03:11:58.090786+05:30 — Phase 01 — Codex
 
 Committed the offline lab, Rust changes, converter, tests and sanitized evidence as `4a541dd`. Updated all 27 project Markdown files, including transfer prompts, developer checks, gate status and historical navigation. See HND-0037 for results. No recording, private draft, access key, model weight or build output is included.
+
+## CHG-0047 — 2026-12-27T03:26:38.501569+05:30 — Phase 01 — Codex
+
+Received HND-0037 at clean main 6970778. Owner requests a local Mac application and actual Malayalam training while keeping English working. Scope this as a Mac evaluation build and supervised adaptation using public training speech. Keep private recordings out of training and benchmark on disjoint reference audio. No gate advancement, publication or push.
+
+## CHG-0048 — 2026-12-27T03:41:27.575661+05:30 — Phase 01 — Codex
+
+[Native Vartha for Mac](docs/mac-evaluation.md) is installed at `~/Applications/Vartha.app` on the provisioned Mac. Start with Malayalam and Spelling enabled. The optional Tuned Malayalam decoder was trained on 814 public recordings. It did not consistently lower word error. English weights are unchanged. Next compare the same natural take against human references. Phase 01 remains BLOCKED, required 1/10 and optional 0/2.
+
+At /Users/nihalt/Documents/projects/vartha, main 6970778 with local changes in tools/mac, tools/malayalam, docs/mac-evaluation.md, evidence/phase-01, README and trackers. App and trained weights are ignored. Earlier speech lab preserved. See docs/mac-evaluation.md for commands and limits. Training, final evaluations, build, app launch, four spelling tests, codesign and network-denied audio checks exited 0. Initial short evaluation lacked 60 remaining eligible clips, so switched to two disjoint longer groups. Early Swift macro and icon compiler failures resolved. The app window was verified. No physical mic activation or private training. No Git push.
+
+Next run git status --short --branch and read RESUME.md. Preserve the Mac bundle, private caches and originals. Test natural Malayalam and English switches with independent references, then continue the open gate. No Phase 02 approval.
+
+## CHG-0049 — 2026-12-27T03:43:51.468114+05:30 — Phase 01 — Codex
+
+Received HND-0039 on main at 6970778. Owner requests a documentation handoff. Reconcile the installed app, training evidence and local changes with the startup guides. Check links and defaults. Preserve all working files and private data.
+
+## CHG-0050 — 2026-12-27T03:44:19.592856+05:30 — Phase 01 — Codex
+
+Refreshed the README, RESUME, prompts, progress, operating instructions, Mac guide, browser guide, Phase 01 runbook and gate links. Corrected the stale desktop-app status. HND-0041 records local-only files and the next controlled comparison. Documentation changes only this session.
+
+## CHG-0051 — 2026-12-27 03:52 IST — Phase 01
+Added spacing_eval.py and respace. Offline run on all 71 remaining eligible public test sentences increased errors from 335 to 343 of 1,140 words (13 changed, 4 improved, 8 worse, 640/9,735 character errors unchanged). Exclude these from fresh testing. Rejected for app use. Malayalam interface in progress.
+
+## CHG-0052 — 2026-12-27 03:54 IST — Phase 01
+Added Malayalam controls, separate bundle ID, consensus.py, tests and consensus_eval.py. First 64 fresh public validation clips reduced word edits from 197 to 188. Nine tests and three network-denied public bundle checks passed. Second group pending.
+
+## CHG-0053 — 2026-12-27 03:56 IST — Phase 01
+Repeat on all 59 remaining clips reduced edits from 240 to 233. Enabled comparison by default for Malayalam, built and installed Vartha Malayalam alongside Vartha, verified signature, installed offline Malayalam file decode and consent-disabled initial recording button. See docs/mac-evaluation.md. Local changes only.
+
+## CHG-0054 — 2026-12-27 04:04 IST — Phase 01
+Added mixed_eval.py. Network-denied original 0 12 on constructed long public pairs produced 204 edits of 566 words, 15 deletions, 28 insertions and 161 substitutions. Owner clarified mixed mode. New decoder under test.
+
+## CHG-0055 — 2026-12-27 04:07 IST — Phase 01
+First mixed revision reduced development errors to 132 but deletions rose to 17. Rejected. Shorter sections and revised verification reduced development errors to 116, including 6 deletions. Added timed review with original and alternate drafts, empty section flags, quiet input handling and separate Vartha Mixed bundle. Build and 16 offline tests passed. Restricted test process had Xbyak initialization failure before network-denied retry.
+
+## CHG-0056 — 2026-12-27 04:09 IST — Phase 01
+Installed Vartha Mixed separately. Repeat 12 pairs reduced edits 191 to 123 and deletions 34 to 19. Updated evidence, README, Mac guide and transfer. 90% unmet. No Git commit or push.
+
+## CHG-0057 — 2026-12-27 04:17 IST — Phase 01
+Preserved original mixed decoder and section ownership. Vartha Mixed 2 defaults suggestions off, stores optional readings separately, supports reversible section selection and protects manual edits. Separate build, Swift ReviewCheck and 18 offline tests passed. Public bundle parity pending.
+
+## CHG-0058 — 2026-12-27 04:18 IST — Phase 01
+Installed and launched Vartha Mixed 2 separately. Signature and network-denied parity passed for both settings, all three public control sections identical to the old off output with two review alternatives. UI confirmed mixed, suggestions off, spelling on, tuned off. No existing draft changed.
+
+## CHG-0059 — 2026-12-27 04:23 IST — Phase 01
+Reproduced English-only routing of a confirmed mixed passage using the installed worker offline. Added anchored mixed-context guard, older alternate and public checks. First rule changed no cases on 12 new long pairs (123 errors of 564 words for both). Reviewing adjacent duplicate repairs. No private reference score or training.
+
+## CHG-0060 — 2026-12-27 04:25 IST — Phase 01
+Installed and opened Mixed 3 separately. Local rerun recovered both scripts in the previously English-only section. Two changed sections retain original readings. Wrote ignored private comparison without copying audio. Public comparisons showed unchanged overall edits. 23 tests passed. Natural accuracy unscored.
+
+## CHG-0061 — 2026-12-27 04:32 IST — Phase 01
+Compared all three installed modes locally. Found missed English words and a shifted insertion in mixed mode. Added section-level specialist choices with Swift edit protection. Swift harness passed. Initial routing increased word edits from 155 to 163 over 529 words on public pairs 36–47. Do not promote this general rule.
+
+## CHG-0062 — 2026-12-27 04:34 IST — Phase 01
+Narrowed replacement of isolated words after three lone-word regressions. Public pairs 48–59 improved by eight substitutions on one recording, 11 unchanged. Added complete Malayalam-only and English-only readings for mixed section review. Built Mixed 4 separately. 29 Python tests and Swift review harness passed.
+
+## CHG-0063 — 2026-12-27 04:35 IST — Phase 01
+Mixed 4 installed separately and launched. Network-denied installed output contained both standalone readings exactly in each section of the current take and kept the previous mixed readings. Wrote private comparison. Final development repeat unchanged. See evidence/phase-01/mac-specialists.json.

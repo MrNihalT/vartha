@@ -1,6 +1,8 @@
 # Vartha speech lab
 
-> [Session transfer](../RESUME.md) · [Current comparison](bilingual.md#review-across-adjacent-sections). A fresh launcher reads the current server code. Close older sessions only after saving any wanted private work.
+For the installed offline application, use the [Mac guide](mac-evaluation.md). This page describes the separate browser interface.
+
+> [Session transfer](../RESUME.md) · [Browser comparison](bilingual.md#review-across-adjacent-sections). A fresh launcher reads the current server code. Close older sessions only after saving any wanted private work.
 
 Double-click **Vartha Test.command** in the project folder on this Mac. Keep its Terminal window open. The page works without internet. Close the page and press Control-C in that Terminal to shut down the local service. Reopen the launcher for a new session. Keep the page URL private because it includes the access key.
 

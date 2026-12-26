@@ -1,20 +1,23 @@
 # Vartha · Phase 01 technical feasibility
 
-**BLOCKED** · Required 1/10 · Optional 0/2 · Updated 2026-12-27T03:10:58.589043+05:30
+**BLOCKED** · Required 1/10 · Optional 0/2 · Updated 2026-12-27 04:35 IST
 
-[Resume here](RESUME.md) · [Gate](evidence/phase-01/gate.md) · HND-0037 · DEC-0026 · CHG-0046
+[Resume here](RESUME.md) · [Gate](evidence/phase-01/gate.md) · HND-0051 · DEC-0032 · CHG-0063
 
-Main implementation checkpoint `4a541dd`. Documentation follows in the transfer commit. Run `git status --short --branch` and `git log -2 --oneline` to confirm local state. The prior subject “complete phase 2” does not indicate gate approval.
+At transfer, main is at `6970778` with local Mac app, training, evidence and documentation changes. Preserve untracked files. The earlier browser lab is in `4a541dd`. Git alone cannot restore the native experiment.
+
+[Malayalam comparison](evidence/phase-01/mac-consensus.json) reduced word edits from 437 to 421 over 1,607 words. Enabled for Malayalam only. Original Vartha.app retained.
 
 ## Next experiment
 
-Score a consented, independently transcribed natural Malayalam–English take on the same cuts using Bilingual, Strict and Full phrases. Check final consonants and both words beside each switch. Without a reference, use [fresh public rows](docs/bilingual.md#review-across-adjacent-sections) and keep natural accuracy open.
+Use [Vartha Mixed 4](docs/mac-evaluation.md) with spelling enabled, tuned and Extra review off. Preserve all prior builds and any open takes. The owner reports good individual language modes and mixed errors. Mixed 4 now offers both individual readings per section. [Public repeat](evidence/phase-01/mac-specialists.json) reduced edits from 174 to 166 in 561 words, entirely from one pair. Public pairs 0–59 already used. Need independent human wording for conversational accuracy and the 90% goal. Keep private inputs and comparisons local and out of training.
 
 ## Verified and remaining
 
+- [Training evidence](evidence/phase-01/mac-ml-v1.json) covers 814 public training clips, 78 validation clips and two distinct test groups. Tuned Malayalam remains optional. The native window, signature and offline file path were verified on this host. Physical microphone capture is untested.
 - [Full phrases](evidence/phase-01/context.json) reduced word errors on constructed pairs from 74 to 70 in 263 reference words versus Strict. One pair regressed. The private mixed sample showed two suggestions. No human reference validates either change.
 - Rust CPU decoding and the Python speech lab run on the provisioned Mac. The [baseline report](docs/phase-01-pair.md) and [third sample](evidence/phase-01/sample-003.json) document earlier failures. No production selection.
-- The [transfer tests](docs/development.md) passed on this Mac. Windows access, real Metal execution, clean setup, license review, repeat measurements and packaged offline validation remain open. Development downloads are permitted. Runtime must stay offline.
+- The [transfer tests](docs/development.md) passed on this Mac. Windows access, real Metal execution, clean setup, license review, repeat measurements and cross-platform packaged validation remain open. Development downloads are permitted. Runtime must stay offline.
 
 | Phase | State | Current gate |
 | --- | --- | --- |
@@ -22,8 +25,8 @@ Score a consented, independently transcribed natural Malayalam–English take on
 | 01 Feasibility | BLOCKED | CPU build/models and three-clip measurements verified; output quality/full multilingual/platform evidence incomplete |
 | 02 App foundation | NOT_STARTED | No Tauri UI |
 | 03 Recording/consent | NOT_STARTED | Development test only, product consent gate open |
-| 04 Offline transcription/editor | NOT_STARTED | No UI workflow |
-| 05 Distribution | NOT_STARTED | No installer |
+| 04 Offline transcription/editor | NOT_STARTED | Mac prototype only, product workflow pending |
+| 05 Distribution | NOT_STARTED | Local Mac app only, distribution pending |
 | 06 Real-world validation | NOT_STARTED | No packaged real120+sec/3+speaker or novice setup test |
 | 07 Reliability | NOT_STARTED | Installed cross-platform QA pending |
 | 07A LAN transcript sharing | NOT_STARTED | Specification only, required after00–07 pass |
@@ -98,3 +101,26 @@ Next run git status --short --branch and read RESUME.md. Check natural switch re
 ## Transfer plan — 2026-12-27T03:09:01.923079+05:30 — Phase 01 — Codex
 
 Received HND-0035. Owner requests all project Markdown updated, a session handoff, commit and push. Main and origin/main both start at a910546. Preserve the accumulated Phase 01 implementation and history. Verify the transfer instructions, stage source and sanitized evidence, check privacy and push only this checkpoint. Phase 01 remains BLOCKED.
+
+## Plan — 2026-12-27T03:26:38.500965+05:30 — Phase 01 — Codex
+
+Received HND-0037 at clean main 6970778. Owner requests a local Mac application and actual Malayalam training while keeping English working. Scope this as a Mac evaluation build and supervised adaptation using public training speech. Keep private recordings out of training and benchmark on disjoint reference audio. No gate advancement, publication or push.
+
+## Transfer plan — 2026-12-27T03:43:51.468114+05:30 — Phase 01 — Codex
+
+Received HND-0039 on main at 6970778. Owner requests a documentation handoff. Reconcile the installed app, training evidence and local changes with the startup guides. Check links and defaults. Preserve all working files and private data.
+
+## Phase 01 plan — 2026-12-27 03:50 IST
+Check unused public speech, compare Malayalam spelling changes against original plus spelling and add Malayalam controls to a separate native build. Verify offline recognition and English. Natural references unavailable.
+Spacing trial rejected (CHG-0051). Check a separate validation split for acoustic consensus.
+First acoustic comparison improved public read-speech WER (CHG-0052). Repeat before selecting evaluation defaults.
+Plan 04:02 IST — measure deletion, substitution and insertion counts, exercise quiet and continuous speech and improve recovery. Preserve previous scores and bundles.
+Mixed mode confirmed by owner. CHG-0054 baseline. Need paired comparison, review UI and independent natural references.
+CHG-0055 development WER 20.5%, 6 deletions. Repeat and installed bundle checks in progress. 90% target unmet.
+Plan 04:15 IST — preserve the preferred off route as default. Keep optional suggestions outside the editor. Check identical mixed output on/off using public audio, build separately and verify.
+CHG-0057 — Vartha Mixed 2 built separately. Review checks and 18 Python tests passed.
+Plan 04:20 IST — rerun installed worker on existing take, diagnose routing and compare independent offline decoder drafts. Preserve prior app and all user edits. No natural WER without reference.
+CHG-0059 — Mixed routing failure reproduced. Test the final guard in a separate build and compare local drafts privately.
+Plan 04:29 IST — compare installed three modes on current take offline. Test time-aligned specialist routing and preserve manual review, use public tests for scoring.
+CHG-0061 — three installed modes compared offline, initial automatic rule regressed. Narrow the rule and keep section review.
+CHG-0062 — public pairs 48–59, 174 to 166 edits in 561 words. Verify exact installed specialist outputs and repeat earlier regressions.

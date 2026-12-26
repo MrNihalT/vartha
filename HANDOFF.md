@@ -499,3 +499,72 @@ Owner requested a Markdown refresh, handoff, commit and push. Repository `/Users
 3. See [context counts](evidence/phase-01/context.json) and [gate](evidence/phase-01/gate.md). On development pairs WER was 29.3% original, 28.1% Strict and 26.6% Full phrases. One pair regressed. Browser suggestions on owner audio remain unverified. HND-0035 covers prior UI tests and private locations. Windows, Metal, licensing, repeatability and packaged offline work remain open.
 
 Transfer checks on macOS arm64 used [these exact commands](docs/development.md). Default `cargo test --locked --offline --workspace` exited 101 because the default cache lacked hound. With the project cache and release target, Rust 8/8, tooling 11/11 and offline speech lab 20/20 passed, all exit 0. Rust formatting and both JavaScript syntax checks exited 0. Implementation staged diff and text checks passed. Physical microphone, new recognition benchmarks, Windows and packaged builds were not rerun. Local-only dependencies and private data do not transfer through Git.
+
+## HND-0038 — 2026-12-27T03:26:38.502138+05:30 — Phase 01 — Codex
+
+Received HND-0037 at clean main 6970778. Owner requests a local Mac application and actual Malayalam training while keeping English working. Scope this as a Mac evaluation build and supervised adaptation using public training speech. Keep private recordings out of training and benchmark on disjoint reference audio. No gate advancement, publication or push.
+
+## HND-0039 — 2026-12-27T03:41:27.575661+05:30 — Phase 01 — Codex
+
+[Native Vartha for Mac](docs/mac-evaluation.md) is installed at `~/Applications/Vartha.app` on the provisioned Mac. Start with Malayalam and Spelling enabled. The optional Tuned Malayalam decoder was trained on 814 public recordings. It did not consistently lower word error. English weights are unchanged. Next compare the same natural take against human references. Phase 01 remains BLOCKED, required 1/10 and optional 0/2.
+
+At /Users/nihalt/Documents/projects/vartha, main 6970778 with local changes in tools/mac, tools/malayalam, docs/mac-evaluation.md, evidence/phase-01, README and trackers. App and trained weights are ignored. Earlier speech lab preserved. See docs/mac-evaluation.md for commands and limits. Training, final evaluations, build, app launch, four spelling tests, codesign and network-denied audio checks exited 0. Initial short evaluation lacked 60 remaining eligible clips, so switched to two disjoint longer groups. Early Swift macro and icon compiler failures resolved. The app window was verified. No physical mic activation or private training. No Git push.
+
+Next run git status --short --branch and read RESUME.md. Preserve the Mac bundle, private caches and originals. Test natural Malayalam and English switches with independent references, then continue the open gate. No Phase 02 approval.
+
+## HND-0040 — 2026-12-27T03:43:51.468114+05:30 — Phase 01 — Codex
+
+Received HND-0039 on main at 6970778. Owner requests a documentation handoff. Reconcile the installed app, training evidence and local changes with the startup guides. Check links and defaults. Preserve all working files and private data.
+
+## HND-0041 — 2026-12-27T03:44:19.592856+05:30 — Phase 01 — Codex
+
+**Resume the native Mac experiment in the existing folder** `/Users/nihalt/Documents/projects/vartha`. Phase 01 is BLOCKED. Phase 00 passed. Required 1/10, optional 0/2. The owner requested a documentation transfer only. No new commit or push.
+
+1. Run `git status --short --branch -uall` and `git log -2 --oneline`. At transfer, main points to `6970778`. Read [RESUME.md](RESUME.md), the entry instructions, DEC-0027 and CHG-0047 through CHG-0050. Append a receipt after verification.
+2. Preserve untracked `tools/mac/`, `tools/malayalam/`, `docs/mac-evaluation.md` and `evidence/phase-01/mac-ml-v1.json`. Modified files include the root trackers, CODEX, PROMPTS, README, RESUME, docs/live-test.md, docs/phase-01-runbook.md and evidence/phase-01/gate.md. A clone at HEAD lacks the current work. Local-only files include `dist/Vartha.app`, `models/weights/indic-adapted/ml-v1/`, the environment and private caches. No clean, reset, reinstall or retraining is needed for startup.
+3. Open `~/Applications/Vartha.app`. Follow the [comparison steps](RESUME.md#next-experiment). Focus on conversational Malayalam endings and spacing while preserving English. The default is original decoder plus spelling. The tuned model had 238 versus 232 word errors on the first public group. On the second, original plus spelling had 210 versus 212 for tuned plus spelling. Do not reuse either group for independent validation. No private speech was used for training. The browser lab remains separate.
+4. The installed and build bundles and model directory were present at transfer. Verified app defaults against Swift source. `.cache/bilingual/bin/python tools/mac/test_orthography.py` passed 4/4 and `git diff --check` exited 0. No new recognition run, microphone activation or rebuild this session. See HND-0039 for the earlier build tests. Windows, Metal, real consented speech, repeatability, licensing and distribution gates remain open. Development downloads allowed, inference offline. Keep personal material private. No Phase 02 or release approval.
+
+## HND-0042 — 2026-12-27 03:50 IST — Phase 01 — Codex
+Received HND-0041. Verified dirty main 6970778, both bundles, ml-v1 and four spelling tests. Preserve the installed app and prior files.
+
+## HND-0043 — 2026-12-27 03:56 IST — Phase 01 — Codex
+At /Users/nihalt/Documents/projects/vartha on main 6970778 preserve HND-0041 dirty files plus tools/mac, tools/malayalam, evidence/phase-01/mac-consensus.json, docs/mac-evaluation.md and updated README, RESUME, trackers. No commit or push. Installed ~/Applications/Vartha Malayalam.app separately. Earlier bundles unchanged. Phase 00 passed, 01 BLOCKED, required 1/10 optional 0/2.
+
+See docs/mac-evaluation.md for commands. Nested sandbox and download DNS failures resolved with approved execution. Swift typecheck scope error fixed before build. Network-denied spacing_eval.py, consensus_eval.py and --replicate exited 0. Rejected spacing. 123 distinct public validation clips exhausted. Nine Mac tests, build.py, --code-only, strict signature, public ml/en/both file checks and installed ml compare check passed. UI confirmed Malayalam, comparison and spelling enabled, tuned off, consent unchecked and Record disabled. No microphone or private speech used. Rust unchanged and not rerun.
+
+Next read RESUME.md line 1, git status -sb -uall. Compare identical consented natural speech with independent references, comparison on/off. Preserve public splits and excluded test rows. Metal, Windows, licensing and other gate checks remain open. No Phase 02 or distribution.
+
+## HND-0044 — 2026-12-27 04:02 IST — Phase 01
+Verified HND-0043 dirty main, current consensus and worker. Owner reports missing words and estimates 60–70% coverage. Target over 90%. No reference for this take yet.
+
+## HND-0045 — 2026-12-27 04:09 IST — Phase 01
+Verified dirty main 6970778 in /Users/nihalt/Documents/projects/vartha. Preserve HND-0043 files plus tools/mac/coverage_ml.py, test_coverage.py, Swift, builder, worker, tools/malayalam/mixed_eval.py, evidence/phase-01/mac-mixed.json and updated docs and trackers. All local. Three private Mac bundles retained. No upload or private speech use.
+
+See docs/mac-evaluation.md for commands. Both groups and revisions ran network denied, exit 0. 16 tests, Swift typecheck, build, strict signature and installed --check-audio both compare passed (5 segments, both scripts). Window showed mixed and spelling enabled, tuned off. Consent was checked at observation despite source default false. Agent did not interact with checkbox or microphone. Verify cold start before capture. Review playback untested. Rust unchanged. No 90% claim.
+
+Next read RESUME.md line 1, git status -sb -uall. Need authorized natural mixed reference and timestamps, inspect omissions and review flow. Phase 00 passed, Phase 01 BLOCKED 1/10 required and 0/2 optional. Metal, Windows, licensing and gate remain open. No Phase 02.
+
+## HND-0046 — 2026-12-27 04:15 IST — Phase 01
+Received HND-0045 on dirty main 6970778. Verified installed and built bundles, weights and spelling tests. Owner reports mixed speech works best with switch checking off.
+
+## HND-0047 — 2026-12-27 04:18 IST — Phase 01
+Main 6970778 at /Users/nihalt/Documents/projects/vartha. Preserve HND-0045 dirty files plus tools/mac/ReviewCheck.swift and check_mixed_parity.py. Changed worker, Swift, builder, test_coverage and guides/trackers. Installed Vartha Mixed 2 separately via local build clone, build.py --code-only and clone to Applications. No commit or push. Preserve all open drafts. No microphone operation by agent.
+
+See docs/mac-evaluation.md. Swift ReviewCheck, 18 offline tests, build, signature and offline parity exited 0. Confirmed settings in the running window. No natural references or accuracy verification, no Rust changes or retest. Next read RESUME.md line 1, git status -sb -uall. Prioritize authorized natural mixed references over constructed pairs. Phase 00 passed, Phase 01 BLOCKED 1/10 required 0/2 optional. 90% unmet, remaining gates unchanged. No Phase 02.
+
+## HND-0048 — 2026-12-27 04:20 IST — Phase 01
+Received HND-0047 on dirty main 6970778. Verified installed builds and one matching temporary take. Owner requests local comparison with existing audio. No training, upload or change to the open take.
+
+## HND-0049 — 2026-12-27 04:25 IST — Phase 01
+Main 6970778, /Users/nihalt/Documents/projects/vartha. Preserve HND-0047 changes, modified tools/live-test/bilingual.py, Mac worker, builder, Swift, tests and docs. New mixed_context.py, test_mixed_context.py, check_context_mac.py and switch_stress.py. No Git commit or push. Installed Vartha Mixed 3 separately via code-only clone. Keep existing apps and takes intact. Original and revised comparisons in ignored private/phase-01/current-mix. No private training, external inference or mic activation. Playback links depend on temporary audio still existing.
+
+Network-denied installed worker comparisons, 23 tests, long and short public probes, build and signature exited 0. See docs/mac-evaluation.md. No public WER improvement, owner confirmed language only. No fresh human transcript. HTML playback and new UI actions untested, Rust unchanged. Next read RESUME.md line 1 and git status -sb -uall. Obtain independent natural references before scoring. Phase 00 passed, 01 BLOCKED 1/10 required 0/2 optional. Quality, licensing, repeatability, Metal and Windows remain open. No Phase 02.
+
+## HND-0050 — 2026-12-27 04:29 IST — Phase 01
+Received HND-0049. Verified dirty main 6970778, current Mixed 3 mixed selection and matching temporary take. Owner reports isolated languages work, combined mode fails. Do not modify live draft or retain raw audio.
+
+## HND-0051 — 2026-12-27 04:35 IST — Phase 01
+Dirty main 6970778 at /Users/nihalt/Documents/projects/vartha. Preserve HND-0049 files, new tools/mac/specialists.py, test_specialists.py, evidence/phase-01/mac-specialists.json and modified worker, mixed_context, Swift, ReviewCheck, test_coverage, builder and docs. No commit or push. Keep older bundles and open takes. Comparison in ignored private/phase-01/mode-check depends on temporary audio for playback. No private training, mic activation or uploads.
+
+See docs/mac-evaluation.md. Swift review harness, 29 Python tests, both public comparisons, cloned code-only build, signature and installed three-mode comparison passed under local checks. Word errors still evident. No independent conversational WER. New UI playback and comparison links untested. Rust unchanged. Next read RESUME.md line 1 and git status -sb -uall. Preserve earlier work, check real references. Phase 00 passed, 01 BLOCKED 1/10 required 0/2 optional. 90% and other gates open. No Phase 02.

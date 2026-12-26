@@ -1,0 +1,31 @@
+{
+  "validation_sha256": "0a118e7e8920fd31f283cfdc0c55fc00537e93c726b3e0727aebc6700b3bacce",
+  "first": {
+    "clips": 64,
+    "changed": 17,
+    "improved": 7,
+    "regressed": 1,
+    "words": 768,
+    "base_spell_errors": 197,
+    "consensus_errors": 188,
+    "characters": 6713,
+    "base_character_errors": 286,
+    "consensus_character_errors": 277,
+    "samples": 11544960,
+    "seconds": 53.38343879099557
+  },
+  "repeat": {
+    "clips": 59,
+    "changed": 14,
+    "improved": 8,
+    "regressed": 2,
+    "words": 839,
+    "base_spell_errors": 240,
+    "consensus_errors": 233,
+    "characters": 7290,
+    "base_character_errors": 459,
+    "consensus_character_errors": 447,
+    "samples": 11749440,
+    "seconds": 50.41405670899985
+  }
+}

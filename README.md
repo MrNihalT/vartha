@@ -1,14 +1,18 @@
 # Vartha
 
-**[Resume the project](RESUME.md)** · [Current gate](evidence/phase-01/gate.md) · [Run the local lab](docs/live-test.md)
+**[Resume the current session](RESUME.md)** · [Mac app guide](docs/mac-evaluation.md) · [Phase 01 gate](evidence/phase-01/gate.md)
 
-On the provisioned Mac, open **Vartha Test.command**. Bilingual provides the live draft. Full phrases checks neighboring sections after Stop. Replay suggestions before accepting them. The [development results](docs/bilingual.md#review-across-adjacent-sections) include regressions. Human-reviewed conversational accuracy remains open.
+Vartha is an offline speech recorder and transcript editor for Malayalam, English and mixed conversations. The current native Mac build is a local evaluation app. **The Mac source, training files and newest handoff are uncommitted.** Continue in the existing working folder on this Mac.
 
-Vartha is a planned offline-first desktop recorder and transcript editor for the Capture the Conversation challenge. It is intended to help organizers turn consenting multilingual discussions into readable, editable records, with Malayalam, English and mixed-language speech as priorities.
+## Use the Mac app
 
-Phase 00 bootstrap is **PASSED** after verified Git initialization and 8/8 bootstrap checks. Phase 01 remains BLOCKED: the Rust CPU CLI now builds offline, both local model weights pass integrity checks, and three supplied recordings have real measurements. The first and third recordings fail quality checks and the multilingual/platform gate is incomplete. No desktop app or installer exists. Phase 02 is not authorized.
+Open `~/Applications/Vartha Mixed 4.app` in Finder. Choose **Malayalam**, **Malayalam + English** or **English**. Import a recording or obtain consent from everyone before recording. Stop to transcribe. Replay and edit the draft, then save text before clearing or rerunning. The app bundles the recognizers and runtime. It needs no browser or internet connection.
 
-The intended stack is Rust with Tauri 2 and React/TypeScript. Rust will own recording consent, audio, local persistence and inference. Whisper Small (multilingual) and Whisper Large V3 Turbo Q5_0 are initial evaluation candidates, not validated dependencies or quality claims. CPU inference is the first baseline; acceleration requires measurements.
+For Malayalam, start with **Spelling on** and **Tuned Malayalam off**. The [trained decoder](docs/mac-evaluation.md#training-and-evaluation) used 814 public clips. It did not consistently improve word accuracy. The next task is to check everyday Malayalam, endings and language switches against independently reviewed speech while keeping English stable.
+
+## Development status
+
+Phase 00 passed. Phase 01 remains blocked on quality and platform checks. The SwiftUI app is an Apple Silicon experiment. The separate [browser lab](docs/live-test.md) supports live comparisons via **Vartha Test.command**. The planned cross-platform product retains the Rust core. No production model, distributable installer or Phase 02 approval exists.
 
 Start with [AGENTS.md](AGENTS.md), [CODEX.md](CODEX.md), [PROGRESS.md](PROGRESS.md), [DECISIONS.md](DECISIONS.md), [CHANGELOG.md](CHANGELOG.md) and the latest [HANDOFF.md](HANDOFF.md).
 
@@ -23,8 +27,8 @@ Start with [AGENTS.md](AGENTS.md), [CODEX.md](CODEX.md), [PROGRESS.md](PROGRESS.
 - [Evidence handling](evidence/README.md)
 - [Phase 00 gate report](evidence/phase-00/gate-recheck-20261226.md)
 
-The developer lab supports local microphone and file tests. Product recording and packaging remain future work. The required design obtains affirmative consent before capture, keeps a visible recording indicator, and processes locally after model provisioning. No audio was recorded or uploaded during bootstrap. Host-approved browser/LAN transcript sharing is a later required feature, with expiring codes, local URL/QR, read-only downloads and revocation; it is specified but unimplemented. Do not add participant recordings, transcripts, credentials, weights or generated binaries to Git. `.gitignore` is a guardrail; review every staged change.
+The developer lab supports local microphone and file tests. Physical microphone capture and distribution packaging still need validation. The required design obtains affirmative consent before capture, keeps a visible recording indicator, and processes locally after model provisioning. No audio was recorded or uploaded during bootstrap. Host-approved browser/LAN transcript sharing is a later required feature, with expiring codes, local URL/QR, read-only downloads and revocation; it is specified but unimplemented. Do not add participant recordings, transcripts, credentials, weights or generated binaries to Git. `.gitignore` is a guardrail; review every staged change.
 
 The [official challenge](https://makerfaire.in/makewithmakey/challenges/1) and [sprint guide](https://makerfaire.in/makewithmakey/guide) were checked on 2026-12-26. The verified deadline is 2027-01-20 at 23:59 IST. Submission preparation remains Phase 10; no registration, publication or submission has occurred. An open-source license must be selected before publication; no project license is granted by this bootstrap.
 
-AI disclosure: OpenAI Codex assisted with bootstrap research, Rust PoC source and developer evaluation tooling. This includes the local speech lab and its evaluation scripts. Three private recordings were tested without human references. Public reference measurements are development checks. No fabricated transcripts or benchmarks. Expand this disclosure as development proceeds.
+AI disclosure: OpenAI Codex assisted with bootstrap research, Rust PoC source and developer evaluation tooling. This includes the Mac evaluation app, Malayalam training pipeline and browser lab. Three private recordings were tested without human references. Public reference measurements are development checks. No fabricated transcripts or benchmarks. Expand this disclosure as development proceeds.
