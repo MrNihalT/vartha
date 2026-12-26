@@ -44,3 +44,77 @@ Owner added english.opus and requested matched testing plus conversion/Rust para
 ## DEC-0012 — 2026-12-27T00:29:47.838770+05:30 — Phase 01 — Codex
 
 Owner resumed work, superseding the pause in DEC-0011. The cached package lacks CLI source. Use a separate C API executable with identical static archives to isolate Rust effects. [Two-recording report](docs/phase-01-pair.md) shows exact parity but leaves shared native behavior unresolved. Preserve DEC-0007 and DEC-0010. Revisit with references and an independent build when available.
+
+## DEC-0013 — 2026-12-27T01:13:24.289853+05:30 — Phase 01 — Codex
+
+Twelve explicit ml tests on clip 1 failed to recover readable Malayalam. Small produced no Malayalam characters in three windows. Turbo repeated only 3, 2 and 1 distinct Malayalam characters respectively. Disabling BLAS and Accelerate together or disabling timestamps separately yielded zero Malayalam characters for both models. A Malayalam script prompt gave one whitespace token per model, with only five distinct Malayalam characters for Small and none for Turbo. No new fixture, WER/CER or default change. Retain DEC-0007 and strict safeguards. [Evidence and commands](evidence/phase-01/ml-check.json). Cached whisper.cpp 1.8.3 builds and probes exited 0. No Rust edits or test rerun. Raw data ignored under private/phase-01/ml-check/. Main a910546, uncommitted tracker, RESUME and ml-check.json updates only. Phase 01 BLOCKED, required 1/10, optional 0/2. Next run git status --short --branch and read RESUME.md line 1. Seek a short authorized Malayalam-only control with verbatim reference before further tuning. HND-0018 platform and privacy constraints remain. No downloads, Git/DNS repair or Phase 02.
+
+## DEC-0014 — 2026-12-27T01:18:24.629681+05:30 — Phase 01 — Codex
+
+Small detected ml (0.984945) but produced zero Malayalam characters in both modes and rejected 41–43 s. Turbo detected en (0.585187) and produced zero Malayalam characters automatically. Explicit ml gave 218 Malayalam-block characters with only three distinct code points and a rejected 30–60 s segment. Neither produced readable Malayalam. No reference or independent listening review, WER/CER or baseline selection. Retain DEC-0007. Treat owner-described Malayalam as a third local trial pending reference review. [Sanitized evidence](evidence/phase-01/sample-003.json) counts whitespace tokens and U+0D00–U+0D7F across full output including rejects.
+
+Apple afinfo and direct afconvert failed to open the AAC. Initial OBS library load lacked rpath. DYLD_LIBRARY_PATH=/Applications/OBS.app/Contents/Frameworks python3 private/phase-01/sample-003/convert.py exited 0 using existing OBS decoder. All 1990 frames decoded, 1024 samples per channel each, stereo averaged, no manual padding trim, Apple PCM SRC 127 to 679253 samples. Original hash unchanged. In that private folder python3 measure-one.py MODEL MODE r1 ran Small then Turbo for auto then ml, four exits 0. Same CPU configuration as HND-0018. python3 review.py exit 0, private files ignored. No Rust changes or rebuild.
+
+Main a910546 with HND-0020 edits retained. Uncommitted trackers, README, CODEX, PROMPTS, RESUME, gate and new sample evidence. Start with git status --short --branch and RESUME.md line 1. Review private/phase-01/sample-003/review.md locally with a verbatim reference. Phase 01 BLOCKED 1/10 required, 0/2 optional. Platform, provenance and quality gates remain. No downloads, Git/DNS work, uploads or Phase 02.
+
+## DEC-0015 — 2026-12-27T01:23:48.834600+05:30 — Phase 01 — Codex
+
+Received HND-0022 at main a910546 with its dirty work intact. Research only. Select [IndicConformer Malayalam INT8](https://huggingface.co/akm9191/sherpa-onnx-indicconformer-ml-int8) as first Malayalam trial candidate. Its community export of the [120M model](https://huggingface.co/ai4bharat/indicconformer_stt_ml_hybrid_ctc_rnnt_large) has 137677591 bytes, a restricted Malayalam vocabulary and corrected subsampling metadata. The author reports 26.7% WER and 5.8% CER on 60 FLEURS clips. The corrected FP32 comparison had lower WER (25.3%) and higher CER (6.1%). Prefer the smaller ready export for feasibility. [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) supports macOS arm64 and Rust. For switches, evaluate [Whisper Small Manglish](https://huggingface.co/jona276/whisper-small-manglish) separately. Its author reports 44.38% WER on 500 different clips. These scores cannot rank models across datasets.
+
+system_profiler SPHardwareDataType and uname -m confirmed M5, 10 cores, 16 GB, arm64 after sysctl denial. No matching weights found in project or checked caches. No sherpa_onnx in active Python. No downloads, audio access, inference, code tests or Git changes to the index. Only PROGRESS, RESUME and append-only logs updated. BLOCKED 1/10 required, 0/2 optional. DEC-0007 baseline unchanged. Next read RESUME.md line 1 and git status --short --branch. Owner authorization needed to lift no-download constraint before fetching the model and runtime. Verify hashes, upstream terms and attribution, segment sample 003 at speech pauses for offline CTC, measure actual performance and compare with human reference before selecting. No Phase 02.
+
+## DEC-0016 — 2026-12-27T01:27:24+05:30 — Phase 01 — Codex
+
+Received HND-0023 at a910546. Owner permits development downloads and requires offline runtime. Supersedes prior download restriction. Preserve dirty work and Git/DNS constraints. For mixed speech test jona276/whisper-small-manglish before Malayalam-only candidates. Pin and verify weights, integrate locally, test with network denied and preserve private outputs. Phase 01 BLOCKED.
+
+## DEC-0017 — 2026-12-27T01:34:19.087585+05:30 — Phase 01 — Codex
+
+Development downloads are authorized. Inference must work offline. [Manglish trial](docs/phase-01-manglish.md) verified CPU inference with networking denied. Mixed output contains both scripts. Accuracy and English-only behavior remain unresolved. No default selected. Retain DEC-0007 defaults. Offer --timing windows for models without reliable timestamps. Explicit ml yielded 249 Malayalam code points and 50 ASCII letters in 9.235 s on clip 001. Malformed bytes from the first attempt remain in retried_windows. Approximate input ranges only. Review before any use.
+
+Main a910546 under /Users/nihalt/Documents/projects/vartha. HND-0023 changes preserved. Uncommitted changes in models/manifest.json, scripts/convert_manglish.py, crates/asr/src/engine.rs and model.rs, tools/asr-cli/src/main.rs, docs and trackers. [Evidence](evidence/phase-01/manglish.json). New target/manglish release, original target/cpu preserved. Offline locked build, eight Rust tests, Clippy with warnings denied, fmt after formatting and eleven Python tests passed. All 18 private diagnostics exited 0. No Git writes or DNS repairs.
+
+Start with git status --short --branch and RESUME.md line 1. Review ignored private/phase-01/manglish/review.md with owner references before scoring. Development downloads approved, no audio upload. No default or approval for Phase 02. Phase 01 BLOCKED pending quality, repeats, Metal, Windows and reproducibility/licensing. Required 1/10 and optional 0/2.
+
+## DEC-0018 — 2026-12-27T01:38:26+05:30 — Phase 01 — Codex
+
+Received HND-0025, dirty main preserved. Owner rejects mixed output and requests real-time UI for testing. Build a developer-only loopback test page with explicit consent, chunked microphone, playback, file comparison, local workers and Malayalam CTC. No change to planned desktop stack, LAN or phase gate. Check offline models, UI and privacy.
+
+## DEC-0019 — 2026-12-27T01:50:42+05:30 — Phase 01 — Codex
+
+Received HND-0027, prior dirty main preserved. Owner finds Malayalam CTC good for Malayalam but poor for English and mixed Whisper weak in Malayalam. Evaluate a joint model on local controls, integrate viable candidate in lab. Gama reports mixed Malayalam read speech results. Inspect pinned archive before use. Phase 01 BLOCKED.
+
+## DEC-0020 — 2026-12-27T02:00:34+05:30 — Phase 01 — Codex
+
+First ten eligible FLEURS clips per language used for development. Initial paired WER 44.4% vs Gama 47.2%. Adding pause separation reduced paired WER to 30.8% but degraded English-only. Raised minimum pause and retained mixed context for corroborated short terms. Freeze before next ten clips per language. Testing combined local strategy plus Gama alone and existing choices. No gate change.
+
+## DEC-0021 — 2026-12-27T02:09:36.472353+05:30 — Phase 01 — Codex
+
+Keep Bilingual and Gama in the [lab](docs/bilingual.md) as experimental choices. Final FLEURS offset 40 yielded 30.4% paired WER vs 46.9% Manglish. Malayalam alone regressed to 66.0% vs 47.9% IndicConformer. English alone 6.0% vs 5.4% Parakeet. Do not treat constructed read-speech switches as natural conversation quality. No production default. New private drafts in private/phase-01/lab-bilingual/review.md. No owner audio upload.
+
+Main a910546 with all prior work preserved, uncommitted. Updated Vartha Test.command, tools/live-test, docs/live-test.md, docs/bilingual.md, evidence/phase-01/bilingual.json, gate and trackers. Offline check_languages.py 40 and verify-combo.py lab-bilingual exited 0 under macOS network denial. Scoped downloads for development only. Earlier first-rows endpoint failed 501, used public parquet shards. Browser smoke passed simulated mic, sample playback, clear, scoring, WAV and narrow layout before final routing refinement. Final decoder separately tested offline. Launched new loopback lab, prior user session retained. No Rust changes or reruns this increment.
+
+Next read RESUME.md and git status --short --branch. Use human references to inspect natural switches and false English replacements. Phase 01 remains BLOCKED, required 1/10, optional 0/2. Outstanding quality, repeatability, accelerator, Windows and licensing checks unchanged. No Git/DNS repairs or phase advance.
+
+## DEC-0022 — 2026-12-27T02:17:39.173233+05:30 — Phase 01 — Codex
+
+Received HND-0029 on dirty main a910546. Owner likes Bilingual and requests further improvement. Preserve its decoder as a selectable baseline, evaluate an alternative with identical inputs and new reference rows, and verify the local UI. No private uploads, Git/DNS repairs or gate changes.
+
+## DEC-0023 — 2026-12-27T02:27:44.278159+05:30 — Phase 01 — Codex
+
+The [Bilingual+ trial](docs/bilingual.md) targets Malayalam endings and switches. The lab opens with original Bilingual first, Bilingual+ second and optional longer phrases. Final paired WER 29.3% vs 26.7%, exact joins 5/10 vs 4/10. Neither has proven natural switch quality. Next compare a consented natural take with a human reference and inspect exact words around switches. Offline runtime, development downloads allowed.
+
+Extends DEC-0022. Retain original Bilingual first because the paired improvement did not carry over to exact switch words. Longer phrases trade delay for fewer cuts. No production selection.
+
+## DEC-0024 — 2026-12-27T02:36:41.985071+05:30 — Phase 01 — Codex
+
+Extends DEC-0023. Check first-column text against a second local decode of the same section with silence padding. Use Gama and the relevant specialist to limit unsupported substitutions. A free-form text rewrite risks changing the speaker's meaning. Keep both original and proposed drafts available. Offset 90 exploratory check_review.py exited 0 with three improved drafts out of 30, none worse by WER. Added a chillu check and a guard against flipping English-only drafts into Malayalam. Eight review unit tests passed. Fresh evaluation and UI checks pending.
+
+## DEC-0025 — 2026-12-27T02:46:20.126165+05:30 — Phase 01 — Codex
+
+[Full phrases](docs/bilingual.md) checks across adjacent sections after Stop, with alternate and undo controls. Browser showed two highlighted words in the mixed sample. Natural correctness unverified. Development pairs WER 28.1% Strict vs 26.6% Full phrases. One pair regressed. Phase 01 BLOCKED, required 1/10 and optional 0/2.
+
+Extends DEC-0024. Keep the strict check before the longer decode to preserve earlier fixes. Additional latency and possible wrong substitutions justify retaining original and alternate readings. No production choice.
+
+## DEC-0026 — 2026-12-27T03:11:58.090786+05:30 — Phase 01 — Codex
+
+Owner authorized a commit and push of accumulated Phase 01 work. Separate the implementation checkpoint from the documentation commit so the handoff can name the tested revision. Keep historical measurements and append-only logs. The current resume guide supersedes earlier startup prompts. No model, release or phase approval follows from this transfer.

@@ -1,6 +1,8 @@
 # Copy/paste prompts for Codex and Antigravity
 
-## 1. First session (Codex)
+Use [the current transfer prompt](#6-continue-the-current-phase-01-investigation) for this checkout. Phase 00 has already passed.
+
+## 1. Historical bootstrap prompt (completed)
 Open the dedicated Vartha project root containing AGENTS.md and CODEX.md.
 Read all project instruction/status/decision/change/handoff files. This project is the Capture the Conversation challenge; do not modify any unrelated research repository. CODEX.md is the master specification and phase map. Use Rust as the primary app/core language, with the proposed Tauri desktop shell and React/TypeScript UI. Evaluate and pin Rust crates and native engines phase by phase; do not use Flutter. PROGRESS.md is the current state. Verify actual paths and Git rather than assuming code exists. Execute Phase 00 only, set up the project inventory and required documentation, validate its acceptance gate and record real test results and limitations. Make small checkpoints and update PROGRESS.md and CHANGELOG.md after every meaningful increment, and HANDOFF.md on stop. Ask me only for essential decisions, permissions, or resources. Do not start later phases. Finish with phase status, changed files, tests/evidence, blockers and the exact next task. Do not pretend unfinished work is complete.
 
@@ -16,6 +18,6 @@ You are taking over the existing Vartha project from another coding agent. Read 
 ## 5. Final audit
 Read the full project docs and actual release tree. Verify every MUST HAVE independently against actual installed-app tests, consenting real 120+ second multi-speaker discussion, timed novice setup, and visible recording consent. Check offline claims and both tested OSs. Run relevant regression checks, prepare checksums, install guide, known limitations, demo and submission checklist. Report any unverified or unmet gate, don't submit or publish without my approval.
 
-## 6. Continue Phase 01 after paired trials
+## 6. Continue the current Phase 01 investigation
 
-Continue Vartha Phase 01 from RESUME.md and HND-0018. Phase 01 remains BLOCKED after two recordings. English trials completed. Eight direct native comparisons matched Rust exactly, including the first recording’s failures. No default model selected. Next, review the ignored private/phase-01/pair/review.md locally against the recordings with human references. Obtain a separate authorized Malayalam fixture and confirm natural mixing. Preserve earlier trials, both originals and all dirty work. No Git/DNS repairs, downloads, publication or Phase 02.
+> Continue Vartha Phase 01 in /Users/nihalt/Documents/projects/vartha. Read RESUME.md, AGENTS.md, CODEX.md, PROGRESS.md, DECISIONS.md, CHANGELOG.md and the newest HANDOFF.md entry (HND-0037 at transfer). Check Git and preserve existing work. Start with natural Malayalam endings and English switches in Full phrases. Compare the same take against Strict and the original using a human reference. Keep private data local and inference offline. Development downloads are allowed. Stop at the Phase 01 gate.

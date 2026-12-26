@@ -1,19 +1,35 @@
-> [Current comparison](../../docs/phase-01-pair.md). Phase 01 remains BLOCKED after two recordings. English trials completed. Eight direct native comparisons matched Rust exactly, including the first recording’s failures. No default model selected.
+# Phase 01 acceptance gate — BLOCKED
 
-# Phase 01 acceptance gate — BLOCKED after two recordings
+[Resume](../../RESUME.md) · [Lab comparison](../../docs/bilingual.md#review-across-adjacent-sections) · [Aggregate counts](context.json)
+
+On ten constructed pairs Full phrases reduced errors from 74 to 70 out of 263 words compared with Strict. One pair regressed. The three private recordings have no human reference scores. Natural Malayalam endings and switches require independent review. The lab is a development tool and no production decoder has been selected.
+
+## Earlier measurements
+
+> [Second pass](review.json) reduced paired edits from 70 to 60. Exact joins stayed at 5/10. Natural quality remains unresolved.
+
+> [Bilingual+ comparison](refined.json) improved overall paired error but lost one exact join match. Natural switching and endings remain unresolved.
+
+> [Bilingual lab results](../../docs/bilingual.md). Phase 01 remains BLOCKED pending natural reference scoring and remaining technical gates.
+
+> [Mixed model follow-up](../../docs/phase-01-manglish.md). Baseline results below remain historical.
+
+> [Current comparison](../../docs/phase-01-pair.md). Phase 01 remains BLOCKED after three recordings. The new Malayalam control also failed transcription. Eight direct native comparisons matched Rust exactly, including the first recording’s failures. No default model selected.
+
+## Baseline checks
 
 2026-12-27 IST. Phase00 remains approved/PASSED; Phase01 incomplete (1/10 required,0/2 optional). No Phase02. Owner defers Git/DNS repair; no retries this session.
 
 | Requirement | Current evidence | Remaining |
 | --- | --- | --- |
-| Preserve/checkpoint | Existing dirty work, original audio and Phase00 backups preserved | Git checkpoint deferred, not retried |
+| Preserve/checkpoint | Implementation checkpoint `4a541dd`, private data excluded | Verify the latest docs commit and local setup on transfer |
 | Native prerequisites | Existing CMake4.5.2/cache/lock used; locked offline CPU builds pass | Full reproducible clean-checkout/toolchain review |
-| Rust whisper-rs integration | CPU library/CLI executes actual Small/Turbo;7 tests/Clippy/build pass | Readable, faithful, safely timestamped transcripts not yet demonstrated |
+| Rust whisper-rs integration | CPU library/CLI executes actual Small/Turbo. Eight Rust tests passed at transfer | Readable, faithful, safely timestamped transcripts not yet demonstrated |
 | Models | Both actual byte counts and SHA-256 match expected values | Complete native/dependency/license provenance review; no distribution claim |
-| Authorized language evaluation | Two private recordings including the new English trial | Separate English/Malayalam/natural-mixed samples and human references/readability |
-| Time/RTF/memory | Eight Rust rows across both clips with isolated getrusage RSS; [exact comparison](single-audio/comparison.json) | Repeated/broader measurements; no WER/CER without references |
+| Authorized language evaluation | Three private recordings including [sample 003](sample-003.json) | Separate English/Malayalam/natural-mixed samples and human references/readability |
+| Time/RTF/memory | Twelve Rust rows across three clips with isolated getrusage RSS; [exact comparison](single-audio/comparison.json) | Repeated/broader measurements; no WER/CER without references |
 | Original script/code switching | First clip greedy outputs have zero Malayalam-block characters; Small corrupt tail, Turbo poor text | Quality investigation and source/reference confirmation |
-| Offline operation | Build offline; runtime used only existing local weights, no upload | Independent disconnected or enforced no-network validation unrun |
+| Offline operation | [Manglish CLI ran with network denied](manglish.json) | Packaged end-to-end verification pending |
 | Metal | Not attempted this session; CPU only | Real available device execution/performance evidence |
 | Windows | No access arranged, no new claim | Native build and separate runtime validation |
 | Baseline recommendation | Withheld; faster Small still fails quality on this clip | Measured corpus-based reliable baseline |

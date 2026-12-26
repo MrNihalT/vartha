@@ -8,6 +8,10 @@ Later evaluation reports must identify engine/model version and SHA-256, license
 
 Keep real audio, transcripts, consent records with personal information, reviewer-only videos and private screenshots outside the repository. Use anonymous fixture IDs and consented/redacted summaries here. Only explicitly approved, licensed synthetic or consented fixtures may be checked in. No raw environment dumps or secrets. Check Git status and staged diff before commits; ignore rules cannot identify every sensitive file.
 
-Phase01 current evidence: [blocked gate](phase-01/gate.md), [failed provisioning](phase-01/provision-attempts.json), [engineering checks](phase-01/checks-increment2.json), [live access recheck](phase-01/access-recheck.json) and [unmeasured benchmark status](phase-01/benchmark-status.json). No raw speech benchmarks exist. When actual runs become possible, the harness writes private transcripts/logs/measurements under ignored private/phase-01/; review/redact before publishing aggregates. Model metadata is not local-byte verification, requested Metal is not verified execution, and build attempts stopping at dependency resolution are not compilation.
+Historical Phase 01 provisioning evidence includes [blocked gate](phase-01/gate.md), [failed provisioning](phase-01/provision-attempts.json), [engineering checks](phase-01/checks-increment2.json), [live access recheck](phase-01/access-recheck.json) and [unmeasured benchmark status](phase-01/benchmark-status.json). This early snapshot predates the speech benchmarks. When actual runs become possible, the harness writes private transcripts/logs/measurements under ignored private/phase-01/; review/redact before publishing aggregates. Model metadata is not local-byte verification, requested Metal is not verified execution, and build attempts stopping at dependency resolution are not compilation.
 
-Current [two-recording measurements](phase-01/pair/results.json) and [report](../docs/phase-01-pair.md) follow the [pause manifest](phase-01/pause-20261227.json).
+The [two-recording measurements](phase-01/pair/results.json) and [report](../docs/phase-01-pair.md) follow the [pause manifest](phase-01/pause-20261227.json).
+
+## Current Phase 01 evidence
+
+Read the [gate](phase-01/gate.md), [combined review counts](phase-01/context.json) and [comparison protocol](../docs/bilingual.md#review-across-adjacent-sections). The earlier [strict review](phase-01/review.json) used whole clips. Compare modes on identical inputs within a report. Participant recordings remain unscored without human references.

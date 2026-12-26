@@ -1,10 +1,10 @@
-> See the [current comparison](phase-01-pair.md) and [resume guide](../RESUME.md). Earlier checkpoints below are historical. No Git/DNS repairs or downloads.
+# Phase 01 runbook
 
-> Current owner instruction: do not attempt Git/DNS repair or repeat provisioning. Existing CMake, lock/cache and both verified weights are usable. The [two-recording report](phase-01-pair.md) and latest HANDOFF/PROGRESS are current. Git/provisioning recipes below are historical preparation, not authorized next actions.
+Start with [RESUME.md](../RESUME.md) and the [current gate](../evidence/phase-01/gate.md). The active experiment uses [Full phrases](live-test.md) at implementation checkpoint `4a541dd`. Verify the working tree first, then use the [offline checks](development.md) and [evaluation protocol](bilingual.md#review-across-adjacent-sections). Keep recordings, typed references and local launch URLs private.
 
-# Phase 01 resume runbook
+## Historical setup record
 
-Phase 01 is authorized but blocked; 02 is not authorized. Read [the report](phase-01-feasibility.md), root trackers and latest handoff. Do not repeat bootstrap or implement UI, diarization, summaries or sharing.
+The following sections retain the original blocked setup and measurement procedures. The Git recovery and initial installation steps have been superseded. Do not apply the frozen Phase 00 patch or rerun earlier recording tasks. Development downloads are authorized. Runtime stays offline.
 
 ## Frozen Phase 00 checkpoint
 

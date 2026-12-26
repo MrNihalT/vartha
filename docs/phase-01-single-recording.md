@@ -1,6 +1,6 @@
-> See the [current comparison](phase-01-pair.md) and [resume guide](../RESUME.md). Earlier checkpoints below are historical. No Git/DNS repairs or downloads.
-
 # Phase 01 — single-recording local probe
+
+> Historical single-recording study. Later work includes the [paired diagnostic](phase-01-pair.md) and [bilingual comparison](bilingual.md#review-across-adjacent-sections). See [RESUME.md](../RESUME.md) for next steps.
 
 2026-12-26 IST. **Phase 01 remains BLOCKED.** This is one owner-supplied recording, not a complete multilingual benchmark, acceptable transcript or application demo. No Phase 02 work. Earlier blocked/build-failure artifacts remain historical evidence.
 

@@ -29,3 +29,7 @@ Bootstrap pass means its stated inventory, setup, repository and planning gate p
 Phase 01 is NOT_STARTED and requires owner approval. Once authorized, follow CODEX.md Phase 01: inspect actual Git, resolve only needed native prerequisites, obtain authorized identical English/Malayalam/code-switch fixtures, evaluate multilingual Whisper Small and Whisper Large V3 Turbo Q5 locally with model/engine versions, licenses and hashes, measured timing/memory and a Windows build smoke result or explicit platform block. Do not implement LAN sharing in that phase.
 
 Unrun: Rust workspace fmt/clippy/test, frontend checks, Tauri/ASR/model verification, recording/consent, installers, Windows compilation/runtime, setup/user tests and all sharing tests. The relevant app manifests, implementation, models or Windows access do not exist. These are later gates, not waived tests.
+
+---
+
+Transfer note · This dated report is preserved for provenance. Phase 00 passed and does not need to be repeated. Continue at the [Phase 01 gate](../phase-01/gate.md).

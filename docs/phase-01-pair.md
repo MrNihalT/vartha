@@ -1,5 +1,7 @@
 # Phase 01 • Two local recordings • 27 December 2026 IST
 
+> Historical CPU diagnostic. The English recording test is complete. Continue with [natural references](../RESUME.md) and the [later lab comparison](bilingual.md#review-across-adjacent-sections).
+
 **BLOCKED.** All eight matched native calls reproduced Rust's language ID, segment bytes and raw centisecond boundaries exactly. That includes Small's invalid UTF-8 and 29–59 second segment on a 29.8535 second input. Rust text conversion and timestamp arithmetic cannot explain those failures. Both paths share native code, CPU kernels, weights and input. Their agreement leaves the underlying cause open.
 
 ## English recording

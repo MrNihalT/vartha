@@ -1,5 +1,7 @@
 # Phase 00 environment inventory
 
+> This inventory records Phase 00. For the later Mac environment and actual offline test commands, see [developer setup](development.md).
+
 Re-measured 2026-12-26T22:30:29+05:30 by `python3 scripts/inventory_environment.py` (exit 0). Current per-probe results: [environment-recheck-20261226.json](../evidence/phase-00/environment-recheck-20261226.json). The [first inventory](../evidence/phase-00/environment.json) is preserved as historical evidence. Values below are reported by this host, not minimum supported product specifications.
 
 | Item | Observed result |

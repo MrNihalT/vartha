@@ -1,10 +1,10 @@
 # Vartha — Capture the Conversation
 ## Master build plan and cross-agent operating instructions
 
-Version 1.7 • Phase 01 paired investigation • Owner Nihal T • Created 2026-12-26 IST
+Version 1.8 • Phase 01 bilingual evaluation • Owner Nihal T • Created 2026-12-26 IST
 Deadline: Wednesday, 20 January 2027, 23:59 IST (confirmed in the official sprint guide on 2026-12-26; see docs/requirements.md).
+State — Phase 00 approved. Phase 01 BLOCKED. Required 1/10, optional 0/2. Follow [RESUME.md](RESUME.md) for the active experiment and [PROGRESS.md](PROGRESS.md) for remaining gates.
 Working title: Vartha (provisional; check naming before public release).
-State — Phase 01 remains BLOCKED after two recordings. English trials completed. Eight direct native comparisons matched Rust exactly, including the first recording’s failures. No default model selected. Phase 00 approved. Required 1/10, optional 0/2. See PROGRESS.md and RESUME.md.
 Primary platforms remain macOS and Windows. Mobile is future scope. Phase 02 is not authorized.
 
 ## 1. Original challenge (user supplied)
@@ -165,7 +165,9 @@ HANDOFF.md: append-only entries (HND ID, timestamp, agent → next agent):
 - Receiver receipt with checked status/discrepancies.
 Use placeholder "not yet measured" only for initial templates. On receiving handoff don't assume files exist: inspect them. If interrupted mid-command, check whether outputs and background jobs actually exist before restarting.
 
-## 9. First executable task
+## 9. Historical bootstrap task (completed)
+
+Sections 9–17 preserve earlier instructions and results. For continuation use section 18 and the latest handoff.
 Start Phase 00 only. Ask owner only when required for permissions or ambiguity; don't run destructive commands or paid actions. Inspect environment and Git, validate exact project root, check the actual deadline/criteria if organizer link supplied, initialize the repository if empty and appropriate, record missing tools without claiming they exist, define Windows test path, create minimal README/.gitignore and evidence plan. Check these docs against current fixtures and git state. Update all trackers and stop at Phase 00 gate for review. Do not install every dependency at once or start UI/ASR implementation in Phase 00. Document actual environment with rustc --version, cargo --version, node --version, the selected package manager version, OS/arch, native compiler and CMake availability. Verify Tauri platform prerequisites against the official docs before installing. For Windows investigate MSVC/native build tools and WebView runtime/bundling requirements; do not assert compatibility before a real test. Always honor owner approval for environment changes where required.
 
 ## 10. Phase 00 verification addendum — 2026-12-26
@@ -192,4 +194,20 @@ Read RESUME.md and HANDOFF.md HND-0016 for the complete current checkpoint and e
 
 ## 14. Two recordings — 2026-12-27T00:29:47.838770+05:30 — Phase 01 — Codex
 
-[Two-recording report](docs/phase-01-pair.md). Next, review the ignored private/phase-01/pair/review.md locally against the recordings with human references. Obtain a separate authorized Malayalam fixture and confirm natural mixing. Preserve earlier trials, both originals and all dirty work. No Git/DNS repairs, downloads, publication or Phase 02.
+[Two-recording report](docs/phase-01-pair.md). Next, review the ignored private/phase-01/pair/review.md locally against the recordings with human references. Review sample 003 against a human reference and confirm natural mixing in sample 001. Preserve earlier trials, all originals and all dirty work. No Git/DNS repairs, publication or Phase 02. Development downloads permitted. Runtime must stay offline.
+
+## 15. Mixed speech continuation
+
+Development downloads are authorized. Inference must work offline. [Manglish trial](docs/phase-01-manglish.md) verified CPU inference with networking denied. Mixed output contains both scripts. Accuracy and English-only behavior remain unresolved. No default selected. DEC-0016 supersedes historical download restrictions. No Phase 02.
+
+## 16. Owner-requested Phase 01 testing interface
+
+[Vartha speech lab](docs/live-test.md) is ready for owner testing. Run Vartha Test.command on this Mac. The owner found previous Manglish output unsatisfactory. Compare Malayalam CTC, Manglish and English on matching audio. Accuracy remains unverified. Developer evaluation only, no product gate advance.
+
+## 17. Bilingual evaluation
+
+The [bilingual lab](docs/bilingual.md) compares Bilingual · ML + EN with Gama · Mixed. Owner reports good Malayalam from IndicConformer but poor English and weak Malayalam from Manglish. New drafts require human review. Development downloads allowed, offline inference required. Phase 01 remains BLOCKED. No approval to advance.
+
+## 18. Current session transfer
+
+The owner authorized committing and pushing this Phase 01 checkpoint. Future pushes require their own authorization. Use the [lab](docs/live-test.md) to evaluate the first draft, Strict and Full phrases on identical consented speech. Only human-verified references can establish the accuracy of natural language switches. Development downloads are permitted, inference stays offline. The Python lab is an experiment. Rust remains the product core. No Phase 02 or distribution approval.

@@ -1,14 +1,27 @@
-> See the [current comparison](phase-01-pair.md) and [resume guide](../RESUME.md). Earlier checkpoints below are historical. No Git/DNS repairs or downloads.
+# Developer setup · Phase 01
 
-# Developer setup — current Phase 01 checkpoint
+Start at [RESUME.md](../RESUME.md). The checked-in Cargo.lock pins Rust dependencies. Provisioning instructions for the [local lab](live-test.md) and [Rust window decoder](phase-01-manglish.md) are separate. A clone excludes the Python environment, Cargo cache, built CLI, model weights and all participant material. Do not copy private fixtures into tracked directories.
 
-The project root is `/Users/nihalt/Documents/projects/vartha`. The nine original starter documents were moved here intact before tracking updates; [their original hashes](../evidence/phase-00/starter-sha256.json) preserve provenance. Phase01 is now owner-authorized: Cargo workspace/library/CLI sources exist, but no generated Cargo.lock, verified native executable, model weights or frontend. Read [the feasibility report](phase-01-feasibility.md) and [resume commands](phase-01-runbook.md). Phase02 is not authorized.
+## Offline regression checks on the provisioned Mac
 
-Read the root agent and tracking documents before edits. Keep the active phase and append-only change, decision and handoff records synchronized. See [the actual inventory](environment.md), [platform plan](platform-plan.md) and [passed gate report](../evidence/phase-00/gate-recheck-20261226.md).
+Run from the repository root. The default Cargo home lacked hound in the transfer session. Use the local cache and target below. The sandbox profile denies network access to the lab tests.
 
-## Verify the initialized repository
+```sh
+export CARGO_HOME="$PWD/.cache/cargo"
+export CARGO_TARGET_DIR="$PWD/target/manglish"
+export LIBCLANG_PATH=/Library/Developer/CommandLineTools/usr/lib
+export CARGO_BUILD_JOBS=4
+cargo test --release --workspace --locked --offline
+cargo fmt --all -- --check
+python3 -m unittest discover -s tests
+/usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' .cache/bilingual/bin/python -m unittest discover -s tools/live-test
+node --check tools/live-test/app.js
+node --check tools/live-test/capture.js
+```
 
-The owner resolved the initial Git blocker in a normal terminal. Revalidation found this exact root on main, HEAD `7dd01ff812c149c1240a9241ba61ae921c7f4365` (Initial commit), with existing origin `https://github.com/MrNihalT/vartha.git`. Entry status was clean. The agent did not initialize again, create the remote, fetch, push or inspect GitHub visibility. The previous initialization failure remains historical evidence.
+Transfer checks on macOS arm64 passed with 8 Rust tests, 11 tooling tests and 20 speech lab tests. Syntax and formatting checks passed. These do not test the physical microphone, Windows or packaged installation.
+
+## Verify the checkout
 
 ```sh
 cd /Users/nihalt/Documents/projects/vartha
@@ -19,7 +32,7 @@ git remote -v
 git diff --check
 ```
 
-Verify this project root, inspect all changed/untracked files and staged content, and preserve owner work. The current Phase00/01 source/documentation/evidence updates are uncommitted; Git staging still fails on index.lock. The runbook has a frozen-Phase00 patch recipe for a logical commit once permitted. Local tracking refs are not proof of current remote state without a fetch. Do not reinitialize, configure CI, fetch/push, publish or begin another phase just to validate bootstrap. Git metadata may still be read-only to the agent; reading the existing repository suffices for Phase 00.
+The repository already exists. Confirm local changes and preserve them. Do not reinitialize or apply old Phase 00 patches. The remote is `origin` and the working branch is `main`.
 
 ## Repeat the inventory
 

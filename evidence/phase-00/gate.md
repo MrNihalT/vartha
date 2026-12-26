@@ -25,3 +25,7 @@ Unrun: cargo workspace fmt/clippy/test, frontend typecheck/lint/tests, Tauri/ASR
 ## Resume
 
 Have the owner initialize this project in a normal local terminal or enable permitted workspace Git-metadata writes, then run the exact root/branch/status/remote checks in [development.md](../../docs/development.md). Inspect staged files and ignore rules before committing; log the actual result. Do not rerun completed inventory or reorganize the root without a reason. Only mark Phase 00 PASSED once repository isolation is verified. Report that gate for owner approval and wait before Phase 01.
+
+---
+
+Transfer note · This dated report is preserved for provenance. The [recheck](gate-recheck-20261226.md) resolves this initial gate. Continue at the [Phase 01 gate](../phase-01/gate.md).

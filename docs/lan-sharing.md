@@ -1,5 +1,7 @@
 # Host-controlled transcript sharing — proposed, not implemented
 
+> The [speech lab](live-test.md) uses a random loopback port. Its private launch URL is local to the host. Do not use it for participant sharing.
+
 Owner requirement recorded 2026-12-26. This specification belongs to **required Phase 07A**, after Phases 00–07 pass and before final release Phase 10. It adds no listener, HTTP routes, dependencies, QR generator or application behavior now. Optional online sharing remains future scope with a separate owner-approved design and privacy review.
 
 ## Product flow and boundary

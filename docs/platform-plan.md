@@ -1,5 +1,7 @@
 # Platform build and runtime plan
 
+> The [Phase 01 transfer checks](development.md) cover macOS arm64 CPU only. The [active gate](../evidence/phase-01/gate.md) still requires Windows runtime and Metal evidence.
+
 Decision DEC-0003; recorded 2026-12-26. Current access is one local macOS arm64 host. Windows device/VM/tester access, hosted runner, CI permissions and budget are unconfirmed. An existing GitHub origin was observed during Phase 00 revalidation; visibility and hosted CI availability were not queried. This is a plan, not a configured workflow or compatibility claim.
 
 | Target | Planned build route | Required runtime evidence | Current state |

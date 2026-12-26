@@ -1,8 +1,6 @@
-> See the [current comparison](phase-01-pair.md) and [resume guide](../RESUME.md). Earlier checkpoints below are historical. No Git/DNS repairs or downloads.
-
-> Current update: [the single-recording CPU probe](phase-01-single-recording.md) supersedes the historical resource-blocked details below. Local native build and both model integrity checks now pass, and four real diagnostic measurements exist. Output quality, multilingual coverage, reference accuracy, independent offline validation and platform gates remain unmet. Phase 01 stays BLOCKED.
-
 # Phase 01 technical feasibility — blocked checkpoint
+
+> Historical feasibility checkpoint. The CPU build and model access blockers below were subsequently resolved on this Mac. Follow the [current gate](../evidence/phase-01/gate.md) and [resume guide](../RESUME.md).
 
 2026-12-26 IST; Codex. **BLOCKED, not accepted.** Phase 00 is approved/passed. Required progress remains 1/10; optional 0/2. This report separates executed engineering checks, metadata research and unbuilt native ASR. It is not an offline or cross-platform product success claim.
 

@@ -385,3 +385,117 @@ Phase 01 remains BLOCKED after two recordings. English trials completed. Eight d
 Start with git status --short --branch and read RESUME.md line 1 and [Two-recording report](docs/phase-01-pair.md). HND-0016 environment and pins retained. CPU binary and both weights verified. Four Rust English and 14 direct calls exited 0. Upstream examples absent, no upstream CLI run. Both streams lack EOS, available CRCs valid. Private scripts, WAV, review and logs under private/phase-01/pair/. No active task jobs. Rust tests unchanged from prior run. No human accuracy review, representative repeats, verified offline isolation, Metal, Windows access or complete provenance/reproducibility. Next, review the ignored private/phase-01/pair/review.md locally against the recordings with human references. Obtain a separate authorized Malayalam fixture and confirm natural mixing. Preserve earlier trials, both originals and all dirty work. No Git/DNS repairs, downloads, publication or Phase 02.
 
 Final audit passed for both original and WAV hashes, eight matched comparisons, four English measurement records, 55 ignored private artifacts, local Markdown links and git diff --check.
+
+## HND-0019 — 2026-12-27T01:11:42+05:30 — Phase 01 — Codex
+
+Received HND-0018. Clean main now a910546 despite older dirty-state record. Commit title does not change gate. BLOCKED. Test clip 1 windows and a separate cached CPU build without BLAS/Accelerate. Keep data private and record sanitized counts.
+
+## HND-0020 — 2026-12-27T01:13:24.289853+05:30 — Phase 01 — Codex
+
+Twelve explicit ml tests on clip 1 failed to recover readable Malayalam. Small produced no Malayalam characters in three windows. Turbo repeated only 3, 2 and 1 distinct Malayalam characters respectively. Disabling BLAS and Accelerate together or disabling timestamps separately yielded zero Malayalam characters for both models. A Malayalam script prompt gave one whitespace token per model, with only five distinct Malayalam characters for Small and none for Turbo. No new fixture, WER/CER or default change. Retain DEC-0007 and strict safeguards. [Evidence and commands](evidence/phase-01/ml-check.json). Cached whisper.cpp 1.8.3 builds and probes exited 0. No Rust edits or test rerun. Raw data ignored under private/phase-01/ml-check/. Main a910546, uncommitted tracker, RESUME and ml-check.json updates only. Phase 01 BLOCKED, required 1/10, optional 0/2. Next run git status --short --branch and read RESUME.md line 1. Seek a short authorized Malayalam-only control with verbatim reference before further tuning. HND-0018 platform and privacy constraints remain. No downloads, Git/DNS repair or Phase 02.
+
+## HND-0021 — 2026-12-27T01:16:36+05:30 — Phase 01 — Codex
+
+Received HND-0020. Main a910546 with earlier edits intact. Owner added Malayalam AAC. afinfo failed to open. Check ADTS framing, normalize privately and test auto/ml on both CPU candidates. BLOCKED pending quality and references.
+
+## HND-0022 — 2026-12-27T01:18:24.629681+05:30 — Phase 01 — Codex
+
+Small detected ml (0.984945) but produced zero Malayalam characters in both modes and rejected 41–43 s. Turbo detected en (0.585187) and produced zero Malayalam characters automatically. Explicit ml gave 218 Malayalam-block characters with only three distinct code points and a rejected 30–60 s segment. Neither produced readable Malayalam. No reference or independent listening review, WER/CER or baseline selection. Retain DEC-0007. Treat owner-described Malayalam as a third local trial pending reference review. [Sanitized evidence](evidence/phase-01/sample-003.json) counts whitespace tokens and U+0D00–U+0D7F across full output including rejects.
+
+Apple afinfo and direct afconvert failed to open the AAC. Initial OBS library load lacked rpath. DYLD_LIBRARY_PATH=/Applications/OBS.app/Contents/Frameworks python3 private/phase-01/sample-003/convert.py exited 0 using existing OBS decoder. All 1990 frames decoded, 1024 samples per channel each, stereo averaged, no manual padding trim, Apple PCM SRC 127 to 679253 samples. Original hash unchanged. In that private folder python3 measure-one.py MODEL MODE r1 ran Small then Turbo for auto then ml, four exits 0. Same CPU configuration as HND-0018. python3 review.py exit 0, private files ignored. No Rust changes or rebuild.
+
+Main a910546 with HND-0020 edits retained. Uncommitted trackers, README, CODEX, PROMPTS, RESUME, gate and new sample evidence. Start with git status --short --branch and RESUME.md line 1. Review private/phase-01/sample-003/review.md locally with a verbatim reference. Phase 01 BLOCKED 1/10 required, 0/2 optional. Platform, provenance and quality gates remain. No downloads, Git/DNS work, uploads or Phase 02.
+
+## HND-0023 — 2026-12-27T01:23:48.834600+05:30 — Phase 01 — Codex
+
+Received HND-0022 at main a910546 with its dirty work intact. Research only. Select [IndicConformer Malayalam INT8](https://huggingface.co/akm9191/sherpa-onnx-indicconformer-ml-int8) as first Malayalam trial candidate. Its community export of the [120M model](https://huggingface.co/ai4bharat/indicconformer_stt_ml_hybrid_ctc_rnnt_large) has 137677591 bytes, a restricted Malayalam vocabulary and corrected subsampling metadata. The author reports 26.7% WER and 5.8% CER on 60 FLEURS clips. The corrected FP32 comparison had lower WER (25.3%) and higher CER (6.1%). Prefer the smaller ready export for feasibility. [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) supports macOS arm64 and Rust. For switches, evaluate [Whisper Small Manglish](https://huggingface.co/jona276/whisper-small-manglish) separately. Its author reports 44.38% WER on 500 different clips. These scores cannot rank models across datasets.
+
+system_profiler SPHardwareDataType and uname -m confirmed M5, 10 cores, 16 GB, arm64 after sysctl denial. No matching weights found in project or checked caches. No sherpa_onnx in active Python. No downloads, audio access, inference, code tests or Git changes to the index. Only PROGRESS, RESUME and append-only logs updated. BLOCKED 1/10 required, 0/2 optional. DEC-0007 baseline unchanged. Next read RESUME.md line 1 and git status --short --branch. Owner authorization needed to lift no-download constraint before fetching the model and runtime. Verify hashes, upstream terms and attribution, segment sample 003 at speech pauses for offline CTC, measure actual performance and compare with human reference before selecting. No Phase 02.
+
+## HND-0024 — 2026-12-27T01:27:24+05:30 — Phase 01 — Codex
+
+Received HND-0023 at a910546. Owner permits development downloads and requires offline runtime. Supersedes prior download restriction. Preserve dirty work and Git/DNS constraints. For mixed speech test jona276/whisper-small-manglish before Malayalam-only candidates. Pin and verify weights, integrate locally, test with network denied and preserve private outputs. Phase 01 BLOCKED.
+
+## HND-0025 — 2026-12-27T01:34:19.087585+05:30 — Phase 01 — Codex
+
+Development downloads are authorized. Inference must work offline. [Manglish trial](docs/phase-01-manglish.md) verified CPU inference with networking denied. Mixed output contains both scripts. Accuracy and English-only behavior remain unresolved. No default selected. Retain DEC-0007 defaults. Offer --timing windows for models without reliable timestamps. Explicit ml yielded 249 Malayalam code points and 50 ASCII letters in 9.235 s on clip 001. Malformed bytes from the first attempt remain in retried_windows. Approximate input ranges only. Review before any use.
+
+Main a910546 under /Users/nihalt/Documents/projects/vartha. HND-0023 changes preserved. Uncommitted changes in models/manifest.json, scripts/convert_manglish.py, crates/asr/src/engine.rs and model.rs, tools/asr-cli/src/main.rs, docs and trackers. [Evidence](evidence/phase-01/manglish.json). New target/manglish release, original target/cpu preserved. Offline locked build, eight Rust tests, Clippy with warnings denied, fmt after formatting and eleven Python tests passed. All 18 private diagnostics exited 0. No Git writes or DNS repairs.
+
+Start with git status --short --branch and RESUME.md line 1. Review ignored private/phase-01/manglish/review.md with owner references before scoring. Development downloads approved, no audio upload. No default or approval for Phase 02. Phase 01 BLOCKED pending quality, repeats, Metal, Windows and reproducibility/licensing. Required 1/10 and optional 0/2.
+
+## HND-0026 — 2026-12-27T01:38:26+05:30 — Phase 01 — Codex
+
+Received HND-0025, dirty main preserved. Owner rejects mixed output and requests real-time UI for testing. Build a developer-only loopback test page with explicit consent, chunked microphone, playback, file comparison, local workers and Malayalam CTC. No change to planned desktop stack, LAN or phase gate. Check offline models, UI and privacy.
+
+## HND-0027 — 2026-12-27T01:44:23.699190+05:30 — Phase 01 — Codex
+
+[Vartha speech lab](docs/live-test.md) is ready for owner testing. Run Vartha Test.command on this Mac. The owner found previous Manglish output unsatisfactory. Compare Malayalam CTC, Manglish and English on matching audio. Accuracy remains unverified. DEC-0018. Main a910546, inherited dirty work preserved. Added Vartha Test.command, tools/live-test/ server, HTML, JS worklet, page and CSS, docs/live-test.md and [sanitized evidence](evidence/phase-01/live-test.json). Updated startup pointers. No Rust edits in this increment.
+
+Development downloads and local listener required scoped access after sandbox DNS/bind failures. Verify hashes at startup. Offline private/phase-01/live-check.py under network denial exited 0. Chrome .cache/live-ui-check.cjs exit 0, node --check, py_compile with workspace cache after system cache denial, zsh -n and git diff --check passed. Test instance closed. Launcher opened via macOS open, loopback listener verified. Stop with Control-C in launcher Terminal. Audio, raw output and temporary access key remain ignored. Original recordings intact.
+
+Next run git status --short --branch then read RESUME.md line 1 and docs/live-test.md. Test actual mic with explicit consent and review matched drafts with human references. Required 1/10, optional 0/2. Phase 01 BLOCKED on quality, repeated measures, provenance, Metal and Windows. No Git/DNS repair, publication or advancement to Phase 02.
+
+## HND-0028 — 2026-12-27T01:50:42+05:30 — Phase 01 — Codex
+
+Received HND-0027, prior dirty main preserved. Owner finds Malayalam CTC good for Malayalam but poor for English and mixed Whisper weak in Malayalam. Evaluate a joint model on local controls, integrate viable candidate in lab. Gama reports mixed Malayalam read speech results. Inspect pinned archive before use. Phase 01 BLOCKED.
+
+## HND-0029 — 2026-12-27T02:09:36.472353+05:30 — Phase 01 — Codex
+
+Keep Bilingual and Gama in the [lab](docs/bilingual.md) as experimental choices. Final FLEURS offset 40 yielded 30.4% paired WER vs 46.9% Manglish. Malayalam alone regressed to 66.0% vs 47.9% IndicConformer. English alone 6.0% vs 5.4% Parakeet. Do not treat constructed read-speech switches as natural conversation quality. No production default. New private drafts in private/phase-01/lab-bilingual/review.md. No owner audio upload.
+
+Main a910546 with all prior work preserved, uncommitted. Updated Vartha Test.command, tools/live-test, docs/live-test.md, docs/bilingual.md, evidence/phase-01/bilingual.json, gate and trackers. Offline check_languages.py 40 and verify-combo.py lab-bilingual exited 0 under macOS network denial. Scoped downloads for development only. Earlier first-rows endpoint failed 501, used public parquet shards. Browser smoke passed simulated mic, sample playback, clear, scoring, WAV and narrow layout before final routing refinement. Final decoder separately tested offline. Launched new loopback lab, prior user session retained. No Rust changes or reruns this increment.
+
+Next read RESUME.md and git status --short --branch. Use human references to inspect natural switches and false English replacements. Phase 01 remains BLOCKED, required 1/10, optional 0/2. Outstanding quality, repeatability, accelerator, Windows and licensing checks unchanged. No Git/DNS repairs or phase advance.
+
+## HND-0030 — 2026-12-27T02:17:39.172718+05:30 — Phase 01 — Codex
+
+Received HND-0029 on dirty main a910546. Owner likes Bilingual and requests further improvement. Preserve its decoder as a selectable baseline, evaluate an alternative with identical inputs and new reference rows, and verify the local UI. No private uploads, Git/DNS repairs or gate changes.
+
+## HND-0031 — 2026-12-27T02:27:44.278159+05:30 — Phase 01 — Codex
+
+The [Bilingual+ trial](docs/bilingual.md) targets Malayalam endings and switches. The lab opens with original Bilingual first, Bilingual+ second and optional longer phrases. Final paired WER 29.3% vs 26.7%, exact joins 5/10 vs 4/10. Neither has proven natural switch quality. Next compare a consented natural take with a human reference and inspect exact words around switches. Offline runtime, development downloads allowed.
+
+Preserved uncommitted inherited work on main a910546 in /Users/nihalt/Documents/projects/vartha. Updated tools/live-test (refined.py, test_refined.py, check_refined.py, bilingual.py, server.py, index.html, app.js, style.css), docs/bilingual.md, docs/live-test.md, evidence/phase-01/refined.json, gate.md and trackers. Mac CPU offline sandbox-exec check_refined.py 80, test_refined.py (8 tests) and private/phase-01/verify-refined.py lab-refined-final exited 0. Final private drafts in private/phase-01/lab-refined-final. All 20 windows produced text per mode. No human references or uploads. Browser smoke on prior iteration passed with simulated microphone. Rechecked final decoder separately offline, opened Vartha Test.command and verified served model order via loopback, exit 0. Existing sessions retained. No physical mic test, Rust rerun, Git or DNS repair or phase advance.
+
+Next run git status --short --branch and read RESUME.md. Phase 01 BLOCKED, 1/10 required, 0/2 optional. Natural quality, repeatability, licensing, Metal, packaged offline and Windows checks pending.
+
+## HND-0032 — 2026-12-27T02:33:59.050878+05:30 — Phase 01 — Codex
+
+Received HND-0031 on dirty main a910546. Owner requests a second correction pass. Test audio-backed revision on fresh local references and expose a comparison with the untouched draft. Preserve inherited work and privacy. Phase 01 remains BLOCKED.
+
+## HND-0033 — 2026-12-27T02:38:42.970487+05:30 — Phase 01 — Codex
+
+[Second pass](docs/bilingual.md) now checks Bilingual drafts offline against the audio and highlights proposed words. Bilingual+ remains available. Fresh paired WER fell from 25.4% to 21.7% with exact joins unchanged at 5/10. No changes on the three owner recordings. Next evaluate natural switches against human references. Phase 01 BLOCKED, required 1/10 and optional 0/2.
+
+Dirty main a910546 in /Users/nihalt/Documents/projects/vartha, inherited changes preserved. Added tools/live-test/review.py, check_review.py, test_review.py and updated server.py, app.js, index.html, style.css, docs/bilingual.md, docs/live-test.md, evidence/phase-01/review.json, gate and trackers. Mac CPU, offline sandbox-exec check_review.py 100 exited 0. Eight review tests passed. node .cache/review-check.cjs and .cache/review-real.cjs exited 0 using isolated Chrome, simulated mic, saved and imported samples, replay, scoring, long phrases, clear, narrow viewport and actual highlighted public Malayalam revision. Private drafts under private/phase-01/lab-checked. Test listener stopped. Opened Vartha Test.command, prior sessions retained. Physical mic, Rust and packaging checks unrun. No uploads or Git/DNS repairs.
+
+Next run git status --short --branch and read RESUME.md. No phase advance. Remaining natural accuracy, repeatability, Metal, Windows, packaged offline and licensing gates unchanged.
+
+## HND-0034 — 2026-12-27T02:42:12.270041+05:30 — Phase 01 — Codex
+
+Received HND-0033. Owner reports identical second drafts. Preserve existing comparison, test review across adjacent cuts and surface alternate readings for manual verification. Check fresh reference speech, private samples and loopback UI. Dirty main a910546, Phase 01 BLOCKED.
+
+## HND-0035 — 2026-12-27T02:46:20.126165+05:30 — Phase 01 — Codex
+
+[Full phrases](docs/bilingual.md) checks across adjacent sections after Stop, with alternate and undo controls. Browser showed two highlighted words in the mixed sample. Natural correctness unverified. Development pairs WER 28.1% Strict vs 26.6% Full phrases. One pair regressed. Phase 01 BLOCKED, required 1/10 and optional 0/2.
+
+On dirty main a910546 at /Users/nihalt/Documents/projects/vartha. Prior work preserved. Updated tools/live-test app, server, styles and HTML, added context_review.py, check_context.py, score_context.py and test_context.py. See docs/bilingual.md, docs/live-test.md, evidence/phase-01/context.json. Offline macOS sandbox-exec check_context.py -1 and 110 exited 0. Pair flags reconstructed from the same local lengths with private/phase-01/context-metadata.py before adding them to collector. score_context.py 110 -tagged exited 0. Browser node .cache/context-check.cjs exited 0 on simulated mic, replay, scoring, alternate/undo, longer phrases, three samples, WAV and mobile width. Private drafts in private/phase-01/lab-context. Test listener stopped. Launcher opened, previous sessions retained. Clear triggered a broken pipe trace in testing. Added cancellation handling after launch, verified with a mock and 20 offline unit tests passing. New trace handling takes effect on next launch. Physical microphone and Rust checks not run. No uploads or Git/DNS changes.
+
+Next run git status --short --branch and read RESUME.md. Check natural switch references and unused rows before any selection. Remaining gate includes multilingual accuracy, repeatability, Metal, Windows, packaging and licensing. No Phase 02.
+
+## HND-0036 — 2026-12-27T03:09:01.922106+05:30 — Phase 01 — Codex
+
+Received HND-0035. Owner requests all project Markdown updated, a session handoff, commit and push. Main and origin/main both start at a910546. Preserve the accumulated Phase 01 implementation and history. Verify the transfer instructions, stage source and sanitized evidence, check privacy and push only this checkpoint. Phase 01 remains BLOCKED.
+
+## HND-0037 — 2026-12-27T03:11:58.090786+05:30 — Phase 01 — Codex
+
+Owner requested a Markdown refresh, handoff, commit and push. Repository `/Users/nihalt/Documents/projects/vartha`, branch `main`, remote `origin/main`. Starting local and remote HEAD `a910546`. Implementation committed as `4a541dd`. This entry is in the following documentation commit. The only pending changes at handoff preparation were the 27 Markdown files. Verify the actual top two commits and branch state on entry.
+
+**Phase 01 BLOCKED** · Required 1/10 and optional 0/2. Phase 00 approved. Preserve all existing work. Development downloads permitted, inference offline. No Phase 02, Git/DNS repairs, release or submission. The owner authorized this transfer push only.
+
+1. Run `git status --short --branch` and `git log -2 --oneline` at the project root. Read [RESUME.md](RESUME.md), AGENTS.md, CODEX.md, PROGRESS.md, DEC-0025–0026 and CHG-0044–0046. Append a receipt and note discrepancies.
+2. On the provisioned Mac open `Vartha Test.command`. Check Bilingual against Full phrases after Stop, then rerun Strict on the identical take. [Lab controls](docs/live-test.md) include alternate readings and undo. Review both switch words and Malayalam endings against human text. No private reference exists in Git. If unavailable, use the next unused public group as described in [the protocol](docs/bilingual.md#review-across-adjacent-sections).
+3. See [context counts](evidence/phase-01/context.json) and [gate](evidence/phase-01/gate.md). On development pairs WER was 29.3% original, 28.1% Strict and 26.6% Full phrases. One pair regressed. Browser suggestions on owner audio remain unverified. HND-0035 covers prior UI tests and private locations. Windows, Metal, licensing, repeatability and packaged offline work remain open.
+
+Transfer checks on macOS arm64 used [these exact commands](docs/development.md). Default `cargo test --locked --offline --workspace` exited 101 because the default cache lacked hound. With the project cache and release target, Rust 8/8, tooling 11/11 and offline speech lab 20/20 passed, all exit 0. Rust formatting and both JavaScript syntax checks exited 0. Implementation staged diff and text checks passed. Physical microphone, new recognition benchmarks, Windows and packaged builds were not rerun. Local-only dependencies and private data do not transfer through Git.
