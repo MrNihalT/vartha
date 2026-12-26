@@ -1,0 +1,309 @@
+{
+  "timestamp": "2026-12-26T22:22:17.555389+05:30",
+  "checks": [
+    {
+      "name": "markdown_relative_links",
+      "passed": true,
+      "detail": {
+        "files_read": 16,
+        "missing": []
+      }
+    },
+    {
+      "name": "unchanged_agent_entry_documents",
+      "passed": true,
+      "detail": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        "PROMPTS.md"
+      ]
+    },
+    {
+      "name": "starter_documents_present",
+      "passed": true,
+      "detail": [
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "CLAUDE.md",
+        "CODEX.md",
+        "DECISIONS.md",
+        "GEMINI.md",
+        "HANDOFF.md",
+        "PROGRESS.md",
+        "PROMPTS.md"
+      ]
+    },
+    {
+      "name": "compiler_smokes",
+      "passed": true,
+      "detail": [
+        {
+          "command": [
+            "rustc",
+            "rust_probe.rs",
+            "-o",
+            "rustc-probe"
+          ],
+          "status": "passed",
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "rustc-probe"
+          ],
+          "exit_code": 0,
+          "stdout": "vartha rust toolchain ok",
+          "stderr": "",
+          "status": "passed"
+        },
+        {
+          "command": [
+            "clang",
+            "native_probe.c",
+            "-o",
+            "clang-probe"
+          ],
+          "status": "passed",
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "clang-probe"
+          ],
+          "exit_code": 0,
+          "stdout": "vartha native toolchain ok",
+          "stderr": "",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "inventory_reports_missing_cmake",
+      "passed": true,
+      "detail": "Missing probe retained, not treated as installed."
+    },
+    {
+      "name": "phase_scope",
+      "passed": true,
+      "detail": "No application scaffolding, workspace, UI or model created."
+    },
+    {
+      "name": "private_data_and_lockfile_ignore_rules",
+      "passed": true,
+      "detail": {
+        "fixture_init_exit": 0,
+        "fixture_init_stderr": "",
+        "outcomes": [
+          {
+            "path": "recordings/session.wav",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "sessions/session.json",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "transcripts/session.txt",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "private/consent.json",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "tests/private/fixture.json",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "tests/sample.flac",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "tests/sample.mp4",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "models/ggml-small.bin",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "models/turbo.gguf",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "models/diarizer.onnx",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "data/app.sqlite-wal",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "data/app.db-shm",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": ".env",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": ".env.local",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "certs/signing.p12",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": ".aws/credentials",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "target/debug/app",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "node_modules/example/index.js",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "dist/index.html",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "releases/Vartha.dmg",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "releases/Vartha-setup.exe",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": ".DS_Store",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "Cargo.lock",
+            "expected_ignored": false,
+            "exit_code": 1,
+            "passed": true
+          },
+          {
+            "path": "package-lock.json",
+            "expected_ignored": false,
+            "exit_code": 1,
+            "passed": true
+          },
+          {
+            "path": "models/manifest.json",
+            "expected_ignored": false,
+            "exit_code": 1,
+            "passed": true
+          },
+          {
+            "path": "releases/manifest.json",
+            "expected_ignored": false,
+            "exit_code": 1,
+            "passed": true
+          },
+          {
+            "path": "crates/core/src/lib.rs",
+            "expected_ignored": false,
+            "exit_code": 1,
+            "passed": true
+          },
+          {
+            "path": "src/main.tsx",
+            "expected_ignored": false,
+            "exit_code": 1,
+            "passed": true
+          },
+          {
+            "path": "evidence/phase-00/environment.json",
+            "expected_ignored": false,
+            "exit_code": 1,
+            "passed": true
+          },
+          {
+            "path": "README.md",
+            "expected_ignored": false,
+            "exit_code": 1,
+            "passed": true
+          },
+          {
+            "path": ".env.example",
+            "expected_ignored": false,
+            "exit_code": 1,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "actual_repository_isolation",
+      "passed": false,
+      "detail": {
+        "exit_code": 128,
+        "stdout": "",
+        "stderr": "fatal: not a git repository (or any of the parent directories): .git"
+      }
+    }
+  ],
+  "passed": 7,
+  "total": 8,
+  "gate_state": "BLOCKED",
+  "notes": [
+    "Temporary ignore-rule fixture was removed; root repository initialization is still blocked.",
+    "Validation concerns bootstrap artifacts only, not implemented application features.",
+    "First scan ran before its own validation.json output existed, so that link failed initially. Once the output existed, a fresh full Markdown scan passed. Original validation.json is preserved; this is the reconciled report."
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "timestamp": "2026-12-26T22:18:45.237466+05:30",
+  "root": "/Users/nihalt/Documents/projects/vartha",
+  "os": "Darwin",
+  "architecture": "arm64",
+  "disk_bytes": {
+    "total": 994610155520,
+    "used": 195890155520,
+    "free": 798720000000
+  },
+  "probes": [
+    {
+      "command": [
+        "git",
+        "--version"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "git version 2.54.0 (Apple Git-157)",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "status": "failed",
+      "exit_code": 128,
+      "stdout": "",
+      "stderr": "fatal: not a git repository (or any of the parent directories): .git"
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "status": "failed",
+      "exit_code": 128,
+      "stdout": "",
+      "stderr": "fatal: not a git repository (or any of the parent directories): .git"
+    },
+    {
+      "command": [
+        "rustc",
+        "--version"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "--version"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "cargo 1.99.1 (5f94df478 2026-08-27)",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "rustup",
+        "show",
+        "active-toolchain"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "stable-aarch64-apple-darwin (default)",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "rustup",
+        "target",
+        "list",
+        "--installed"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "aarch64-apple-darwin",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--version"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "rustfmt 1.10.0-stable (58cf8f9c35 2026-10-13)",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--version"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "clippy 0.1.99 (58cf8f9c35 2026-10-13)",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "v24.22.1",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "npm",
+        "--version"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "11.19.1",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "-e",
+        "const o=require('node:os'); console.log(JSON.stringify({architecture:o.arch(),total_memory_bytes:o.totalmem(),cpu_count:o.cpus().length,cpu_model:o.cpus()[0]?.model}));"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "{\"architecture\":\"arm64\",\"total_memory_bytes\":17179869184,\"cpu_count\":10,\"cpu_model\":\"Apple M5\"}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cmake",
+        "--version"
+      ],
+      "status": "missing",
+      "exit_code": null
+    },
+    {
+      "command": [
+        "clang",
+        "--version"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.3.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "make",
+        "--version"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "GNU Make 3.81\nCopyright (C) 2006  Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.\nThere is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A\nPARTICULAR PURPOSE.\n\nThis program built for i386-apple-darwin11.3.0",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "--version"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "Python 3.15.1",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "sw_vers"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t27.3.1\nBuildVersion:\t\t26C91",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uname",
+        "-m"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "arm64",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "status": "failed",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "sysctl: sysctl fmt -1 1024 1: Operation not permitted"
+    },
+    {
+      "command": [
+        "sysctl",
+        "-n",
+        "machdep.cpu.brand_string"
+      ],
+      "status": "failed",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "sysctl: sysctl fmt -1 1024 1: Operation not permitted"
+    },
+    {
+      "command": [
+        "sysctl",
+        "-n",
+        "hw.ncpu"
+      ],
+      "status": "failed",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "sysctl: sysctl fmt -1 1024 1: Operation not permitted"
+    },
+    {
+      "command": [
+        "df",
+        "-k",
+        "/Users/nihalt/Documents/projects/vartha"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   971298980 164000000 780000000    18% 1632305 7811921720    0%   /System/Volumes/Data",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "xcode-select",
+        "-p"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "/Library/Developer/CommandLineTools",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "xcrun",
+        "--show-sdk-path"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "xcrun",
+        "--show-sdk-version"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "27.3",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "xcodebuild",
+        "-version"
+      ],
+      "status": "failed",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "xcode-select: error: tool 'xcodebuild' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance"
+    }
+  ],
+  "compiler_smokes": [
+    {
+      "command": [
+        "rustc",
+        "rust_probe.rs",
+        "-o",
+        "rustc-probe"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "rustc-probe"
+      ],
+      "exit_code": 0,
+      "stdout": "vartha rust toolchain ok",
+      "stderr": "",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "clang",
+        "native_probe.c",
+        "-o",
+        "clang-probe"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "clang-probe"
+      ],
+      "exit_code": 0,
+      "stdout": "vartha native toolchain ok",
+      "stderr": "",
+      "status": "passed"
+    }
+  ],
+  "optional_tool_paths": {
+    "pnpm": null,
+    "yarn": null,
+    "corepack": "/usr/local/bin/corepack",
+    "cargo-tauri": null,
+    "ninja": null,
+    "cl": null,
+    "msbuild": null,
+    "makensis": null,
+    "wix": null
+  },
+  "limitations": [
+    "No Tauri/ASR/application build or Windows runtime test.",
+    "Missing commands mean not found on PATH, not proof of absence elsewhere.",
+    "No environment variables, serial numbers, credentials or participant data collected."
+  ]
+}

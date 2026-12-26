@@ -1,0 +1,16 @@
+{
+  "source": "Vartha-Agent-Starter/",
+  "destination": "repository root",
+  "timestamp": "2026-12-26T22:17:15.203826+05:30",
+  "sha256_before_move": {
+    "AGENTS.md": "13f8c58d475670d026a2be80f7ba332069fd4ded4b88c1089178dec936fc0b73",
+    "CHANGELOG.md": "39edb81ce413171c988ec973f6eff7a4e3fb9ac497579b81a729ea80358e0dd0",
+    "CLAUDE.md": "a515fd7beff297bf4d0ff4337cbc72fc79113b481fc569f7ec524280508b5f98",
+    "CODEX.md": "00c25426fd144d860b508db1e5c9cccfaf244f966718c38cd994cb0b03bd7c7d",
+    "DECISIONS.md": "5c3f3ea0ee503a1be6eb87e31491a20368db1a7a3ccdcb8bbc354efb69706ac0",
+    "GEMINI.md": "7007d520803ce24995dc4f4f607d818be12d8739c6339165f00c681243254093",
+    "HANDOFF.md": "2f180c08afc4d3c5b61944356013818d0a6f1db7e126095f38c6afcee43f15d0",
+    "PROGRESS.md": "270f88d776488522c64ebe845604a779c08c26ce188669d63f737ad715337847",
+    "PROMPTS.md": "fc98c7245730b8d5e2168469e69d4d8e3d26b702e7ccfbab7b9cf89fc4a71461"
+  }
+}

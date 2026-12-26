@@ -1,0 +1,66 @@
+# Operating system and editor state
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Dependencies, build outputs and local caches
+target/
+node_modules/
+dist/
+build/
+.cache/
+__pycache__/
+*.pyc
+coverage/
+*.log
+
+# Credentials, signing material and machine configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+.aws/
+.codex/
+.agents/
+
+# Private session data, recordings and databases (including sidecars)
+private/
+recordings/
+sessions/
+transcripts/
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.opus
+*.webm
+*.mp4
+*.mov
+*.sqlite*
+*.db
+*.db-*
+
+# Model weights and packaged binaries; manifests/attributions stay trackable
+*.bin
+*.gguf
+*.ggml
+*.onnx
+*.safetensors
+*.pt
+*.pth
+*.dmg
+*.app/
+*.exe
+*.msi
+*.zip
+*.tar.gz
+
+# Cargo.lock and package-lock.json must be committed when introduced.
+# Explicitly review and authorize licensed fixtures/media before adding exceptions.
