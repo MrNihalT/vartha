@@ -15,3 +15,7 @@ You are taking over the existing Vartha project from another coding agent. Read 
 
 ## 5. Final audit
 Read the full project docs and actual release tree. Verify every MUST HAVE independently against actual installed-app tests, consenting real 120+ second multi-speaker discussion, timed novice setup, and visible recording consent. Check offline claims and both tested OSs. Run relevant regression checks, prepare checksums, install guide, known limitations, demo and submission checklist. Report any unverified or unmet gate, don't submit or publish without my approval.
+
+## 6. Continue Phase 01 after paired trials
+
+Continue Vartha Phase 01 from RESUME.md and HND-0018. Phase 01 remains BLOCKED after two recordings. English trials completed. Eight direct native comparisons matched Rust exactly, including the first recording’s failures. No default model selected. Next, review the ignored private/phase-01/pair/review.md locally against the recordings with human references. Obtain a separate authorized Malayalam fixture and confirm natural mixing. Preserve earlier trials, both originals and all dirty work. No Git/DNS repairs, downloads, publication or Phase 02.

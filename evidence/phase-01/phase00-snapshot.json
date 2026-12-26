@@ -1,0 +1,73 @@
+{
+  "timestamp": "2026-12-26T22:40:57.394577+05:30",
+  "head": "7dd01ff812c149c1240a9241ba61ae921c7f4365",
+  "branch": "main",
+  "git_checkpoint": "BLOCKED: git add exit 128, unable to create .git/index.lock (Operation not permitted)",
+  "files": {
+    "CHANGELOG.md": {
+      "sha256": "f54aa497269047263cba3aa20598c89ba008e975009fbc584a87a87b2e1805e9",
+      "bytes": 8387
+    },
+    "CODEX.md": {
+      "sha256": "5c28c0fe9692455ffb6c91a24789547ef06902b7f1ac41285729279b212bde25",
+      "bytes": 31615
+    },
+    "DECISIONS.md": {
+      "sha256": "90801949a8fa854c34610a7140632cf346d867aee4f84244d25f03743c5a277d",
+      "bytes": 8129
+    },
+    "HANDOFF.md": {
+      "sha256": "20ed802cd11c05ab06411e1fe95cb2add5d17666682d3f214f8dd7a2e99d34fe",
+      "bytes": 14836
+    },
+    "PROGRESS.md": {
+      "sha256": "91005ac74a870afe394e74554224269df03630c727bd8e7a4c583edf7b103af3",
+      "bytes": 5954
+    },
+    "README.md": {
+      "sha256": "adb59b312ee6b80906a1557e4c0f71866ae39e52fc0ea2be7c2f37c7d54e6005",
+      "bytes": 2776
+    },
+    "docs/development.md": {
+      "sha256": "00d6d5c8ec374f523479c7494211981845775b607bb1bc7465055fd091cbe55b",
+      "bytes": 4404
+    },
+    "docs/environment.md": {
+      "sha256": "3f43e3a99c3c8524f9e1eccc77d0a6401ab06953ac22cb151bd5a08a3bbba490",
+      "bytes": 3247
+    },
+    "docs/platform-plan.md": {
+      "sha256": "9c3be1897d383bd7aa397aaf1761b85226f44cb536a637df2d3de96edc0b3a46",
+      "bytes": 3923
+    },
+    "docs/requirements.md": {
+      "sha256": "40e9ed24f21b65b13d12f9a9cd4332032b063f5a610e35bd1961ce94e6c48e35",
+      "bytes": 4623
+    },
+    "evidence/README.md": {
+      "sha256": "1c6b03e05fd0135a9890a697d2d1a207b1125066907abccabe4d4859a6fe434c",
+      "bytes": 1566
+    },
+    "evidence/phase-00/gate.md": {
+      "sha256": "1a0e3abb368ef20d7e6fef52cde312febf894525868cb2d47efaf6b91aeb4a7a",
+      "bytes": 3805
+    },
+    "docs/lan-sharing.md": {
+      "sha256": "612e2dacd2a1cb6328070ff6189df996b8f28f6ffe28a1402330d1da8f620754",
+      "bytes": 12521
+    },
+    "evidence/phase-00/environment-recheck-20261226.json": {
+      "sha256": "b5b2897c73fa00ddfe7a1cf63826a1f7b9e92140258723a40c59689673396b8d",
+      "bytes": 7802
+    },
+    "evidence/phase-00/gate-recheck-20261226.md": {
+      "sha256": "95ca832c2fdae750f25987ee7832e1eb4fb24ab1e352fcf150faee91fb330ecf",
+      "bytes": 5055
+    },
+    "evidence/phase-00/validation-recheck-20261226.json": {
+      "sha256": "c8743c78bef88169a85cfba224b27035648c922a2bab56874ecf6a552bc93b1a",
+      "bytes": 24887
+    }
+  },
+  "note": "Snapshot of all 16 approved Phase 00 dirty paths before Phase 01 tracker edits. Patch includes tracked diff and untracked additions; archive is ignored and local only, not a Git commit."
+}

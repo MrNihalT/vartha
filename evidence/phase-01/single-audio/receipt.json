@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-12-26T23:19:29.065213+05:30",
+  "plan": "Use existing local resources only. Preserve/hash original Opus, inspect/normalize privately, verify both preexisting weights, build/test Rust offline using existing cache and lock, measure same single recording if native/audio decode succeeds. No Git mutation, DNS/network fix, download or install; no full multilingual conclusion.",
+  "entry_drift": "Cargo.lock, CMake, cached crates and two model files now exist despite stale HND-0011. Treat as externally supplied, validate before use.",
+  "cargo_lock_sha256": "52cd52f5feb52243917ee7d8e9d0863677feb481dc607d79b39b137ef0fbfdb5",
+  "audio_source_sha256": "a0da65172455e7c99575b3e8f890c851a347cabe963191f69a7e1ee8a515412d"
+}

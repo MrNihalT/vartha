@@ -1,0 +1,67 @@
+{
+  "timestamp": "2026-12-27T00:18:42.526333+05:30",
+  "event": "Owner requested stop/session transfer; documentation/checkpoint only.",
+  "branch": "main",
+  "head": "7dd01ff812c149c1240a9241ba61ae921c7f4365",
+  "phase": "01",
+  "gate_state": "BLOCKED",
+  "required_passed": "1/10",
+  "optional_passed": "0/2",
+  "recordings_inventory_only": [
+    {
+      "path": "private/audio/english.opus",
+      "bytes": 28508,
+      "sha256": "4c65e9048ccebc1bbe1412a940b5e5c1197c69e5c338d3c22c8ddd2a60824d57"
+    },
+    {
+      "path": "private/audio/malayalam.opus",
+      "bytes": 70887,
+      "sha256": "a0da65172455e7c99575b3e8f890c851a347cabe963191f69a7e1ee8a515412d"
+    }
+  ],
+  "english_processing": "NOT_STARTED: no format/duration inspection, conversion, inference or benchmark; inventory/hash only.",
+  "pending_work": "English matched two-model test and conversion/config/language/translation/decoding investigation; same-version upstream CLI comparison if cached sources support it.",
+  "owner_constraints": [
+    "No Git/DNS permission repairs",
+    "Use existing local resources; preserve originals/evidence",
+    "No Phase02 without owner approval",
+    "Do not infer Malayalam incapability from failed first clip",
+    "Pause until owner asks to resume"
+  ],
+  "background_jobs": "No ASR/build/conversion launched in interrupted turn. System-wide ps enumeration raised PermissionError/EPERM; other externally launched jobs cannot be independently verified. No known active tool sessions.",
+  "source_snapshot": {
+    "Cargo.toml": "139be10f5250024853d4888b050207e98bd1d1f9a34e7ccf3de356c22c4e4bf8",
+    "Cargo.lock": "52cd52f5feb52243917ee7d8e9d0863677feb481dc607d79b39b137ef0fbfdb5",
+    "models/manifest.json": "127e47ce5d84a5a9a0a00761b3135bcfd2ccfebe4c022d8a0c4ec828e7c21612",
+    "crates/asr/src/domain.rs": "d95ba2a3ee89bcc53497c6ee73c6774cb57ee9e77980b7edfccd55f5f542486a",
+    "crates/asr/src/engine.rs": "c7e1460d4c1160a51cda8f6dc6953c4b79708860598c04d5f05476f4ed186b92",
+    "crates/asr/src/lib.rs": "4f7cfbdfcfd10595021b487c677c789fb8ef5ea183a216ff7f6b6e6dafff1768",
+    "crates/asr/src/model.rs": "9f080385c6da3725e945f0377a1c769de74adced1f428c9ff82e5e361a21ebb1",
+    "crates/asr/Cargo.toml": "49d53f992533f9810a8e34f2b5cca730a7c7d2fabc3a43583a07958e2558ad77",
+    "tools/asr-cli/src/main.rs": "4d1b0d1bd25e85c2e4ea49f6fa2ba11b0c73efa1d206a69fbf3fcaa3d7e98ae2",
+    "tools/asr-cli/Cargo.toml": "047b594476bb6df2286ae6f271b5566eac7e6b5495dff7dcc19a5ffcc91c7b04",
+    "scripts/benchmark_asr.py": "f52feb9ecaca778166c72f245cca7f6c332e70bb8bdb409e47dfa4f9d78e2a0c",
+    "scripts/evaluation.py": "0dc09faa373e2218dbc12086f789f56d598b92cf4ea30f6aa3ca6a89b19b2296",
+    "scripts/inventory_environment.py": "be787c061abb54d23aca9c1f3ac625f0184f1e69acc6f71251766917a47e4b51",
+    "scripts/provision_models.py": "ecfbbf059006e4821c05d56a94f6750a36dd13a5d4670525640a3445c0e35998",
+    "scripts/check-windows.ps1": "426d2a7d1210bbe6533b5738ba9d02dbc0b833e23142858a8748b360b311d5c0",
+    "tests/fixtures.manifest.example.json": "ac0496abf1ae8d7d7db978b6643986971ae375b951c4eb88f8024a863ec2c4bb",
+    "tests/test_phase01_tools.py": "7716b716e61d0beef12f3c979ddee7e430b6a3ac40670ffadf50be5e6caa1be6"
+  },
+  "local_ignored_archive": ".cache/checkpoints/phase01-pause-20261227/source-at-pause.tar.gz",
+  "preserved_binary": {
+    "path": ".cache/checkpoints/phase01-pause-20261227/vartha-asr-cpu",
+    "sha256": "87dd677e2b66c58b895f85d61af42dd2690358de738f8911cb07e747542aa7cb"
+  },
+  "no_new_tests_or_experiments": true,
+  "checkpoint_audit": {
+    "timestamp": "2026-12-27T00:21:26.707878+05:30",
+    "public_markdown_files": 23,
+    "relative_links_resolved": 99,
+    "git_diff_check_exit": 0,
+    "source_archive_and_binary_verified": true,
+    "original_audio_unchanged": true,
+    "private_paths_ignored": true,
+    "tests_or_experiments_run": false
+  }
+}

@@ -1,0 +1,18 @@
+[package]
+name = "vartha-asr-cli"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "vartha-asr"
+path = "src/main.rs"
+
+[features]
+default = []
+metal = ["vartha-asr/metal"]
+
+[dependencies]
+vartha-asr = { path = "../../crates/asr" }
+serde_json.workspace = true

@@ -1,0 +1,141 @@
+{
+  "timestamp": "2026-12-26T22:47:23.297818+05:30",
+  "environment_overrides": {
+    "CARGO_HOME": "/Users/nihalt/Documents/projects/vartha/.cache/cargo",
+    "CARGO_TARGET_DIR": "/Users/nihalt/Documents/projects/vartha/target",
+    "CARGO_NET_RETRY": "0",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_phase01_tools.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_pending_template_refused_before_inference (test_phase01_tools.AuthorizationTests.test_pending_template_refused_before_inference) ... ok\ntest_character_denominator_and_empty_hypothesis (test_phase01_tools.EvaluationTests.test_character_denominator_and_empty_hypothesis) ... ok\ntest_malayalam_marks_and_mixed_script_survive (test_phase01_tools.EvaluationTests.test_malayalam_marks_and_mixed_script_survive) ... ok\ntest_missing_or_empty_reference_not_perfect_accuracy (test_phase01_tools.EvaluationTests.test_missing_or_empty_reference_not_perfect_accuracy) ... ok\ntest_unicode_normalization (test_phase01_tools.EvaluationTests.test_unicode_normalization) ... ok\ntest_word_insert_delete_and_substitute (test_phase01_tools.EvaluationTests.test_word_insert_delete_and_substitute) ... ok\ntest_checks_actual_bytes (test_phase01_tools.ProvisionTests.test_checks_actual_bytes) ... ok\ntest_missing_does_not_implicitly_download (test_phase01_tools.ProvisionTests.test_missing_does_not_implicitly_download) ... ok\ntest_rejects_partial_size (test_phase01_tools.ProvisionTests.test_rejects_partial_size) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.001s\n\nOK\n"
+    },
+    {
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "--test",
+        "crates/asr/src/domain.rs",
+        "-o",
+        "/Users/nihalt/Documents/projects/vartha/.cache/domain-tests"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/Users/nihalt/Documents/projects/vartha/.cache/domain-tests"
+      ],
+      "exit_code": 0,
+      "stdout": "\nrunning 5 tests\ntest tests::bounds_worker_threads ... ok\ntest tests::rejects_translation_and_unknown_modes ... ok\ntest tests::records_rounding_instead_of_hiding_raw_times ... ok\ntest tests::converts_units_and_preserves_malayalam ... ok\ntest tests::rejects_negative_reversed_overflow_and_outside_bounds ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "generate-lockfile",
+        "--offline"
+      ],
+      "exit_code": 101,
+      "stdout": "",
+      "stderr": "error: no matching package named `hound` found\nlocation searched: crates.io index\nrequired by package `vartha-asr v0.1.0 (/Users/nihalt/Documents/projects/vartha/crates/asr)`\nnote: offline mode (via `--offline`) can sometimes cause surprising resolution failures\nhelp: if this error is too confusing you may wish to retry without `--offline`\n"
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 101,
+      "stdout": "",
+      "stderr": "error: no matching package named `hound` found\nlocation searched: crates.io index\nrequired by package `vartha-asr v0.1.0 (/Users/nihalt/Documents/projects/vartha/crates/asr)`\nnote: offline mode (via `--offline`) can sometimes cause surprising resolution failures\nhelp: if this error is too confusing you may wish to retry without `--offline`\n"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--offline"
+      ],
+      "exit_code": 101,
+      "stdout": "",
+      "stderr": "error: no matching package named `hound` found\nlocation searched: crates.io index\nrequired by package `vartha-asr v0.1.0 (/Users/nihalt/Documents/projects/vartha/crates/asr)`\nnote: offline mode (via `--offline`) can sometimes cause surprising resolution failures\nhelp: if this error is too confusing you may wish to retry without `--offline`\n"
+    },
+    {
+      "command": [
+        "cargo",
+        "check",
+        "--workspace",
+        "--target",
+        "x86_64-pc-windows-msvc",
+        "--offline"
+      ],
+      "exit_code": 101,
+      "stdout": "",
+      "stderr": "error: no matching package named `hound` found\nlocation searched: crates.io index\nrequired by package `vartha-asr v0.1.0 (/Users/nihalt/Documents/projects/vartha/crates/asr)`\nnote: offline mode (via `--offline`) can sometimes cause surprising resolution failures\nhelp: if this error is too confusing you may wish to retry without `--offline`\n"
+    },
+    {
+      "command": [
+        "cmake",
+        "--version"
+      ],
+      "exit_code": null,
+      "status": "missing-program",
+      "error": "[Errno 2] No such file or directory: 'cmake'"
+    },
+    {
+      "command": [
+        "curl",
+        "-I",
+        "--max-time",
+        "10",
+        "https://huggingface.co"
+      ],
+      "exit_code": 6,
+      "stdout": "",
+      "stderr": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: huggingface.co\n"
+    }
+  ],
+  "meaning": "Rust domain and Python engineering tests only; native integration/ASR inference never ran. No model/accuracy/performance result."
+}

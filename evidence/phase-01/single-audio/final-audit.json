@@ -1,0 +1,81 @@
+{
+  "timestamp": "2026-12-26T23:45:31.654384+05:30",
+  "state": "PASS integrity/artifact audit; Phase01 quality/multilingual/platform gate remains BLOCKED",
+  "original_source_unchanged": true,
+  "owner_supplied_cargo_lock_unchanged": true,
+  "measured_binary_unchanged": true,
+  "normalized_wav": "validated PCM16 mono16kHz477656frames",
+  "final_condition_rows_checked": 4,
+  "validated_segment_bounds": "all in range and starts monotonic; rejected native segments remain separate",
+  "raw_outputs_private_and_unapproved": true,
+  "wer_cer": "unmeasured/no reference",
+  "markdown_files": 22,
+  "relative_links": "all resolve",
+  "ignore_checks": [
+    {
+      "path": "private/audio/malayalam.opus",
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "path": "private/phase-01/single-audio/comparison.md",
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "path": "models/weights/ggml-small.bin",
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "path": "models/weights/ggml-large-v3-turbo-q5_0.bin",
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "path": "Cargo.lock",
+      "exit_code": 1,
+      "expected": 1
+    },
+    {
+      "path": "evidence/phase-01/single-audio/comparison.json",
+      "exit_code": 1,
+      "expected": 1
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--short",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stdout": " M .gitignore\n M CHANGELOG.md\n M CODEX.md\n M DECISIONS.md\n M HANDOFF.md\n M PROGRESS.md\n M README.md\n M docs/development.md\n M docs/environment.md\n M docs/platform-plan.md\n M docs/requirements.md\n M evidence/README.md\n M evidence/phase-00/gate.md\n?? Cargo.lock\n?? Cargo.toml\n?? crates/asr/Cargo.toml\n?? crates/asr/src/domain.rs\n?? crates/asr/src/engine.rs\n?? crates/asr/src/lib.rs\n?? crates/asr/src/model.rs\n?? docs/lan-sharing.md\n?? docs/phase-01-feasibility.md\n?? docs/phase-01-runbook.md\n?? docs/phase-01-single-recording.md\n?? evidence/phase-00/environment-recheck-20261226.json\n?? evidence/phase-00/gate-recheck-20261226.md\n?? evidence/phase-00/validation-recheck-20261226.json\n?? evidence/phase-01/access-recheck.json\n?? evidence/phase-01/benchmark-status.json\n?? evidence/phase-01/checks-increment1.json\n?? evidence/phase-01/checks-increment2.json\n?? evidence/phase-01/final-audit.json\n?? evidence/phase-01/gate.md\n?? evidence/phase-01/metal-device-probe.json\n?? evidence/phase-01/phase00-snapshot.json\n?? evidence/phase-01/phase00-working-tree.patch\n?? evidence/phase-01/provision-attempts.json\n?? evidence/phase-01/single-audio/audio-conversion.json\n?? evidence/phase-01/single-audio/comparison.json\n?? evidence/phase-01/single-audio/cpu-build.json\n?? evidence/phase-01/single-audio/cpu-build.stderr.txt\n?? evidence/phase-01/single-audio/cpu-build.stdout.txt\n?? evidence/phase-01/single-audio/diagnostic-cpu-runs.json\n?? evidence/phase-01/single-audio/initial-cpu-runs.json\n?? evidence/phase-01/single-audio/malayalam-hint-cpu-runs.json\n?? evidence/phase-01/single-audio/model-integrity.json\n?? evidence/phase-01/single-audio/native-checks-after-encoding-fix.json\n?? evidence/phase-01/single-audio/native-checks-preserve-rejections.json\n?? evidence/phase-01/single-audio/postfix-cpu-runs.json\n?? evidence/phase-01/single-audio/receipt.json\n?? evidence/phase-01/upstream-metadata.json\n?? models/manifest.json\n?? scripts/benchmark_asr.py\n?? scripts/check-windows.ps1\n?? scripts/evaluation.py\n?? scripts/provision_models.py\n?? tests/fixtures.manifest.example.json\n?? tests/test_phase01_tools.py\n?? tools/asr-cli/Cargo.toml\n?? tools/asr-cli/src/main.rs\n",
+      "stderr": ""
+    }
+  ]
+}

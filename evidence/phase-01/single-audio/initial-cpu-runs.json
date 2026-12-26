@@ -1,0 +1,73 @@
+{
+  "timestamp": "2026-12-26T23:28:37.397482+05:30",
+  "binary_sha256": "712ea58efb4610d64db5594999aa30611dff1e66b5a9bf885a018a7b34a83100",
+  "cargo_lock_sha256": "52cd52f5feb52243917ee7d8e9d0863677feb481dc607d79b39b137ef0fbfdb5",
+  "normalized_audio_sha256": "6621b56e9928606ab02b9a878629d04e0fc31f8e1f076ab8cbf12cadeba57f08",
+  "comparison_scope": "Single owner-supplied recording, one initial run/model; no full multilingual benchmark or human reference.",
+  "runs": [
+    {
+      "model_id": "small",
+      "backend_requested": "cpu",
+      "trial": "initial-one-run",
+      "exit_code": 1,
+      "process_wall_seconds": 5.180105915998865,
+      "max_rss_bytes": null,
+      "rss_method": "unavailable",
+      "private_stdout": "private/phase-01/single-audio/small-cpu-initial.json",
+      "private_stderr": "private/phase-01/single-audio/small-cpu-initial.stderr.txt",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "/Users/nihalt/Documents/projects/vartha/target/cpu/release/vartha-asr",
+        "--model",
+        "small",
+        "--model-path",
+        "/Users/nihalt/Documents/projects/vartha/models/weights/ggml-small.bin",
+        "--audio",
+        "/Users/nihalt/Documents/projects/vartha/private/phase-01/single-audio/sample-001-16k-mono.wav",
+        "--backend",
+        "cpu",
+        "--language",
+        "auto",
+        "--threads",
+        "4"
+      ],
+      "offline_status": "Local existing weights, no download/network code; OS-denied-network/disconnected validation not yet performed.",
+      "reference_accuracy": null,
+      "sample_id": "user-sample-001",
+      "failure_tail": "cuments/projects/vartha/models/weights/ggml-small.bin'\nwhisper_init_with_params_no_state: use gpu    = 0\nwhisper_init_with_params_no_state: flash attn = 0\nwhisper_init_with_params_no_state: gpu_device = 0\nwhisper_init_with_params_no_state: dtw        = 0\nwhisper_init_with_params_no_state: devices    = 2\nwhisper_init_with_params_no_state: backends   = 2\nwhisper_model_load: loading model\nwhisper_model_load: n_vocab       = 51865\nwhisper_model_load: n_audio_ctx   = 1500\nwhisper_model_load: n_audio_state = 768\nwhisper_model_load: n_audio_head  = 12\nwhisper_model_load: n_audio_layer = 12\nwhisper_model_load: n_text_ctx    = 448\nwhisper_model_load: n_text_state  = 768\nwhisper_model_load: n_text_head   = 12\nwhisper_model_load: n_text_layer  = 12\nwhisper_model_load: n_mels        = 80\nwhisper_model_load: ftype         = 1\nwhisper_model_load: qntvr         = 0\nwhisper_model_load: type          = 3 (small)\nwhisper_model_load: adding 1608 extra tokens\nwhisper_model_load: n_langs       = 99\nwhisper_model_load:          CPU total size =   487.01 MB\nwhisper_model_load: model size    =  487.01 MB\nwhisper_backend_init_gpu: no GPU found\nwhisper_backend_init: using BLAS backend\nwhisper_init_state: kv self size  =   18.87 MB\nwhisper_init_state: kv cross size =   56.62 MB\nwhisper_init_state: kv pad  size  =    4.72 MB\nwhisper_init_state: compute buffer (conv)   =   22.42 MB\nwhisper_init_state: compute buffer (encode) =  128.02 MB\nwhisper_init_state: compute buffer (cross)  =    6.20 MB\nwhisper_init_state: compute buffer (decode) =   97.28 MB\nwhisper_full_with_state: auto-detected language: ml (p = 0.994652)\nvartha-asr failed: Invalid UTF-8 detected in a string from Whisper. Index: 217.\n        5.17 real        13.27 user         0.35 sys\ntime: sysctl kern.clockrate: Operation not permitted\n"
+    },
+    {
+      "model_id": "large-v3-turbo-q5_0",
+      "backend_requested": "cpu",
+      "trial": "initial-one-run",
+      "exit_code": 1,
+      "process_wall_seconds": 7.454019958000572,
+      "max_rss_bytes": null,
+      "rss_method": "unavailable",
+      "private_stdout": "private/phase-01/single-audio/large-v3-turbo-q5_0-cpu-initial.json",
+      "private_stderr": "private/phase-01/single-audio/large-v3-turbo-q5_0-cpu-initial.stderr.txt",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "/Users/nihalt/Documents/projects/vartha/target/cpu/release/vartha-asr",
+        "--model",
+        "large-v3-turbo-q5_0",
+        "--model-path",
+        "/Users/nihalt/Documents/projects/vartha/models/weights/ggml-large-v3-turbo-q5_0.bin",
+        "--audio",
+        "/Users/nihalt/Documents/projects/vartha/private/phase-01/single-audio/sample-001-16k-mono.wav",
+        "--backend",
+        "cpu",
+        "--language",
+        "auto",
+        "--threads",
+        "4"
+      ],
+      "offline_status": "Local existing weights, no download/network code; OS-denied-network/disconnected validation not yet performed.",
+      "reference_accuracy": null,
+      "sample_id": "user-sample-001",
+      "failure_tail": "e_with_params_no_state: loading model from '/Users/nihalt/Documents/projects/vartha/models/weights/ggml-large-v3-turbo-q5_0.bin'\nwhisper_init_with_params_no_state: use gpu    = 0\nwhisper_init_with_params_no_state: flash attn = 0\nwhisper_init_with_params_no_state: gpu_device = 0\nwhisper_init_with_params_no_state: dtw        = 0\nwhisper_init_with_params_no_state: devices    = 2\nwhisper_init_with_params_no_state: backends   = 2\nwhisper_model_load: loading model\nwhisper_model_load: n_vocab       = 51866\nwhisper_model_load: n_audio_ctx   = 1500\nwhisper_model_load: n_audio_state = 1280\nwhisper_model_load: n_audio_head  = 20\nwhisper_model_load: n_audio_layer = 32\nwhisper_model_load: n_text_ctx    = 448\nwhisper_model_load: n_text_state  = 1280\nwhisper_model_load: n_text_head   = 20\nwhisper_model_load: n_text_layer  = 4\nwhisper_model_load: n_mels        = 128\nwhisper_model_load: ftype         = 8\nwhisper_model_load: qntvr         = 2\nwhisper_model_load: type          = 5 (large v3)\nwhisper_model_load: adding 1609 extra tokens\nwhisper_model_load: n_langs       = 100\nwhisper_model_load:          CPU total size =   573.40 MB\nwhisper_model_load: model size    =  573.40 MB\nwhisper_backend_init_gpu: no GPU found\nwhisper_backend_init: using BLAS backend\nwhisper_init_state: kv self size  =   10.49 MB\nwhisper_init_state: kv cross size =   31.46 MB\nwhisper_init_state: kv pad  size  =    7.86 MB\nwhisper_init_state: compute buffer (conv)   =   36.15 MB\nwhisper_init_state: compute buffer (encode) =  212.31 MB\nwhisper_init_state: compute buffer (cross)  =    9.27 MB\nwhisper_init_state: compute buffer (decode) =   99.12 MB\nwhisper_full_with_state: auto-detected language: en (p = 0.906705)\n        7.45 real        19.76 user         0.43 sys\ntime: sysctl kern.clockrate: Operation not permitted\n"
+    }
+  ]
+}

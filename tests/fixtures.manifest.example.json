@@ -1,0 +1,8 @@
+{
+  "note": "Template only. Copy to private/fixtures.json, supply actual local paths and confirm authorization. These fixtures do not exist and are not evaluation results.",
+  "fixtures": [
+    {"id": "english-01", "language": "en", "audio_path": "english.wav", "reference_path": null, "authorization_status": "pending", "authorization_basis": ""},
+    {"id": "malayalam-01", "language": "ml", "audio_path": "malayalam.wav", "reference_path": null, "authorization_status": "pending", "authorization_basis": ""},
+    {"id": "mixed-01", "language": "mixed", "audio_path": "mixed.wav", "reference_path": null, "naturally_code_switched": false, "authorization_status": "pending", "authorization_basis": ""}
+  ]
+}

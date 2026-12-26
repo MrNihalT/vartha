@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-12-26T23:22:23.139880+05:30",
+  "models": [
+    {
+      "id": "small",
+      "bytes": 487601967,
+      "sha256": "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b",
+      "verified": true
+    },
+    {
+      "id": "large-v3-turbo-q5_0",
+      "bytes": 574041195,
+      "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+      "verified": true
+    }
+  ],
+  "note": "Existing local weights verified; no provisioning/network performed in this session."
+}

@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-26T23:20:42.549633+05:30",
+  "command": [
+    "cargo",
+    "build",
+    "--release",
+    "--locked",
+    "--offline",
+    "-p",
+    "vartha-asr-cli"
+  ],
+  "exit_code": 0,
+  "environment_overrides": {
+    "CARGO_HOME": "/Users/nihalt/Documents/projects/vartha/.cache/cargo",
+    "CARGO_TARGET_DIR": "/Users/nihalt/Documents/projects/vartha/target/cpu",
+    "CARGO_NET_OFFLINE": "true",
+    "LIBCLANG_PATH": "/Library/Developer/CommandLineTools/usr/lib",
+    "CARGO_BUILD_JOBS": "4"
+  },
+  "cargo_lock_sha256": "52cd52f5feb52243917ee7d8e9d0863677feb481dc607d79b39b137ef0fbfdb5",
+  "stdout": "cpu-build.stdout.txt",
+  "stderr": "cpu-build.stderr.txt"
+}

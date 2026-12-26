@@ -1,0 +1,1160 @@
+{
+  "timestamp": "2026-12-26T22:34:38.351609+05:30",
+  "checks": [
+    {
+      "name": "markdown_relative_links",
+      "passed": true,
+      "detail": {
+        "files_read": 17,
+        "missing": []
+      }
+    },
+    {
+      "name": "unchanged_agent_entry_documents",
+      "passed": true,
+      "detail": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        "PROMPTS.md"
+      ]
+    },
+    {
+      "name": "starter_documents_present",
+      "passed": true,
+      "detail": [
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "CLAUDE.md",
+        "CODEX.md",
+        "DECISIONS.md",
+        "GEMINI.md",
+        "HANDOFF.md",
+        "PROGRESS.md",
+        "PROMPTS.md"
+      ]
+    },
+    {
+      "name": "compiler_smokes",
+      "passed": true,
+      "detail": [
+        {
+          "command": [
+            "rustc",
+            "rust_probe.rs",
+            "-o",
+            "rustc-probe"
+          ],
+          "status": "passed",
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "rustc-probe"
+          ],
+          "exit_code": 0,
+          "stdout": "vartha rust toolchain ok",
+          "stderr": "",
+          "status": "passed"
+        },
+        {
+          "command": [
+            "clang",
+            "native_probe.c",
+            "-o",
+            "clang-probe"
+          ],
+          "status": "passed",
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "clang-probe"
+          ],
+          "exit_code": 0,
+          "stdout": "vartha native toolchain ok",
+          "stderr": "",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "inventory_reports_missing_cmake",
+      "passed": true,
+      "detail": "Missing CMake is accepted by Phase 00 inventory gate; no claim of installation."
+    },
+    {
+      "name": "phase_scope",
+      "passed": true,
+      "detail": "No app/ASR/sharing code, dependency manifest, model or listener introduced."
+    },
+    {
+      "name": "private_data_and_lockfile_ignore_rules",
+      "passed": true,
+      "detail": {
+        "scope": "Actual Vartha repository, not a temporary fixture.",
+        "cases": [
+          {
+            "path": "recordings/session.wav",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "sessions/session.json",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "transcripts/session.txt",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "private/consent.json",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "tests/private/fixture.json",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "tests/sample.flac",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "tests/sample.mp4",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "models/ggml-small.bin",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "models/turbo.gguf",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "models/diarizer.onnx",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "data/app.sqlite-wal",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "data/app.db-shm",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": ".env",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": ".env.local",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "certs/signing.p12",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": ".aws/credentials",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "target/debug/app",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "node_modules/example/index.js",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "dist/index.html",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "releases/Vartha.dmg",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "releases/Vartha-setup.exe",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": ".DS_Store",
+            "expected_ignored": true,
+            "exit_code": 0,
+            "passed": true
+          },
+          {
+            "path": "Cargo.lock",
+            "expected_ignored": false,
+            "exit_code": 1,
+            "passed": true
+          },
+          {
+            "path": "package-lock.json",
+            "expected_ignored": false,
+            "exit_code": 1,
+            "passed": true
+          },
+          {
+            "path": "models/manifest.json",
+            "expected_ignored": false,
+            "exit_code": 1,
+            "passed": true
+          },
+          {
+            "path": "releases/manifest.json",
+            "expected_ignored": false,
+            "exit_code": 1,
+            "passed": true
+          },
+          {
+            "path": "crates/core/src/lib.rs",
+            "expected_ignored": false,
+            "exit_code": 1,
+            "passed": true
+          },
+          {
+            "path": "src/main.tsx",
+            "expected_ignored": false,
+            "exit_code": 1,
+            "passed": true
+          },
+          {
+            "path": "evidence/phase-00/environment.json",
+            "expected_ignored": false,
+            "exit_code": 1,
+            "passed": true
+          },
+          {
+            "path": "README.md",
+            "expected_ignored": false,
+            "exit_code": 1,
+            "passed": true
+          },
+          {
+            "path": ".env.example",
+            "expected_ignored": false,
+            "exit_code": 1,
+            "passed": true
+          }
+        ],
+        "tracked_file_count": 24,
+        "unexpected_ignored_tracked_paths": [],
+        "limitation": "Ignore checks and tracked-path inspection are not a content/secret audit or proof of remote visibility."
+      }
+    },
+    {
+      "name": "actual_repository_isolation",
+      "passed": true,
+      "detail": {
+        "root": {
+          "command": [
+            "git",
+            "rev-parse",
+            "--show-toplevel"
+          ],
+          "exit_code": 0,
+          "stdout": "/Users/nihalt/Documents/projects/vartha",
+          "stderr": ""
+        },
+        "git_dir": {
+          "command": [
+            "git",
+            "rev-parse",
+            "--absolute-git-dir"
+          ],
+          "exit_code": 0,
+          "stdout": "/Users/nihalt/Documents/projects/vartha/.git",
+          "stderr": ""
+        },
+        "branch": {
+          "command": [
+            "git",
+            "branch",
+            "--show-current"
+          ],
+          "exit_code": 0,
+          "stdout": "main",
+          "stderr": ""
+        },
+        "head": {
+          "command": [
+            "git",
+            "rev-parse",
+            "HEAD"
+          ],
+          "exit_code": 0,
+          "stdout": "7dd01ff812c149c1240a9241ba61ae921c7f4365",
+          "stderr": ""
+        },
+        "status": {
+          "command": [
+            "git",
+            "status",
+            "--short",
+            "--branch"
+          ],
+          "exit_code": 0,
+          "stdout": "## main...origin/main\n M CHANGELOG.md\n M CODEX.md\n M DECISIONS.md\n M HANDOFF.md\n M PROGRESS.md\n M README.md\n M docs/development.md\n M docs/environment.md\n M docs/platform-plan.md\n M docs/requirements.md\n?? docs/lan-sharing.md\n?? evidence/phase-00/environment-recheck-20261226.json",
+          "stderr": ""
+        },
+        "remotes": {
+          "command": [
+            "git",
+            "remote",
+            "-v"
+          ],
+          "exit_code": 0,
+          "stdout": "origin\thttps://github.com/MrNihalT/vartha.git (fetch)\norigin\thttps://github.com/MrNihalT/vartha.git (push)",
+          "stderr": ""
+        },
+        "tracking_ref_counts": {
+          "command": [
+            "git",
+            "rev-list",
+            "--left-right",
+            "--count",
+            "HEAD...origin/main"
+          ],
+          "exit_code": 0,
+          "stdout": "0\t0",
+          "stderr": ""
+        },
+        "diff_whitespace": {
+          "command": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "remote_limit": "Existing origin observed; no fetch, push, visibility query or metadata mutation."
+      }
+    }
+  ],
+  "passed": 8,
+  "total": 8,
+  "gate_state": "PASSED",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "recordings/session.wav"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "sessions/session.json"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "transcripts/session.txt"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "private/consent.json"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "tests/private/fixture.json"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "tests/sample.flac"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "tests/sample.mp4"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "models/ggml-small.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "models/turbo.gguf"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "models/diarizer.onnx"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "data/app.sqlite-wal"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "data/app.db-shm"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        ".env"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        ".env.local"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "certs/signing.p12"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        ".aws/credentials"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "target/debug/app"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "node_modules/example/index.js"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "dist/index.html"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "releases/Vartha.dmg"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "releases/Vartha-setup.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        ".DS_Store"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "Cargo.lock"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "package-lock.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "models/manifest.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "releases/manifest.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "crates/core/src/lib.rs"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "src/main.tsx"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "evidence/phase-00/environment.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "README.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        ".env.example"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "ls-files"
+      ],
+      "exit_code": 0,
+      "stdout": ".gitattributes\n.gitignore\nAGENTS.md\nCHANGELOG.md\nCLAUDE.md\nCODEX.md\nDECISIONS.md\nGEMINI.md\nHANDOFF.md\nPROGRESS.md\nPROMPTS.md\nREADME.md\ndocs/development.md\ndocs/environment.md\ndocs/platform-plan.md\ndocs/requirements.md\nevidence/README.md\nevidence/phase-00/environment.json\nevidence/phase-00/gate.md\nevidence/phase-00/repository-init.txt\nevidence/phase-00/starter-sha256.json\nevidence/phase-00/validation-final.json\nevidence/phase-00/validation.json\nscripts/inventory_environment.py",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        ".gitattributes"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        ".gitignore"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "AGENTS.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "CHANGELOG.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "CLAUDE.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "CODEX.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "DECISIONS.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "GEMINI.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "HANDOFF.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "PROGRESS.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "PROMPTS.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "README.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "docs/development.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "docs/environment.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "docs/platform-plan.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "docs/requirements.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "evidence/README.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "evidence/phase-00/environment.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "evidence/phase-00/gate.md"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "evidence/phase-00/repository-init.txt"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "evidence/phase-00/starter-sha256.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "evidence/phase-00/validation-final.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "evidence/phase-00/validation.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-q",
+        "scripts/inventory_environment.py"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "exit_code": 0,
+      "stdout": "/Users/nihalt/Documents/projects/vartha",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "--absolute-git-dir"
+      ],
+      "exit_code": 0,
+      "stdout": "/Users/nihalt/Documents/projects/vartha/.git",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "stdout": "main",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "7dd01ff812c149c1240a9241ba61ae921c7f4365",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "exit_code": 0,
+      "stdout": "## main...origin/main\n M CHANGELOG.md\n M CODEX.md\n M DECISIONS.md\n M HANDOFF.md\n M PROGRESS.md\n M README.md\n M docs/development.md\n M docs/environment.md\n M docs/platform-plan.md\n M docs/requirements.md\n?? docs/lan-sharing.md\n?? evidence/phase-00/environment-recheck-20261226.json",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "remote",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "origin\thttps://github.com/MrNihalT/vartha.git (fetch)\norigin\thttps://github.com/MrNihalT/vartha.git (push)",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "rev-list",
+        "--left-right",
+        "--count",
+        "HEAD...origin/main"
+      ],
+      "exit_code": 0,
+      "stdout": "0\t0",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "environment_evidence": "environment-recheck-20261226.json",
+  "source_review": {
+    "date": "2026-12-26",
+    "read_only_urls": [
+      "https://makerfaire.in/makewithmakey/challenges/1",
+      "https://makerfaire.in/makewithmakey/guide",
+      "https://makerfaire.in/makewithmakey/submit",
+      "https://v2.tauri.app/start/prerequisites/",
+      "https://docs.rs/axum/0.8.9/axum/",
+      "https://docs.rs/tower/0.5.3/tower/limit/index.html"
+    ],
+    "findings": "Challenge/deadline and prerequisite guidance remain consistent; authenticated submission fields unavailable without sign-in. Axum/Tower are future candidates only."
+  },
+  "notes": [
+    "Original failed reports are preserved.",
+    "No application/ASR/sharing/Windows runtime tests; these are later gates.",
+    "Phase 00 accepts recorded missing tools and a documented unassigned Windows plan.",
+    "LAN-sharing spec SH-01\u2013SH-11 is documentation only and adds required Phase 07A, after core 00\u201307."
+  ]
+}

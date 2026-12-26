@@ -1,0 +1,64 @@
+{
+  "timestamp": "2026-12-26T22:58:26.885797+05:30",
+  "wrapper": {
+    "crate": "whisper-rs",
+    "version": "0.16.0",
+    "license_metadata": "Unlicense",
+    "maintained_repository": "https://codeberg.org/tazz4843/whisper-rs",
+    "source": "https://docs.rs/crate/whisper-rs/latest/source/Cargo.toml",
+    "native_requirement": "whisper-rs-sys ^0.15; not resolved locally",
+    "license_audit": "full transitive/native license inventory pending actual fetch"
+  },
+  "models": {
+    "schema_version": 1,
+    "verified_metadata_date": "2026-12-26",
+    "repository": "ggerganov/whisper.cpp",
+    "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+    "weights_license": "MIT",
+    "weights_license_source": "https://github.com/openai/whisper#license",
+    "models": [
+      {
+        "id": "small",
+        "name": "Whisper Small multilingual",
+        "file": "ggml-small.bin",
+        "representation": "GGML F16 multilingual (not small.en)",
+        "size_bytes": 487601967,
+        "sha256": "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b",
+        "metadata_source": "https://huggingface.co/ggerganov/whisper.cpp/raw/main/ggml-small.bin",
+        "download_url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small.bin",
+        "local_status": "NOT_PROVISIONED"
+      },
+      {
+        "id": "large-v3-turbo-q5_0",
+        "name": "Whisper Large V3 Turbo Q5_0 multilingual",
+        "file": "ggml-large-v3-turbo-q5_0.bin",
+        "representation": "GGML Q5_0",
+        "size_bytes": 574041195,
+        "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+        "metadata_source": "https://huggingface.co/ggerganov/whisper.cpp/raw/main/ggml-large-v3-turbo-q5_0.bin",
+        "download_url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo-q5_0.bin",
+        "local_status": "NOT_PROVISIONED"
+      }
+    ],
+    "limitations": [
+      "Expected sizes and SHA-256 are upstream pointer metadata, not hashes of downloaded local files.",
+      "No weights downloaded and no integration, speed or accuracy result exists yet.",
+      "Keep weights ignored. Preserve licenses/notices with later distributions."
+    ]
+  },
+  "local_model_files_verified": [],
+  "pinned_pointer_web_retrieval": "Attempted exact revision raw pointer URLs; tool returned inaccessible. Main pointer/hash metadata and repository revision observed separately. Actual pinned downloads still require verification.",
+  "sources": [
+    "https://huggingface.co/ggerganov/whisper.cpp/raw/main/ggml-small.bin",
+    "https://huggingface.co/ggerganov/whisper.cpp/raw/main/ggml-large-v3-turbo-q5_0.bin",
+    "https://huggingface.co/ggerganov/whisper.cpp/commit/5359861c739e955e79d9a303bcbc70fb988958b1",
+    "https://github.com/openai/whisper#license",
+    "https://docs.rs/crate/whisper-rs/latest/source/BUILDING.md",
+    "https://docs.rs/crate/whisper-rs-sys/latest/source/build.rs",
+    "https://docs.rs/hound/3.5.1/hound/",
+    "https://docs.rs/sha2/0.10.9/sha2/",
+    "https://docs.rs/serde_json/latest/serde_json/",
+    "https://cmake.org/download/"
+  ],
+  "limits": "Source metadata research only; no package, model or native integration verification implied."
+}

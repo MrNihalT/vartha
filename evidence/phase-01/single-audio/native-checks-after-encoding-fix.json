@@ -1,0 +1,69 @@
+{
+  "timestamp": "2026-12-26T23:32:39.451419+05:30",
+  "checks": [
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "stdout": "\nrunning 7 tests\ntest domain::tests::joining_native_bytes_can_recover_a_split_code_point ... ok\ntest domain::tests::records_rounding_instead_of_hiding_raw_times ... ok\ntest domain::tests::malformed_native_text_is_reported_instead_of_crashing ... ok\ntest domain::tests::bounds_worker_threads ... ok\ntest domain::tests::converts_units_and_preserves_malayalam ... ok\ntest domain::tests::rejects_negative_reversed_overflow_and_outside_bounds ... ok\ntest domain::tests::rejects_translation_and_unknown_modes ... ok\n\ntest result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "stderr": "   Compiling libc v0.2.192\n   Compiling proc-macro2 v1.0.111\n   Compiling quote v1.0.47\n   Compiling unicode-ident v1.0.27\n   Compiling glob v0.3.4\n   Compiling clang-sys v1.9.1\n   Compiling memchr v2.8.4\n   Compiling cfg-if v1.0.5\n   Compiling prettyplease v0.2.37\n   Compiling minimal-lexical v0.2.1\n   Compiling regex-syntax v0.8.12\n   Compiling syn v2.0.119\n   Compiling libloading v0.8.9\n   Compiling nom v7.1.3\n   Compiling find-msvc-tools v0.1.18\n   Compiling version_check v0.9.5\n   Compiling either v1.19.0\n   Compiling bindgen v0.72.1\n   Compiling regex-automata v0.4.19\n   Compiling shlex v2.0.1\n   Compiling cexpr v0.6.0\n   Compiling cc v1.16.0\n   Compiling regex v1.13.2\n   Compiling itertools v0.13.0\n   Compiling generic-array v0.14.7\n   Compiling shlex v1.3.0\n   Compiling rustc-hash v2.1.5\n   Compiling log v0.4.35\n   Compiling bitflags v2.13.2\n   Compiling cmake v0.1.58\n   Compiling semver v1.0.28\n   Compiling fs_extra v1.3.0\n   Compiling typenum v1.20.1\n   Compiling serde_core v1.0.230\n   Compiling zmij v1.0.23\n   Compiling crypto-common v0.1.7\n   Compiling block-buffer v0.10.4\n   Compiling serde_json v1.0.157\n   Compiling whisper-rs v0.16.0\n   Compiling digest v0.10.7\n   Compiling cpufeatures v0.2.17\n   Compiling itoa v1.0.19\n   Compiling sha2 v0.10.9\n   Compiling hound v3.5.1\n   Compiling whisper-rs-sys v0.15.0\n   Compiling vartha-asr v0.1.0 (/Users/nihalt/Documents/projects/vartha/crates/asr)\n   Compiling vartha-asr-cli v0.1.0 (/Users/nihalt/Documents/projects/vartha/tools/asr-cli)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.44s\n     Running unittests src/lib.rs (target/cpu/debug/deps/vartha_asr-286cf6f3ef48f963)\n     Running unittests src/main.rs (target/cpu/debug/deps/vartha_asr-935610c50bd587f9)\n   Doc-tests vartha_asr\n"
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "   Compiling memchr v2.8.4\n   Compiling cfg-if v1.0.5\n   Compiling libc v0.2.192\n    Checking typenum v1.20.1\n   Compiling libloading v0.8.9\n   Compiling nom v7.1.3\n    Checking generic-array v0.14.7\n   Compiling clang-sys v1.9.1\n    Checking cpufeatures v0.2.17\n    Checking zmij v1.0.23\n    Checking crypto-common v0.1.7\n    Checking block-buffer v0.10.4\n    Checking digest v0.10.7\n    Checking serde_core v1.0.230\n   Compiling cexpr v0.6.0\n    Checking itoa v1.0.19\n    Checking sha2 v0.10.9\n    Checking hound v3.5.1\n   Compiling bindgen v0.72.1\n    Checking serde_json v1.0.157\n   Compiling whisper-rs-sys v0.15.0\n   Compiling whisper-rs v0.16.0\n    Checking vartha-asr v0.1.0 (/Users/nihalt/Documents/projects/vartha/crates/asr)\n    Checking vartha-asr-cli v0.1.0 (/Users/nihalt/Documents/projects/vartha/tools/asr-cli)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 16.27s\n"
+    },
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "vartha-asr-cli"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "   Compiling vartha-asr v0.1.0 (/Users/nihalt/Documents/projects/vartha/crates/asr)\n   Compiling vartha-asr-cli v0.1.0 (/Users/nihalt/Documents/projects/vartha/tools/asr-cli)\n    Finished `release` profile [optimized] target(s) in 0.67s\n"
+    }
+  ]
+}

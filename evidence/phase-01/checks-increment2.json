@@ -1,0 +1,68 @@
+{
+  "timestamp": "2026-12-26T22:51:47.541742+05:30",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_phase01_tools.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_pending_template_refused_before_inference (test_phase01_tools.AuthorizationTests.test_pending_template_refused_before_inference) ... ok\ntest_character_denominator_and_empty_hypothesis (test_phase01_tools.EvaluationTests.test_character_denominator_and_empty_hypothesis) ... ok\ntest_malayalam_marks_and_mixed_script_survive (test_phase01_tools.EvaluationTests.test_malayalam_marks_and_mixed_script_survive) ... ok\ntest_missing_or_empty_reference_not_perfect_accuracy (test_phase01_tools.EvaluationTests.test_missing_or_empty_reference_not_perfect_accuracy) ... ok\ntest_unicode_normalization (test_phase01_tools.EvaluationTests.test_unicode_normalization) ... ok\ntest_word_insert_delete_and_substitute (test_phase01_tools.EvaluationTests.test_word_insert_delete_and_substitute) ... ok\ntest_checks_actual_bytes (test_phase01_tools.ProvisionTests.test_checks_actual_bytes) ... ok\ntest_corrupt_download_never_installed_and_temporary_removed (test_phase01_tools.ProvisionTests.test_corrupt_download_never_installed_and_temporary_removed) ... ok\ntest_missing_does_not_implicitly_download (test_phase01_tools.ProvisionTests.test_missing_does_not_implicitly_download) ... ok\ntest_rejects_partial_size (test_phase01_tools.ProvisionTests.test_rejects_partial_size) ... ok\ntest_verified_fixture_installed_atomically (test_phase01_tools.ProvisionTests.test_verified_fixture_installed_atomically) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.003s\n\nOK\n"
+    },
+    {
+      "command": [
+        "cargo",
+        "metadata",
+        "--no-deps",
+        "--format-version",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"packages\":[{\"name\":\"vartha-asr\",\"version\":\"0.1.0\",\"id\":\"path+file:///Users/nihalt/Documents/projects/vartha/crates/asr#vartha-asr@0.1.0\",\"license\":null,\"license_file\":null,\"description\":null,\"source\":null,\"dependencies\":[{\"name\":\"hound\",\"source\":\"registry+https://github.com/rust-lang/crates.io-index\",\"req\":\"=3.5.1\",\"kind\":null,\"rename\":null,\"optional\":false,\"uses_default_features\":true,\"features\":[],\"target\":null,\"registry\":null},{\"name\":\"serde_json\",\"source\":\"registry+https://github.com/rust-lang/crates.io-index\",\"req\":\"=1.0.157\",\"kind\":null,\"rename\":null,\"optional\":false,\"uses_default_features\":true,\"features\":[],\"target\":null,\"registry\":null},{\"name\":\"sha2\",\"source\":\"registry+https://github.com/rust-lang/crates.io-index\",\"req\":\"=0.10.9\",\"kind\":null,\"rename\":null,\"optional\":false,\"uses_default_features\":true,\"features\":[],\"target\":null,\"registry\":null},{\"name\":\"whisper-rs\",\"source\":\"registry+https://github.com/rust-lang/crates.io-index\",\"req\":\"=0.16.0\",\"kind\":null,\"rename\":null,\"optional\":false,\"uses_default_features\":false,\"features\":[],\"target\":null,\"registry\":null}],\"targets\":[{\"kind\":[\"lib\"],\"crate_types\":[\"lib\"],\"name\":\"vartha_asr\",\"src_path\":\"/Users/nihalt/Documents/projects/vartha/crates/asr/src/lib.rs\",\"edition\":\"2024\",\"doc\":true,\"doctest\":true,\"test\":true}],\"features\":{\"default\":[],\"metal\":[\"whisper-rs/metal\"]},\"manifest_path\":\"/Users/nihalt/Documents/projects/vartha/crates/asr/Cargo.toml\",\"metadata\":null,\"publish\":[],\"authors\":[],\"categories\":[],\"keywords\":[],\"readme\":null,\"repository\":null,\"homepage\":null,\"documentation\":null,\"edition\":\"2024\",\"links\":null,\"default_run\":null,\"rust_version\":\"1.88\"},{\"name\":\"vartha-asr-cli\",\"version\":\"0.1.0\",\"id\":\"path+file:///Users/nihalt/Documents/projects/vartha/tools/asr-cli#vartha-asr-cli@0.1.0\",\"license\":null,\"license_file\":null,\"description\":null,\"source\":null,\"dependencies\":[{\"name\":\"serde_json\",\"source\":\"registry+https://github.com/rust-lang/crates.io-index\",\"req\":\"=1.0.157\",\"kind\":null,\"rename\":null,\"optional\":false,\"uses_default_features\":true,\"features\":[],\"target\":null,\"registry\":null},{\"name\":\"vartha-asr\",\"source\":null,\"req\":\"*\",\"kind\":null,\"rename\":null,\"optional\":false,\"uses_default_features\":true,\"features\":[],\"target\":null,\"registry\":null,\"path\":\"/Users/nihalt/Documents/projects/vartha/crates/asr\"}],\"targets\":[{\"kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"vartha-asr\",\"src_path\":\"/Users/nihalt/Documents/projects/vartha/tools/asr-cli/src/main.rs\",\"edition\":\"2024\",\"doc\":true,\"doctest\":false,\"test\":true}],\"features\":{\"default\":[],\"metal\":[\"vartha-asr/metal\"]},\"manifest_path\":\"/Users/nihalt/Documents/projects/vartha/tools/asr-cli/Cargo.toml\",\"metadata\":null,\"publish\":[],\"authors\":[],\"categories\":[],\"keywords\":[],\"readme\":null,\"repository\":null,\"homepage\":null,\"documentation\":null,\"edition\":\"2024\",\"links\":null,\"default_run\":null,\"rust_version\":\"1.88\"}],\"workspace_members\":[\"path+file:///Users/nihalt/Documents/projects/vartha/crates/asr#vartha-asr@0.1.0\",\"path+file:///Users/nihalt/Documents/projects/vartha/tools/asr-cli#vartha-asr-cli@0.1.0\"],\"workspace_default_members\":[\"path+file:///Users/nihalt/Documents/projects/vartha/crates/asr#vartha-asr@0.1.0\",\"path+file:///Users/nihalt/Documents/projects/vartha/tools/asr-cli#vartha-asr-cli@0.1.0\"],\"resolve\":null,\"target_directory\":\"/Users/nihalt/Documents/projects/vartha/target\",\"build_directory\":\"/Users/nihalt/Documents/projects/vartha/target\",\"version\":1,\"workspace_root\":\"/Users/nihalt/Documents/projects/vartha\",\"metadata\":null}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "apply",
+        "--stat",
+        "evidence/phase-01/phase00-working-tree.patch"
+      ],
+      "exit_code": 0,
+      "stdout": " CHANGELOG.md                                       |   12 \n CODEX.md                                           |   41 -\n DECISIONS.md                                       |    8 \n HANDOFF.md                                         |   41 +\n PROGRESS.md                                        |   50 -\n README.md                                          |    7 \n docs/development.md                                |   15 \n docs/environment.md                                |    6 \n docs/platform-plan.md                              |    6 \n docs/requirements.md                               |    4 \n evidence/README.md                                 |    2 \n evidence/phase-00/gate.md                          |    2 \n docs/lan-sharing.md                                |   54 +\n .../phase-00/environment-recheck-20261226.json     |  343 ++++++\n evidence/phase-00/gate-recheck-20261226.md         |   31 +\n evidence/phase-00/validation-recheck-20261226.json | 1160 ++++++++++++++++++++\n 16 files changed, 1731 insertions(+), 51 deletions(-)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "phase00_archive_hashes": "All 16 match saved manifest; no user work discarded.",
+  "scope": "11 Python engineering tests; native whisper-rs still unbuilt. Metadata/fmt do not compile or infer."
+}

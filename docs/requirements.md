@@ -9,8 +9,10 @@ Sources checked via read-only web access on 2026-12-26: [challenge](https://make
 | Nontechnical setup under five minutes | 05 instructions; 06 independently timed novice test including provisioning scope | Unmeasured; developer setup is not evidence |
 | All participants agree and can see capture is active | 03 consent state machine/visible timer/stop; 06 participant-present test; 07 failure checks | Unimplemented; consent to publication is separate |
 | Offline processing | Product P1 priority; 04/06 disconnected record-to-export after provisioning | Unimplemented; no zero-internet install claim |
-| Malayalam, English and code switching | 01 Small vs Large V3 Turbo Q5 with identical authorized fixtures/manual references; 04 original-script UI output | No model installed, pinned or evaluated |
+| Malayalam, English and code switching | 01 Small vs Large V3 Turbo Q5 with identical authorized fixtures/manual references; 04 original-script UI output | Exact source candidates/expected hashes declared; no local weights, native build or speech evaluation. See phase-01-feasibility.md |
 | Speaker labels, optional Manglish representation | Optional 08 with reference evaluation and editable uncertain labels | NOT_STARTED; preserve original text |
+| Host-controlled transcript sharing (owner requirement) | Required 07A, only after 00–07 pass: embedded Rust/Axum candidate, code/local URL/QR, approved read-only browser view/download, expiry, rate limits, revocation, same-Wi-Fi offline operation | Specified in [lan-sharing.md](lan-sharing.md); SH-01–SH-11 unrun; no implementation |
+| Optional online sharing | Future extension with separate architecture/approval; never a LAN prerequisite | No implementation/provider selected |
 | Notes and explicit publishing | Optional 09; review grounded claims/destination and consent | NOT_STARTED; no automatic cloud sharing |
 
 ## Submission preparation for Phase 10
@@ -22,3 +24,5 @@ Registration and submission need sign-in. The inspected submission page only exp
 Judging weights from the guide: brief/functionality 25%, usable completeness 25%, documentation 20%, local usefulness 20%, creativity 10%. Phase priorities already favor consent, functioning recording, offline multilingual processing and packaging. No scope expansion or gate waiver follows from the rubric.
 
 Outstanding risks: authenticated submission checklist, software-only photo/cost interpretation, provisional project-name clearance, Windows runtime access, missing CMake/native engine prerequisites, model/third-party redistribution review, and signing/hosting decisions. Preserve P0 acceptance and owner review even under deadline pressure.
+
+Phase 00 revalidation: official challenge/guide and Tauri prerequisite pages were revisited on 2026-12-26; brief/deadline remain consistent. The owner-added LAN requirement is separate from the organizer brief and adds required Phase 07A (10 required phases total), with no waiver of existing P0 gates.

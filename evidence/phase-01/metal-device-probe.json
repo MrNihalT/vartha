@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-12-26T22:48:04.697211+05:30",
+  "commands": [
+    {
+      "command": [
+        "clang",
+        "-fobjc-arc",
+        "-framework",
+        "Foundation",
+        "-framework",
+        "Metal",
+        "/Users/nihalt/Documents/projects/vartha/.cache/metal-probe.m",
+        "-o",
+        "/Users/nihalt/Documents/projects/vartha/.cache/metal-probe"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/Users/nihalt/Documents/projects/vartha/.cache/metal-probe"
+      ],
+      "exit_code": 2,
+      "stdout": "No Metal device exposed to this process\n",
+      "stderr": ""
+    }
+  ],
+  "scope": "Native Metal availability probe only; not Whisper GPU integration or acceleration measurement."
+}

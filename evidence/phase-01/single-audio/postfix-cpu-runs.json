@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-12-26T23:33:13.678630+05:30",
+  "scope": "One recording only; post-encoding-fix actual CPU probes. No reference accuracy.",
+  "runs": [
+    {
+      "timestamp": "2026-12-26T23:33:13.674933+05:30",
+      "sample_id": "user-sample-001",
+      "model_id": "small",
+      "language_mode": "auto",
+      "trial": "trial1",
+      "backend": "cpu",
+      "threads": 4,
+      "exit_code": 1,
+      "process_wall_seconds": 5.023035791000439,
+      "audio_seconds": 29.8535,
+      "process_rtf": 0.16825617736615267,
+      "peak_rss_bytes": 777273344,
+      "memory_method": "macOS getrusage(RUSAGE_CHILDREN).ru_maxrss bytes; fresh Python parent with exactly one ASR child",
+      "cpu_user_seconds": 13.024506,
+      "cpu_system_seconds": 0.30099699999999996,
+      "private_stdout": "private/phase-01/single-audio/small-cpu-auto-trial1.json",
+      "private_stderr": "private/phase-01/single-audio/small-cpu-auto-trial1.stderr.txt",
+      "command": [
+        "/Users/nihalt/Documents/projects/vartha/target/cpu/release/vartha-asr",
+        "--model",
+        "small",
+        "--model-path",
+        "/Users/nihalt/Documents/projects/vartha/models/weights/ggml-small.bin",
+        "--audio",
+        "/Users/nihalt/Documents/projects/vartha/private/phase-01/single-audio/sample-001-16k-mono.wav",
+        "--backend",
+        "cpu",
+        "--language",
+        "auto",
+        "--threads",
+        "4"
+      ],
+      "physical_network_disconnected": false,
+      "network_denial_enforced": false,
+      "reference_transcript_available": false,
+      "wer": null,
+      "cer": null,
+      "auto_detection": {
+        "code": "ml",
+        "native_probability": 0.994652
+      }
+    }
+  ]
+}

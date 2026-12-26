@@ -1,0 +1,58 @@
+{
+  "timestamp": "2026-12-26T23:35:14.246106+05:30",
+  "checks": [
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "stdout": "\nrunning 7 tests\ntest domain::tests::joining_native_bytes_can_recover_a_split_code_point ... ok\ntest domain::tests::bounds_worker_threads ... ok\ntest domain::tests::malformed_native_text_is_reported_instead_of_crashing ... ok\ntest domain::tests::converts_units_and_preserves_malayalam ... ok\ntest domain::tests::records_rounding_instead_of_hiding_raw_times ... ok\ntest domain::tests::rejects_negative_reversed_overflow_and_outside_bounds ... ok\ntest domain::tests::rejects_translation_and_unknown_modes ... ok\n\ntest result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "stderr": "   Compiling vartha-asr v0.1.0 (/Users/nihalt/Documents/projects/vartha/crates/asr)\n   Compiling vartha-asr-cli v0.1.0 (/Users/nihalt/Documents/projects/vartha/tools/asr-cli)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.29s\n     Running unittests src/lib.rs (target/cpu/debug/deps/vartha_asr-286cf6f3ef48f963)\n     Running unittests src/main.rs (target/cpu/debug/deps/vartha_asr-935610c50bd587f9)\n   Doc-tests vartha_asr\n"
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "    Checking vartha-asr v0.1.0 (/Users/nihalt/Documents/projects/vartha/crates/asr)\n    Checking vartha-asr-cli v0.1.0 (/Users/nihalt/Documents/projects/vartha/tools/asr-cli)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.20s\n"
+    },
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "vartha-asr-cli"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "   Compiling vartha-asr v0.1.0 (/Users/nihalt/Documents/projects/vartha/crates/asr)\n   Compiling vartha-asr-cli v0.1.0 (/Users/nihalt/Documents/projects/vartha/tools/asr-cli)\n    Finished `release` profile [optimized] target(s) in 0.60s\n"
+    }
+  ],
+  "policy": "Strict timestamp validation remains. Rejected native output retained as diagnostic only; no approved transcript claim."
+}

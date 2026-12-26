@@ -1,0 +1,966 @@
+{
+  "english_rust": [
+    {
+      "timestamp": "2026-12-27T00:26:32.227144+05:30",
+      "sample_id": "user-sample-002",
+      "model_id": "large-v3-turbo-q5_0",
+      "language_mode": "auto",
+      "trial": "r1",
+      "backend": "cpu",
+      "threads": 4,
+      "exit_code": 0,
+      "process_wall_seconds": 7.2020419590007805,
+      "audio_seconds": 12.3335,
+      "process_rtf": 0.583941456926321,
+      "peak_rss_bytes": 963936256,
+      "memory_method": "macOS getrusage(RUSAGE_CHILDREN).ru_maxrss bytes; fresh Python parent with exactly one ASR child",
+      "cpu_user_seconds": 18.552517,
+      "cpu_system_seconds": 0.44854499999999997,
+      "private_stdout": "private/phase-01/pair/large-v3-turbo-q5_0-cpu-auto-r1.json",
+      "private_stderr": "private/phase-01/pair/large-v3-turbo-q5_0-cpu-auto-r1.stderr.txt",
+      "command": [
+        "target/cpu/release/vartha-asr",
+        "--model",
+        "large-v3-turbo-q5_0",
+        "--model-path",
+        "models/weights/ggml-large-v3-turbo-q5_0.bin",
+        "--audio",
+        "private/phase-01/pair/sample-002-16k-mono.wav",
+        "--backend",
+        "cpu",
+        "--language",
+        "auto",
+        "--threads",
+        "4"
+      ],
+      "physical_network_disconnected": false,
+      "network_denial_enforced": false,
+      "reference_transcript_available": false,
+      "wer": null,
+      "cer": null,
+      "auto_detection": {
+        "code": "en",
+        "native_probability": 0.993522
+      },
+      "engine_version": "0.16.0",
+      "native_engine_version": "1.8.3",
+      "model_bytes": 574041195,
+      "model_sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+      "model_verify_ms": 1017.1673750000001,
+      "model_load_ms": 153.80474999999998,
+      "decode_ms": 6007.412708999999,
+      "total_seconds": 7.183456334,
+      "detected_language": "en",
+      "detected_language_id": 0,
+      "transcript_had_invalid_utf8": false,
+      "has_segment_validation_errors": false,
+      "decode_rtf": 0.48708093477115166,
+      "total_rtf": 0.5824345347225037,
+      "segment_count": 3,
+      "rejected_segment_count": 0,
+      "encoding_warning_segments": 0,
+      "transcript_characters": 89,
+      "replacement_characters": 0,
+      "non_punctuation_characters": 68
+    },
+    {
+      "timestamp": "2026-12-27T00:26:38.394761+05:30",
+      "sample_id": "user-sample-002",
+      "model_id": "large-v3-turbo-q5_0",
+      "language_mode": "en",
+      "trial": "r1",
+      "backend": "cpu",
+      "threads": 4,
+      "exit_code": 0,
+      "process_wall_seconds": 4.272265374998824,
+      "audio_seconds": 12.3335,
+      "process_rtf": 0.34639521425376607,
+      "peak_rss_bytes": 963887104,
+      "memory_method": "macOS getrusage(RUSAGE_CHILDREN).ru_maxrss bytes; fresh Python parent with exactly one ASR child",
+      "cpu_user_seconds": 10.045123,
+      "cpu_system_seconds": 0.308375,
+      "private_stdout": "private/phase-01/pair/large-v3-turbo-q5_0-cpu-en-r1.json",
+      "private_stderr": "private/phase-01/pair/large-v3-turbo-q5_0-cpu-en-r1.stderr.txt",
+      "command": [
+        "target/cpu/release/vartha-asr",
+        "--model",
+        "large-v3-turbo-q5_0",
+        "--model-path",
+        "models/weights/ggml-large-v3-turbo-q5_0.bin",
+        "--audio",
+        "private/phase-01/pair/sample-002-16k-mono.wav",
+        "--backend",
+        "cpu",
+        "--language",
+        "en",
+        "--threads",
+        "4"
+      ],
+      "physical_network_disconnected": false,
+      "network_denial_enforced": false,
+      "reference_transcript_available": false,
+      "wer": null,
+      "cer": null,
+      "engine_version": "0.16.0",
+      "native_engine_version": "1.8.3",
+      "model_bytes": 574041195,
+      "model_sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+      "model_verify_ms": 1060.755167,
+      "model_load_ms": 120.373417,
+      "decode_ms": 3075.466208,
+      "total_seconds": 4.261658959,
+      "detected_language": "en",
+      "detected_language_id": 0,
+      "transcript_had_invalid_utf8": false,
+      "has_segment_validation_errors": false,
+      "decode_rtf": 0.24935875526006404,
+      "total_rtf": 0.34553524619937565,
+      "segment_count": 3,
+      "rejected_segment_count": 0,
+      "encoding_warning_segments": 0,
+      "transcript_characters": 89,
+      "replacement_characters": 0,
+      "non_punctuation_characters": 68
+    },
+    {
+      "timestamp": "2026-12-27T00:26:24.992947+05:30",
+      "sample_id": "user-sample-002",
+      "model_id": "small",
+      "language_mode": "auto",
+      "trial": "r1",
+      "backend": "cpu",
+      "threads": 4,
+      "exit_code": 0,
+      "process_wall_seconds": 2.3319943329988746,
+      "audio_seconds": 12.3335,
+      "process_rtf": 0.18907806648549677,
+      "peak_rss_bytes": 774356992,
+      "memory_method": "macOS getrusage(RUSAGE_CHILDREN).ru_maxrss bytes; fresh Python parent with exactly one ASR child",
+      "cpu_user_seconds": 5.094956,
+      "cpu_system_seconds": 0.240757,
+      "private_stdout": "private/phase-01/pair/small-cpu-auto-r1.json",
+      "private_stderr": "private/phase-01/pair/small-cpu-auto-r1.stderr.txt",
+      "command": [
+        "target/cpu/release/vartha-asr",
+        "--model",
+        "small",
+        "--model-path",
+        "models/weights/ggml-small.bin",
+        "--audio",
+        "private/phase-01/pair/sample-002-16k-mono.wav",
+        "--backend",
+        "cpu",
+        "--language",
+        "auto",
+        "--threads",
+        "4"
+      ],
+      "physical_network_disconnected": false,
+      "network_denial_enforced": false,
+      "reference_transcript_available": false,
+      "wer": null,
+      "cer": null,
+      "auto_detection": {
+        "code": "ml",
+        "native_probability": 0.754733
+      },
+      "engine_version": "0.16.0",
+      "native_engine_version": "1.8.3",
+      "model_bytes": 487601967,
+      "model_sha256": "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b",
+      "model_verify_ms": 821.745333,
+      "model_load_ms": 114.575375,
+      "decode_ms": 1381.285542,
+      "total_seconds": 2.321479583,
+      "detected_language": "ml",
+      "detected_language_id": 37,
+      "transcript_had_invalid_utf8": false,
+      "has_segment_validation_errors": false,
+      "decode_rtf": 0.11199461158632991,
+      "total_rtf": 0.18822553070904446,
+      "segment_count": 1,
+      "rejected_segment_count": 0,
+      "encoding_warning_segments": 0,
+      "transcript_characters": 89,
+      "replacement_characters": 0,
+      "non_punctuation_characters": 68
+    },
+    {
+      "timestamp": "2026-12-27T00:26:34.089990+05:30",
+      "sample_id": "user-sample-002",
+      "model_id": "small",
+      "language_mode": "en",
+      "trial": "r1",
+      "backend": "cpu",
+      "threads": 4,
+      "exit_code": 0,
+      "process_wall_seconds": 1.829885708000802,
+      "audio_seconds": 12.3335,
+      "process_rtf": 0.14836710649862583,
+      "peak_rss_bytes": 774324224,
+      "memory_method": "macOS getrusage(RUSAGE_CHILDREN).ru_maxrss bytes; fresh Python parent with exactly one ASR child",
+      "cpu_user_seconds": 3.435181,
+      "cpu_system_seconds": 0.18714499999999998,
+      "private_stdout": "private/phase-01/pair/small-cpu-en-r1.json",
+      "private_stderr": "private/phase-01/pair/small-cpu-en-r1.stderr.txt",
+      "command": [
+        "target/cpu/release/vartha-asr",
+        "--model",
+        "small",
+        "--model-path",
+        "models/weights/ggml-small.bin",
+        "--audio",
+        "private/phase-01/pair/sample-002-16k-mono.wav",
+        "--backend",
+        "cpu",
+        "--language",
+        "en",
+        "--threads",
+        "4"
+      ],
+      "physical_network_disconnected": false,
+      "network_denial_enforced": false,
+      "reference_transcript_available": false,
+      "wer": null,
+      "cer": null,
+      "engine_version": "0.16.0",
+      "native_engine_version": "1.8.3",
+      "model_bytes": 487601967,
+      "model_sha256": "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b",
+      "model_verify_ms": 896.896958,
+      "model_load_ms": 104.704916,
+      "decode_ms": 812.845917,
+      "total_seconds": 1.819542625,
+      "detected_language": "en",
+      "detected_language_id": 0,
+      "transcript_had_invalid_utf8": false,
+      "has_segment_validation_errors": false,
+      "decode_rtf": 0.06590553508736367,
+      "total_rtf": 0.14752848947987188,
+      "segment_count": 1,
+      "rejected_segment_count": 0,
+      "encoding_warning_segments": 0,
+      "transcript_characters": 88,
+      "replacement_characters": 0,
+      "non_punctuation_characters": 68
+    }
+  ],
+  "native": [
+    {
+      "sample": "1",
+      "model": "large-v3-turbo-q5_0",
+      "language": "auto",
+      "strategy": "beam",
+      "version": "1.8.3",
+      "language_id": 0,
+      "segments": 15,
+      "invalid": false,
+      "bounds": [
+        [
+          0,
+          650
+        ],
+        [
+          650,
+          950
+        ],
+        [
+          950,
+          1350
+        ],
+        [
+          1350,
+          1550
+        ],
+        [
+          1550,
+          1750
+        ],
+        [
+          1750,
+          1950
+        ],
+        [
+          1950,
+          2050
+        ],
+        [
+          2050,
+          2150
+        ],
+        [
+          2150,
+          2250
+        ],
+        [
+          2250,
+          2450
+        ],
+        [
+          2450,
+          2600
+        ],
+        [
+          2600,
+          2850
+        ],
+        [
+          2850,
+          2950
+        ],
+        [
+          2950,
+          2950
+        ],
+        [
+          2950,
+          2986
+        ]
+      ],
+      "malayalam": 0,
+      "words": 131,
+      "unique": 19,
+      "exit_code": 0
+    },
+    {
+      "sample": "1",
+      "model": "large-v3-turbo-q5_0",
+      "language": "auto",
+      "strategy": "greedy",
+      "version": "1.8.3",
+      "language_id": 0,
+      "segments": 20,
+      "invalid": false,
+      "bounds": [
+        [
+          0,
+          100
+        ],
+        [
+          100,
+          200
+        ],
+        [
+          200,
+          300
+        ],
+        [
+          300,
+          400
+        ],
+        [
+          400,
+          500
+        ],
+        [
+          500,
+          600
+        ],
+        [
+          600,
+          700
+        ],
+        [
+          700,
+          800
+        ],
+        [
+          800,
+          1000
+        ],
+        [
+          1000,
+          1100
+        ],
+        [
+          1100,
+          1200
+        ],
+        [
+          1200,
+          1400
+        ],
+        [
+          1400,
+          1600
+        ],
+        [
+          1600,
+          1800
+        ],
+        [
+          1800,
+          2000
+        ],
+        [
+          2000,
+          2200
+        ],
+        [
+          2200,
+          2400
+        ],
+        [
+          2400,
+          2600
+        ],
+        [
+          2600,
+          2800
+        ],
+        [
+          2800,
+          2986
+        ]
+      ],
+      "malayalam": 0,
+      "words": 0,
+      "unique": 0,
+      "exit_code": 0,
+      "bytes_and_times_match": true,
+      "id_match": true
+    },
+    {
+      "sample": "1",
+      "model": "large-v3-turbo-q5_0",
+      "language": "ml",
+      "strategy": "beam",
+      "version": "1.8.3",
+      "language_id": 37,
+      "segments": 1,
+      "invalid": true,
+      "bounds": [
+        [
+          0,
+          3000
+        ]
+      ],
+      "malayalam": 72,
+      "words": 0,
+      "unique": 0,
+      "exit_code": 0
+    },
+    {
+      "sample": "1",
+      "model": "large-v3-turbo-q5_0",
+      "language": "ml",
+      "strategy": "greedy",
+      "version": "1.8.3",
+      "language_id": 37,
+      "segments": 19,
+      "invalid": false,
+      "bounds": [
+        [
+          0,
+          200
+        ],
+        [
+          200,
+          300
+        ],
+        [
+          300,
+          500
+        ],
+        [
+          500,
+          600
+        ],
+        [
+          600,
+          700
+        ],
+        [
+          700,
+          800
+        ],
+        [
+          800,
+          900
+        ],
+        [
+          900,
+          1000
+        ],
+        [
+          1000,
+          1200
+        ],
+        [
+          1200,
+          1300
+        ],
+        [
+          1300,
+          1500
+        ],
+        [
+          1500,
+          1700
+        ],
+        [
+          1700,
+          1900
+        ],
+        [
+          1900,
+          2100
+        ],
+        [
+          2100,
+          2300
+        ],
+        [
+          2300,
+          2500
+        ],
+        [
+          2500,
+          2700
+        ],
+        [
+          2700,
+          2900
+        ],
+        [
+          2900,
+          2986
+        ]
+      ],
+      "malayalam": 0,
+      "words": 205,
+      "unique": 20,
+      "exit_code": 0,
+      "bytes_and_times_match": true,
+      "id_match": true
+    },
+    {
+      "sample": "1",
+      "model": "small",
+      "language": "auto",
+      "strategy": "beam",
+      "version": "1.8.3",
+      "language_id": 37,
+      "segments": 15,
+      "invalid": false,
+      "bounds": [
+        [
+          0,
+          200
+        ],
+        [
+          200,
+          400
+        ],
+        [
+          400,
+          600
+        ],
+        [
+          600,
+          800
+        ],
+        [
+          800,
+          1000
+        ],
+        [
+          1000,
+          1200
+        ],
+        [
+          1200,
+          1400
+        ],
+        [
+          1400,
+          1600
+        ],
+        [
+          1600,
+          1800
+        ],
+        [
+          1800,
+          2000
+        ],
+        [
+          2000,
+          2200
+        ],
+        [
+          2200,
+          2400
+        ],
+        [
+          2400,
+          2600
+        ],
+        [
+          2600,
+          2800
+        ],
+        [
+          2800,
+          3000
+        ]
+      ],
+      "malayalam": 0,
+      "words": 16,
+      "unique": 3,
+      "exit_code": 0
+    },
+    {
+      "sample": "1",
+      "model": "small",
+      "language": "auto",
+      "strategy": "greedy",
+      "version": "1.8.3",
+      "language_id": 37,
+      "segments": 17,
+      "invalid": true,
+      "bounds": [
+        [
+          0,
+          200
+        ],
+        [
+          200,
+          300
+        ],
+        [
+          300,
+          500
+        ],
+        [
+          500,
+          700
+        ],
+        [
+          700,
+          900
+        ],
+        [
+          900,
+          1500
+        ],
+        [
+          1500,
+          1700
+        ],
+        [
+          1700,
+          1900
+        ],
+        [
+          1900,
+          2000
+        ],
+        [
+          2000,
+          2100
+        ],
+        [
+          2100,
+          2200
+        ],
+        [
+          2200,
+          2300
+        ],
+        [
+          2300,
+          2400
+        ],
+        [
+          2400,
+          2500
+        ],
+        [
+          2500,
+          2600
+        ],
+        [
+          2600,
+          2900
+        ],
+        [
+          2900,
+          5900
+        ]
+      ],
+      "malayalam": 0,
+      "words": 71,
+      "unique": 34,
+      "exit_code": 0,
+      "bytes_and_times_match": true,
+      "id_match": true
+    },
+    {
+      "sample": "1",
+      "model": "small",
+      "language": "ml",
+      "strategy": "beam",
+      "version": "1.8.3",
+      "language_id": 37,
+      "segments": 15,
+      "invalid": false,
+      "bounds": [
+        [
+          0,
+          200
+        ],
+        [
+          200,
+          400
+        ],
+        [
+          400,
+          600
+        ],
+        [
+          600,
+          800
+        ],
+        [
+          800,
+          1000
+        ],
+        [
+          1000,
+          1200
+        ],
+        [
+          1200,
+          1400
+        ],
+        [
+          1400,
+          1600
+        ],
+        [
+          1600,
+          1800
+        ],
+        [
+          1800,
+          2000
+        ],
+        [
+          2000,
+          2200
+        ],
+        [
+          2200,
+          2400
+        ],
+        [
+          2400,
+          2600
+        ],
+        [
+          2600,
+          2800
+        ],
+        [
+          2800,
+          3000
+        ]
+      ],
+      "malayalam": 0,
+      "words": 16,
+      "unique": 3,
+      "exit_code": 0
+    },
+    {
+      "sample": "1",
+      "model": "small",
+      "language": "ml",
+      "strategy": "greedy",
+      "version": "1.8.3",
+      "language_id": 37,
+      "segments": 17,
+      "invalid": true,
+      "bounds": [
+        [
+          0,
+          200
+        ],
+        [
+          200,
+          300
+        ],
+        [
+          300,
+          500
+        ],
+        [
+          500,
+          700
+        ],
+        [
+          700,
+          900
+        ],
+        [
+          900,
+          1500
+        ],
+        [
+          1500,
+          1700
+        ],
+        [
+          1700,
+          1900
+        ],
+        [
+          1900,
+          2000
+        ],
+        [
+          2000,
+          2100
+        ],
+        [
+          2100,
+          2200
+        ],
+        [
+          2200,
+          2300
+        ],
+        [
+          2300,
+          2400
+        ],
+        [
+          2400,
+          2500
+        ],
+        [
+          2500,
+          2600
+        ],
+        [
+          2600,
+          2900
+        ],
+        [
+          2900,
+          5900
+        ]
+      ],
+      "malayalam": 0,
+      "words": 71,
+      "unique": 34,
+      "exit_code": 0,
+      "bytes_and_times_match": true,
+      "id_match": true
+    },
+    {
+      "sample": "2",
+      "model": "large-v3-turbo-q5_0",
+      "language": "auto",
+      "strategy": "greedy",
+      "version": "1.8.3",
+      "language_id": 0,
+      "segments": 3,
+      "invalid": false,
+      "bounds": [
+        [
+          0,
+          200
+        ],
+        [
+          200,
+          400
+        ],
+        [
+          400,
+          1234
+        ]
+      ],
+      "malayalam": 0,
+      "words": 17,
+      "unique": 15,
+      "exit_code": 0,
+      "bytes_and_times_match": true,
+      "id_match": true
+    },
+    {
+      "sample": "2",
+      "model": "large-v3-turbo-q5_0",
+      "language": "en",
+      "strategy": "greedy",
+      "version": "1.8.3",
+      "language_id": 0,
+      "segments": 3,
+      "invalid": false,
+      "bounds": [
+        [
+          0,
+          200
+        ],
+        [
+          200,
+          400
+        ],
+        [
+          400,
+          1234
+        ]
+      ],
+      "malayalam": 0,
+      "words": 17,
+      "unique": 15,
+      "exit_code": 0,
+      "bytes_and_times_match": true,
+      "id_match": true
+    },
+    {
+      "sample": "2",
+      "model": "small",
+      "language": "auto",
+      "strategy": "greedy",
+      "version": "1.8.3",
+      "language_id": 37,
+      "segments": 1,
+      "invalid": false,
+      "bounds": [
+        [
+          0,
+          1200
+        ]
+      ],
+      "malayalam": 0,
+      "words": 17,
+      "unique": 15,
+      "exit_code": 0,
+      "bytes_and_times_match": true,
+      "id_match": true
+    },
+    {
+      "sample": "2",
+      "model": "small",
+      "language": "en",
+      "strategy": "greedy",
+      "version": "1.8.3",
+      "language_id": 0,
+      "segments": 1,
+      "invalid": false,
+      "bounds": [
+        [
+          0,
+          1200
+        ]
+      ],
+      "malayalam": 0,
+      "words": 17,
+      "unique": 15,
+      "exit_code": 0,
+      "bytes_and_times_match": true,
+      "id_match": true
+    }
+  ]
+}

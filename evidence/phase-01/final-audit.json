@@ -1,0 +1,60 @@
+{
+  "timestamp": "2026-12-26T23:01:11.226310+05:30",
+  "state": "PASS engineering/documentation audit; Phase 01 remains BLOCKED",
+  "markdown_files": 21,
+  "relative_links": "all resolve",
+  "python_syntax": "valid",
+  "toml_syntax": "valid",
+  "private_ignore_checks": 7,
+  "phase00_archive": "16 hashes match",
+  "phase00_raw_recheck_evidence": "unchanged",
+  "native_integration": "UNBUILT",
+  "cargo_lock": "ABSENT due failed resolution, not fabricated",
+  "windows_script_parser": null,
+  "asr_runs": 0,
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--short",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stdout": " M .gitignore\n M CHANGELOG.md\n M CODEX.md\n M DECISIONS.md\n M HANDOFF.md\n M PROGRESS.md\n M README.md\n M docs/development.md\n M docs/environment.md\n M docs/platform-plan.md\n M docs/requirements.md\n M evidence/README.md\n M evidence/phase-00/gate.md\n?? Cargo.toml\n?? crates/asr/Cargo.toml\n?? crates/asr/src/domain.rs\n?? crates/asr/src/engine.rs\n?? crates/asr/src/lib.rs\n?? crates/asr/src/model.rs\n?? docs/lan-sharing.md\n?? docs/phase-01-feasibility.md\n?? docs/phase-01-runbook.md\n?? evidence/phase-00/environment-recheck-20261226.json\n?? evidence/phase-00/gate-recheck-20261226.md\n?? evidence/phase-00/validation-recheck-20261226.json\n?? evidence/phase-01/access-recheck.json\n?? evidence/phase-01/benchmark-status.json\n?? evidence/phase-01/checks-increment1.json\n?? evidence/phase-01/checks-increment2.json\n?? evidence/phase-01/gate.md\n?? evidence/phase-01/metal-device-probe.json\n?? evidence/phase-01/phase00-snapshot.json\n?? evidence/phase-01/phase00-working-tree.patch\n?? evidence/phase-01/provision-attempts.json\n?? evidence/phase-01/upstream-metadata.json\n?? models/manifest.json\n?? scripts/benchmark_asr.py\n?? scripts/check-windows.ps1\n?? scripts/evaluation.py\n?? scripts/provision_models.py\n?? tests/fixtures.manifest.example.json\n?? tests/test_phase01_tools.py\n?? tools/asr-cli/Cargo.toml\n?? tools/asr-cli/src/main.rs\n",
+      "stderr": ""
+    }
+  ]
+}

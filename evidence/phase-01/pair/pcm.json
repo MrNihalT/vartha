@@ -1,0 +1,28 @@
+[
+  {
+    "sample": 1,
+    "eos": false,
+    "ogg_pages_crc_ok": 19,
+    "granule_offset_all_audio_pages": 312,
+    "end_trim": 0,
+    "frames": 477656,
+    "peak": 32767,
+    "rail_samples": 1,
+    "rms": 4259.586110090594,
+    "direct_opus_16k_cosine": 0.9887183786566169,
+    "pcm_sha256": "188e758b761bbea986ef6e38c0757723176f4f02f95a236e157cebdb3d4afd54"
+  },
+  {
+    "sample": 2,
+    "eos": false,
+    "ogg_pages_crc_ok": 9,
+    "granule_offset_all_audio_pages": 312,
+    "end_trim": 0,
+    "frames": 197336,
+    "peak": 32424,
+    "rail_samples": 0,
+    "rms": 3572.9043345771825,
+    "direct_opus_16k_cosine": 0.9934221477098639,
+    "pcm_sha256": "5dd5b58fb2ed196b535b2e8a41e47006f47732b4f4e37a76d22db44107920d55"
+  }
+]

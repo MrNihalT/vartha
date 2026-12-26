@@ -1,6 +1,6 @@
 # Phase 00 environment inventory
 
-Measured 2026-12-26T22:18:45+05:30 by `python3 scripts/inventory_environment.py` (exit 0). Raw per-probe results: [environment.json](../evidence/phase-00/environment.json). Values below are reported by this host, not minimum supported product specifications.
+Re-measured 2026-12-26T22:30:29+05:30 by `python3 scripts/inventory_environment.py` (exit 0). Current per-probe results: [environment-recheck-20261226.json](../evidence/phase-00/environment-recheck-20261226.json). The [first inventory](../evidence/phase-00/environment.json) is preserved as historical evidence. Values below are reported by this host, not minimum supported product specifications.
 
 | Item | Observed result |
 | --- | --- |
@@ -9,7 +9,7 @@ Measured 2026-12-26T22:18:45+05:30 by `python3 scripts/inventory_environment.py`
 | CPU | Apple M5, 10 logical CPUs reported by Node os API |
 | RAM | 17,179,869,184 bytes (16 GiB), Node os.totalmem() |
 | Free disk | 798,720,000,000 bytes (~743.87 GiB), Python disk_usage at inventory time |
-| Git | 2.54.0 (Apple Git-157); repository initialization blocked |
+| Git | 2.54.0 (Apple Git-157); initialized by owner at correct root on main, HEAD 7dd01ff812c149c1240a9241ba61ae921c7f4365; existing origin observed |
 | Rust / Cargo | rustc 1.99.1 (58cf8f9c3); cargo 1.99.1 (5f94df478) |
 | Active toolchain | stable-aarch64-apple-darwin (default); only aarch64-apple-darwin installed |
 | Rust checks available | rustfmt 1.10.0-stable; clippy 0.1.99 |
@@ -28,3 +28,5 @@ Direct `sysctl` memory/CPU probes failed (exit 1, operation not permitted). Node
 Rust and Clang each compiled, linked and ran a minimal console probe (four exit-0 commands, temporary sources/binaries removed). These are toolchain smoke checks only. No Tauri/WebKit application, Rust workspace, frontend, ASR engine, model, microphone recording or Windows binary was built or tested.
 
 No dependencies, developer tools, weights or runtimes were installed. Observed versions are inventory, not project pins: select compatible maintained releases and commit toolchain configuration and lockfiles when introducing dependencies in the appropriate phase. Missing means absent from PATH, not a whole-disk installation audit.
+
+Revalidation resolved the historical missing-repository blocker. The entry tree was clean; inventory was generated after receipt/tracker updates, so its Git status correctly contains those edits. No Git write permission, remote visibility, CI availability or application compatibility is inferred from successful read probes. All four compiler probes were run again and passed; known missing tools and denied probes are unchanged.

@@ -1,22 +1,25 @@
-# Developer setup — bootstrap only
+> See the [current comparison](phase-01-pair.md) and [resume guide](../RESUME.md). Earlier checkpoints below are historical. No Git/DNS repairs or downloads.
 
-The project root is `/Users/nihalt/Documents/projects/vartha`. The nine original starter documents were moved here intact before tracking updates; [their original hashes](../evidence/phase-00/starter-sha256.json) preserve provenance. There is currently no Cargo.toml, package.json, lockfile or runnable application. Do not run a scaffolder or download models before Phase 01 approval.
+# Developer setup — current Phase 01 checkpoint
 
-Read the root agent and tracking documents before edits. Keep the active phase and append-only change, decision and handoff records synchronized. See [the actual inventory](environment.md), [platform plan](platform-plan.md) and [gate report](../evidence/phase-00/gate.md).
+The project root is `/Users/nihalt/Documents/projects/vartha`. The nine original starter documents were moved here intact before tracking updates; [their original hashes](../evidence/phase-00/starter-sha256.json) preserve provenance. Phase01 is now owner-authorized: Cargo workspace/library/CLI sources exist, but no generated Cargo.lock, verified native executable, model weights or frontend. Read [the feasibility report](phase-01-feasibility.md) and [resume commands](phase-01-runbook.md). Phase02 is not authorized.
 
-## Resolve the Git blocker
+Read the root agent and tracking documents before edits. Keep the active phase and append-only change, decision and handoff records synchronized. See [the actual inventory](environment.md), [platform plan](platform-plan.md) and [passed gate report](../evidence/phase-00/gate-recheck-20261226.md).
 
-`git init -b main` failed with exit 1 because the managed agent workspace forbids writing `.git`. No alternate Git metadata directory was created and no commit or remote exists. Run the following in a normal local terminal with permission to initialize this project, or grant the workspace Git-metadata write access:
+## Verify the initialized repository
+
+The owner resolved the initial Git blocker in a normal terminal. Revalidation found this exact root on main, HEAD `7dd01ff812c149c1240a9241ba61ae921c7f4365` (Initial commit), with existing origin `https://github.com/MrNihalT/vartha.git`. Entry status was clean. The agent did not initialize again, create the remote, fetch, push or inspect GitHub visibility. The previous initialization failure remains historical evidence.
 
 ```sh
 cd /Users/nihalt/Documents/projects/vartha
-git init -b main
 git rev-parse --show-toplevel
 git status --short --branch
+git log -1 --format='%H %s'
 git remote -v
+git diff --check
 ```
 
-The reported top-level must be this project, branch must be main, and no unexpected remote should exist. Inspect all files and ignore behavior before a checkpoint commit. Record actual output and commit/status in the trackers; no automatic push or public release is authorized. These commands are the outstanding Phase 00 step, not permission to start Phase 01. Git creation in this session was attempted once and failed; do not repeatedly retry under unchanged permissions.
+Verify this project root, inspect all changed/untracked files and staged content, and preserve owner work. The current Phase00/01 source/documentation/evidence updates are uncommitted; Git staging still fails on index.lock. The runbook has a frozen-Phase00 patch recipe for a logical commit once permitted. Local tracking refs are not proof of current remote state without a fetch. Do not reinitialize, configure CI, fetch/push, publish or begin another phase just to validate bootstrap. Git metadata may still be read-only to the agent; reading the existing repository suffices for Phase 00.
 
 ## Repeat the inventory
 
@@ -34,4 +37,8 @@ On a fresh Mac, the official CLT setup command is `xcode-select --install`; do n
 
 In Phase 01, verify releases, licenses, redistribution and native build requirements for whisper-rs/whisper.cpp and the initial multilingual Whisper Small / Whisper Large V3 Turbo Q5 candidates. Pin actual engine commit/release, quantization, model hash and decode settings before comparing. Acquire only authorized fixtures; record consent/licensing and keep private data out of Git. No performance or accuracy result exists yet.
 
-Use npm with package-lock.json when the frontend is introduced; use npm ci for reproducible installs after that lockfile exists. Use a Rust workspace with Cargo.lock, and explicit toolchain/target settings when Rust dependencies are introduced. There are no dependencies to install or lock yet. Full fmt/clippy/test/frontend/Tauri commands are unrun because their project manifests do not exist. No developer dependency should be needed by end users.
+Use npm with package-lock.json when the frontend is introduced; use npm ci for reproducible installs after that lockfile exists. Use a Rust workspace with Cargo.lock, and explicit toolchain/target settings when Rust dependencies are introduced. Rust direct dependencies are declared, but native registry resolution/build/Clippy/workspace tests are blocked before compilation. Formatting/metadata and isolated engineering tests passed. There is no frontend/Tauri manifest, so those checks remain unrun. No developer dependency should be needed by end users.
+
+## Later LAN sharing
+
+Required Phase 07A follows passed core Phases 00–07. See [the design and SH-01–SH-11 tests](lan-sharing.md). Do not add Axum, a QR crate, a listener or browser routes in Phase 00/01. Offline recording/transcription must remain independent of sharing.

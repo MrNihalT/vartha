@@ -1,0 +1,64 @@
+{
+  "timestamp": "2026-12-26T22:58:47.133439+05:30",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "7dd01ff812c149c1240a9241ba61ae921c7f4365\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--exit-code"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "apply",
+        "--cached",
+        "--check",
+        "evidence/phase-01/phase00-working-tree.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "apply",
+        "--cached",
+        "evidence/phase-01/phase00-working-tree.patch"
+      ],
+      "exit_code": 128,
+      "stdout": "",
+      "stderr": "fatal: Unable to create '/Users/nihalt/Documents/projects/vartha/.git/index.lock': Operation not permitted\n"
+    },
+    {
+      "command": [
+        "curl",
+        "-I",
+        "--max-time",
+        "10",
+        "https://index.crates.io/config.json"
+      ],
+      "exit_code": 6,
+      "stdout": "",
+      "stderr": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: index.crates.io\n"
+    }
+  ],
+  "cmake_on_path": null,
+  "no_escalation": true,
+  "scope": "Live recheck after owner stated intent to enable permissions; no assumption of completed permission change."
+}

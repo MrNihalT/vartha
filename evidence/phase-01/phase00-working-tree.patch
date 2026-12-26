@@ -1,0 +1,2054 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index c07c4ad..088db89 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -16,3 +16,15 @@ Added .gitignore/.gitattributes, README.md, scripts/inventory_environment.py, do
+ 
+ ## CHG-0004 — 2026-12-26T22:23:24.334713+05:30 — Phase 00 — Codex — Bootstrap validation and final checkpoint
+ Added evidence/phase-00/gate.md, validation.json and validation-final.json. Finalized PROGRESS.md and HANDOFF.md with BLOCKED state and exact resume action; no application changes. Independent validation command exited 1: initial 6/8 included a report link checked before the report was written, plus missing actual Git repository. Fresh Markdown scan exit 0 resolved the ordering issue; reconciled final report is 7/8, with only actual repository isolation failing (exit 128). Original failed scan preserved. Four unchanged agent-entry files match SHA-256; all nine starter documents retained; Rust/Clang compiler probes all passed; all 31 privacy/build-output/lockfile ignore cases passed in a removed temporary test fixture (fixture init exit 0; check-ignore exits 0 for ignored and 1 for allowed). The scratch ignore fixture is not the project repository. No root Git bypass. No dependencies installed or models/audio fetched. See DEC-0002–0004. Unrun checks: all application, ASR, frontend, installer and Windows tests; no manifests or implementation yet. Phase 00 remains BLOCKED, required 0/9, optional 0/2; cannot claim acceptance or commit. All root documents, docs/, scripts/ and evidence/ are uncommitted; original .DS_Store unchanged. Next: permitted root Git initialization/isolation evidence, then Phase 00 owner review; no Phase 01 advance.
++
++## CHG-0005 — 2026-12-26T22:30:27.786670+05:30 — Phase 00 — Codex — Resume and scope receipt
++Updated PROGRESS.md to IN_PROGRESS for requested revalidation and appended HND-0005 receipt. Entry Git commands all exit 0: correct root/main, clean status, HEAD 7dd01ff812c149c1240a9241ba61ae921c7f4365, existing origin, local HEAD...origin/main counts 0/0; git diff --check exit 0. Owner initialized/committed externally; no git init or metadata mutation repeated. Plan: fresh inventory and full Phase 00 checks, then future host-controlled browser/LAN-sharing specification only (new required Phase 07A after core Phase 07; decision to follow). Previous gate evidence preserved. Phase 01 not authorized; no network sharing listener or dependencies created. These receipt/tracker edits uncommitted.
++
++## CHG-0006 — 2026-12-26T22:33:25.702632+05:30 — Phase 00 — Codex — LAN-sharing requirement and fresh inventory
++Added docs/lan-sharing.md with host approval, immutable transcript snapshots, local code/URL/QR/browser read/download, finite expiry, rate/resource limits, revocation of derived access, privacy/transport/lifecycle constraints and SH-01–SH-11 acceptance matrix (all unrun). Updated CODEX.md to 1.3, README.md, docs/development.md, docs/platform-plan.md, docs/requirements.md and PROGRESS.md for future required Phase 07A after 00–07; preserved existing phase IDs and recorded optional online extension. Appended DEC-0005 and handoff checkpoint. Required phase count increases to 10, optional stays 2. No code/dependencies/listener/QR implemented; no phase advanced.
++Fresh inventory: python3 scripts/inventory_environment.py via captured subprocess, exit 0; evidence/phase-00/environment-recheck-20261226.json, no prior evidence overwritten. Four compiler compile/run probes passed; Git root/status probes now exit 0; CMake still missing, sysctl probes exit 1, xcodebuild exit 1 with CLT selected. Source review: official Axum/Tower docs, challenge/guide and Tauri prerequisites; no dependency pins or online account actions. Final bootstrap validation pending before marking PASSED. Changes uncommitted on main at 7dd01ff812c149c1240a9241ba61ae921c7f4365; no fetch/push or metadata edits. Next: actual-repository privacy/provenance/links/isolation checks and final Phase 00 gate.
++
++## CHG-0007 — 2026-12-26T22:36:33.462706+05:30 — Phase 00 — Codex — Acceptance passed and review checkpoint
++Added evidence/phase-00/validation-recheck-20261226.json and gate-recheck-20261226.md; reconciled PROGRESS.md, CODEX.md, README.md, docs/environment.md, docs/development.md, evidence/README.md and historical gate.md navigation; appended DEC-0006 and HND-0007. Inline Python validator exit 0, all 8 checks passed, using actual-root Git ignore checks (31 cases), original document hashes, Markdown links, fresh Rust/Clang smoke results, honest missing-tool record and no app/sharing scope expansion. Repository root/.git/main/HEAD/remotes/status reads and git diff --check exit 0. Four fresh compiler commands exit 0. No initial failed artifact was removed or overwritten; historical gate body retained beneath a supersession note. Phase 00 PASSED; 1/10 required, 0/2 optional. New sharing SH-01–SH-11 all unrun. All application/model/frontend/Windows/runtime/install/setup tests remain unrun because later-phase implementation/resources do not exist. No Git metadata changes, commit, fetch/push, dependency install or sharing listener. Changes uncommitted on main at 7dd01ff812c149c1240a9241ba61ae921c7f4365; final dirty paths in HND-0007. Next: report gate and wait for owner approval before 01.
++
++Final post-documentation audit — 2026-12-26T22:37:10.791554+05:30: inline Python audit exit 0; all 18 Markdown files have resolving relative links, append-only CHANGELOG/DECISIONS/HANDOFF prefixes and all original raw evidence bytes preserved, historical gate body retained, Python syntax valid, 11 future sharing acceptance rows present/unrun, no application manifests/crates/models, current progress/gate consistent; git diff --check exit 0. No additional dirty paths created by this audit.
+diff --git a/CODEX.md b/CODEX.md
+index 0b077ab..b30c9fe 100644
+--- a/CODEX.md
++++ b/CODEX.md
+@@ -1,11 +1,11 @@
+ # Vartha — Capture the Conversation
+ ## Master build plan and cross-agent operating instructions
+ 
+-Version: 1.2 (Phase 00 verification) | Owner: Nihal T | Created: 2026-12-26 (IST)
++Version: 1.3 (LAN sharing requirement and Phase 00 revalidation) | Owner: Nihal T | Created: 2026-12-26 (IST)
+ Deadline: Wednesday, 20 January 2027, 23:59 IST (confirmed in the official sprint guide on 2026-12-26; see docs/requirements.md).
+ Working title: Vartha (provisional; check naming before public release).
+ Primary platforms: macOS and Windows; mobile is future scope.
+-State: Phase 00 bootstrap; environment/compiler evidence exists, but Git initialization is blocked by workspace permissions. No application or model exists. Current gate/status evidence is in PROGRESS.md and evidence/phase-00/gate.md.
++State: Phase 00 PASSED after owner Git initialization and executed 8/8 bootstrap checks. No application, model or sharing feature exists. Required progress is 1/10 (new Phase 07A included), optional 0/2. See PROGRESS.md and evidence/phase-00/gate-recheck-20261226.md; Phase 01 needs owner approval.
+ 
+ ## 1. Original challenge (user supplied)
+ 
+@@ -34,20 +34,20 @@ Final deadline Wed 20 Jan, 23:59 IST.
+ 
+ ## 2. Product definition
+ 
+-Build a privacy-first, installable desktop conversation recorder and transcript editor. Start on the available Mac, maintain a shared architecture, build and test Windows early, and deliver a real installer for each verified target. Do not build a mobile app this cycle. No backend, accounts, or paid APIs required for the core workflow. Offline processing after model provisioning is a product priority, even though it is listed as a stretch in the challenge. Do not claim zero-internet installation unless a bundled/local-file model setup was actually tested.
++Build a privacy-first, installable desktop conversation recorder and transcript editor. Start on the available Mac, maintain a shared architecture, build and test Windows early, and deliver a real installer for each verified target. Do not build a mobile app this cycle. No external backend, accounts, or paid APIs required for the core workflow. An opt-in embedded LAN server for approved transcript sharing is planned only after the core passes its gates. Offline processing after model provisioning is a product priority, even though it is listed as a stretch in the challenge. Do not claim zero-internet installation unless a bundled/local-file model setup was actually tested.
+ 
+-Core flow: install → launch → model readiness and microphone check → explain recording and obtain affirmative participant consent → record (visible indicator and elapsed time) → stop → local processing → editable timestamped transcript → preview and export. The organizer controls recording, playback, deletion and export. Save sessions locally. The default is private: no cloud upload, analytics, or publishing.
++Core flow: install → launch → model readiness and microphone check → explain recording and obtain affirmative participant consent → record (visible indicator and elapsed time) → stop → local processing → editable timestamped transcript → preview and export. The organizer controls recording, playback, deletion, export and explicit approval/revocation of later LAN transcript sharing. Save sessions locally. The default is private: no cloud upload, analytics, or publishing.
+ 
+ Priorities:
+ - P0 mandatory: packaged install, 120+ second real discussion with several consenting speakers, readable record, recording indicator/consent, under-five-minute measured setup.
+-- P1 differentiators: offline processing, Malayalam/English code-switching, editable Malayalam and optional Manglish representation, speaker labels when reliable.
+-- P2 stretch: richer notes/action items, explicit publishing workflow, real-time transcription, advanced noise mitigation. Never sacrifice P0 for P2.
++- P1 differentiators: offline processing, Malayalam/English code-switching, editable Malayalam and optional Manglish representation, speaker labels when reliable. Owner-required host-controlled LAN transcript sharing is a later product gate (07A), after core recording/transcription/packaging and Phase 07 verification; it must not delay proving P0.
++- P2 stretch: richer notes/action items, real-time transcription, advanced noise mitigation. Online sharing/publishing is an optional future extension with separate authorization and design. Never sacrifice P0 for P2.
+ 
+-Non-goals: mobile builds, custom hardware, web backend, training an ASR foundation model, identifying people from voiceprints, silent recording, automatic cloud sharing by default. No facial recognition, background surveillance or recording without notice.
++Non-goals: mobile builds, custom hardware, required external web backend, training an ASR foundation model, identifying people from voiceprints, silent recording, automatic cloud sharing by default. No facial recognition, background surveillance or recording without notice.
+ 
+ ## 3. Proposed stack and architecture (validate, don't blindly lock)
+ 
+-Rust is the primary implementation language, per owner instruction. Proposed desktop stack: Tauri (evaluate v2), React + TypeScript and Vite for the webview UI; Rust owns audio capture, consent/state enforcement, persistence, local processing orchestration, exports, model lifecycle and operating-system integration. No external HTTP server. Use narrow typed Tauri commands/events; never expose arbitrary shell, file or network access to the UI. Candidate crates: cpal for microphone capture, hound for WAV, rusqlite for SQLite, serde for typed serialization; evaluate whisper-rs (Rust bindings to whisper.cpp) for ASR. Native model engines may contain C/C++ internally; the application is Rust-first, not a promise of an entirely pure-Rust dependency tree. Compare a Rust-compatible alternative if whisper-rs packaging/accuracy fails. Run inference on a bounded background worker, or use an isolated Rust worker executable with a typed JSON/JSONL IPC contract if crash isolation is useful. Avoid holding the UI or mic callback thread during decoding; use bounded buffering, explicit cancellation semantics and safe state transitions. Optional ONNX speaker diarization can evaluate ort (after ASR works); extractive timestamp-linked notes are the baseline, and optional local LLM integration needs a measured feasibility and license gate. Use pinned Cargo.lock and frontend lockfile, minimum capability permissions and a reproducible release build. Compiler, Rust/Cargo, Node, CMake/native compiler and OS prerequisites are developer-only; end users must not install them, Python, Ollama or FFmpeg. Verify actual official documentation, target support, dependency versions and redistribution rights (including model weights), then record decisions. Start CPU-first, measure Metal or other platform acceleration only where supported and verified. Future mobile portability is a design goal, not a promised build. A Rust-only UI framework such as Iced can be evaluated if the owner wants no TypeScript, but do not change from Tauri without a recorded decision.
++Rust is the primary implementation language, per owner instruction. Proposed desktop stack: Tauri (evaluate v2), React + TypeScript and Vite for the webview UI; Rust owns audio capture, consent/state enforcement, persistence, local processing orchestration, exports, model lifecycle and operating-system integration. No external HTTP service for recording/transcription. A separately enabled embedded Rust LAN server (Axum candidate) is allowed only for the later approved sharing workflow; it is off by default. Use narrow typed Tauri commands/events; never expose arbitrary shell, file or network access to the UI. Candidate crates: cpal for microphone capture, hound for WAV, rusqlite for SQLite, serde for typed serialization; evaluate whisper-rs (Rust bindings to whisper.cpp) for ASR. Native model engines may contain C/C++ internally; the application is Rust-first, not a promise of an entirely pure-Rust dependency tree. Compare a Rust-compatible alternative if whisper-rs packaging/accuracy fails. Run inference on a bounded background worker, or use an isolated Rust worker executable with a typed JSON/JSONL IPC contract if crash isolation is useful. Avoid holding the UI or mic callback thread during decoding; use bounded buffering, explicit cancellation semantics and safe state transitions. Optional ONNX speaker diarization can evaluate ort (after ASR works); extractive timestamp-linked notes are the baseline, and optional local LLM integration needs a measured feasibility and license gate. Use pinned Cargo.lock and frontend lockfile, minimum capability permissions and a reproducible release build. Compiler, Rust/Cargo, Node, CMake/native compiler and OS prerequisites are developer-only; end users must not install them, Python, Ollama or FFmpeg. Verify actual official documentation, target support, dependency versions and redistribution rights (including model weights), then record decisions. Start CPU-first, measure Metal or other platform acceleration only where supported and verified. Future mobile portability is a design goal, not a promised build. A Rust-only UI framework such as Iced can be evaluated if the owner wants no TypeScript, but do not change from Tauri without a recorded decision.
+ 
+ Architecture:
+ - UI (Tauri webview, React/TypeScript): onboarding, device/model settings, consent screen, session recorder, processing state, transcript editor, history and exports.
+@@ -57,14 +57,24 @@ Architecture:
+ - Optional diarizer: time-aligned anonymous Speaker 1/2 labels, unknown/overlap allowed; editable names; never infer real identity. Keep labeling separate from transcript and disclose uncertainty.
+ - Notes/export: timestamped transcript is sufficient for MVP. Export TXT, Markdown and SRT/VTT; PDF optional. Separate original transcript and human edits; generated notes may be wrong; provide review before saving/sharing.
+ - Platform: microphone permissions, app data directories, native worker/library discovery, packaging, CPU fallback, verified hardware acceleration where available.
++- Host-controlled LAN sharing (Phase 07A only): embedded Rust/Axum candidate with local assets, read-only approved revision snapshots and transcript downloads; host-generated expiring session code, local URL and locally generated QR; per-peer/global rate limits and bounded resources; revocation of codes and derived browser access on every read/download. Bind only an approved LAN interface, no external backend/internet, raw audio/files, remote administration or automatic publication. See section 3.1 and docs/lan-sharing.md.
+ - Model manifest: model ID, version/build/hash, local file, size, license/source, expected hardware, install status. Download only with user action, verify hash, use atomic installation, support local-file import/bundled model where feasible. No network dependency after provisioning.
+ 
++### 3.1 Host-controlled transcript sharing — planned requirement
++
++After the packaged core is verified, the host may preview a saved transcript revision and explicitly approve sharing with the intended participants, then generate a session access code, local URL and QR code. A participant uses a normal browser on the same Wi-Fi; no Vartha install or internet/backend is needed. Include read-only viewing, approved transcript downloads, finite expiry, rate limiting, code rotation and host-controlled revocation. Recording consent alone does not authorize sharing. Private revisions and raw recordings are never exposed; nothing is published automatically.
++
++Proposed adapter: an embedded Rust web server using Axum/Tokio and Tower middleware, isolated from local Tauri administration and filesystem access. Serve only local browser assets and immutable approved transcript/export snapshots. Use unpredictable ephemeral codes and share-scoped browser authorization; check approval/revision, expiry and revocation on every protected request, including downloads and existing browser sessions. Stop on restart/close and default to no listener. Code/QR generation, credential redaction, selected-interface binding, Host/Origin/CSRF checks, resource limits, safe text rendering and no-store responses are part of the design. Plain LAN HTTP is not encrypted and requires a trusted-network disclosure; assess usable offline TLS before implementation. Previously delivered/downloaded text cannot be recalled.
++
++The architecture, lifecycle, transport limits and acceptance matrix SH-01–SH-11 are specified in [docs/lan-sharing.md](docs/lan-sharing.md). This is a requirement/design record only: do not create crates, listeners, dependencies or QR implementation now. Evaluate maintained versions/licenses and actual macOS/Windows packaging in 07A. Optional online sharing remains a separate future extension; do not make it a dependency for LAN mode.
++
+ Suggested layout (adapt as needed, do not create gratuitous folders):
+ src/ (React + TypeScript UI)
+ src-tauri/ (Tauri entry, typed commands/events, capabilities, packaging)
+ crates/core/ (Rust session domain, storage and consent)
+ crates/audio/ (Rust capture and normalization)
+ crates/asr/ (Rust inference adapter/model registry)
++crates/sharing/ (future Phase 07A embedded LAN adapter only; do not create now)
+ crates/worker/ (optional isolated Rust worker; create only if selected)
+ Cargo.toml / Cargo.lock (Rust workspace)
+ package.json / frontend lockfile (pinned UI dependencies)
+@@ -85,7 +95,7 @@ Keep actual audio, personal data, model binaries, generated caches, credentials,
+ 3. At start write a small plan: phase, entry state, target artifacts, planned checks, blockers. Implement in small reviewable increments. Preserve changes from previous agents or the user; never reset, force push, discard, or overwrite dirty files. Check diff and status. Commit logical checkpoints if available/authorized; no automatic push, paid downloads, code signing purchases, external recording upload, public release or submission.
+ 4. Every meaningful completed increment updates PROGRESS.md (current snapshot) and appends CHANGELOG.md. Append decisions to DECISIONS.md, including alternatives, reasons, trade-offs, source/verification and superseding decision ID. Append a handoff at every session stop and phase boundary. Record commands, exit codes, relevant output/evidence paths and environment; mark tests unrun or failed honestly. No invented demos, accuracy, screenshots or completion claims.
+ 5. Usage limit/context switching: checkpoint immediately after changes and test runs, not just at end. Before approaching quota, write HANDOFF.md with exact next command/file/line, dirty paths, commit, known partial changes, errors and remaining gate. If session is abruptly cut off, next agent reconciles Git/diffs and latest written checkpoint; don't assume final handoff exists. Only one agent edits at a time. Agent receiving handoff appends receipt after validating, then resumes. All instructions live in repository, not chat context. Keep logs append-only (fix incorrect entries via new entries); PROGRESS is editable. Never store secrets or personal audio/transcripts in handoff.
+-6. Gate states: NOT_STARTED, IN_PROGRESS, BLOCKED, PASSED, DEFERRED (stretch only). PASSED means evidence exists and checks executed. Progress = passed required phases / 9 required phases (00–07 and 10), plus separately passed optional phases / 2. No arbitrary percentages within phases. Report checkpoint counts and optional work separately; a release with unmet mandatory gates is not complete.
++6. Gate states: NOT_STARTED, IN_PROGRESS, BLOCKED, PASSED, DEFERRED (stretch only). PASSED means evidence exists and checks executed. Progress = passed required phases / 10 required phases (00–07, 07A and 10), plus separately passed optional phases / 2. No arbitrary percentages within phases. Report checkpoint counts and optional work separately; a release with unmet mandatory gates is not complete.
+ 7. Phase tests must run on actual target(s) for corresponding claims. CI build is not proof of runtime usability. If Windows test machine unavailable, mark Windows runtime unverified, ask owner to test installer and capture evidence. Do not mark cross-platform gate passed from Mac.
+ 8. After code changes run relevant Rust checks (cargo fmt --all -- --check, cargo clippy --workspace --all-targets -- -D warnings, cargo test --workspace; adapt flags to actual target/features), pinned frontend typecheck/lint/tests and Tauri build; inspect relevant UI and verify accessibility and real flows. Pin dependency/engine/model versions and lockfiles. Use official docs and credible sources when selecting dependencies; record URLs/version/date. Never expose test secrets, participant data, or private recordings to third parties.
+ 9. User should be updated by agent at each gate: completed work, evidence, failed/unrun checks, changed files, current milestone and next action. No automatic advance until user says continue (unless they specifically authorize multiple named phases). If no usage warning is available, checkpoint periodically anyway.
+@@ -102,11 +112,12 @@ Keep actual audio, personal data, model binaries, generated caches, credentials,
+ | 05 — Distribution | Installable macOS (target architecture(s) verified) and Windows x64 packages, instructions, model provisioning | Release build from pinned clean checkout; install/launch as normal user without developer tools on actual Mac and Windows (or mark platform blocked); microphone/worker/SQLite paths work in installed app, no hidden absolute dev paths; model download/local import verified; note signing/notarization/SmartScreen realities, never bypass OS security or claim signatures absent proof; checksum and package manifest. |
+ | 06 — Real-world validation | Consented real discussion ≥ 120 sec with ≥ 3 speakers (our conservative interpretation of several), timed nontechnical setup, language evaluation | Record consent before capture; no synthetic/fake conversation for challenge gate. Demonstrate record → readable transcript and export from packaged app; participant-present visible indicator; nontechnical organizer independently completes setup under 300 sec; log definition of start/end and whether download was included; offline end-to-end test; recorded artifact duration, platform, models, processing time and human readability review. Keep personal data private unless explicit sharing permission. |
+ | 07 — Reliability and cross-platform QA | Critical bugs fixed, accessibility, release readiness and privacy review | Test installed binaries on both OSs; empty/short/long recordings, non-ASCII paths, restart, missing permission/model/disk, worker failure, corrupted file, cancel, delete, export, multiple sessions, offline and consent checks; privacy review and no dependency on external API; accurate documentation and known limitations; repeat any affected Phase 06 checks. |
++| 07A — Host-controlled LAN transcript sharing (required, after 00–07 PASSED) | Embedded Rust server; host approval, expiring code/URL/QR, browser read/download and revocation | Pass SH-01–SH-11 in docs/lan-sharing.md on installed macOS and Windows hosts with a second browser device and WAN disconnected but LAN enabled. Prove approved snapshot isolation, no raw recordings, code and existing-browser expiry/revocation, rate/resource limits, LAN interface/firewall/lifecycle behavior, no external requests and core regressions. No implementation until owner authorizes this phase. |
+ | 08 — Speaker labels and Malayalam/Manglish enhancement (optional) | Diarization adapter, edit speaker assignments, transliteration and model comparison | Evaluate on real consented mixed-language sample with manual reference; report diarization limitations, overlap and uncertainty; preserve original Malayalam/English; separate editable Manglish transliteration; never invent names or claim accuracy without measurements. Defer if not reliable. |
+-| 09 — Notes and publishing (optional) | Local timestamp-grounded summary/action items, export/publish preview | Check each generated claim against transcript; no invented action items; explicit approval and destination selection before online publish; offline mode remains usable; no network or personal data transmission unless chosen. Defer automatic publish if consent/hosting/security not verified. |
++| 09 — Notes and publishing (optional; online sharing is future scope) | Local timestamp-grounded summary/action items and export preview; any online extension needs separate design/approval | Check each generated claim against transcript; no invented action items; explicit approval and destination selection before online publish; offline mode remains usable; no network or personal data transmission unless chosen. Defer automatic publish if consent/hosting/security not verified. |
+ | 10 — Final release and submission | Release binaries, readable sample, demo video/screens, README, submission checklist | Requirements traceable to verified evidence; re-run installed golden flow after last change; final checksums and release notes; demo shows real 2+ minute recording, consent/indicator, setup and resulting transcript; organizer confirms submission requirements, owner approves and submits before deadline. No actual submission claim without receipt. |
+ 
+-Phases 08 and 09 are optional and can be attempted only after core Phase 06 works, and after required Phase 07 when practical. If time is tight defer both with rationale, go to Phase 10. An optional feature that changes core code requires rerunning impacted earlier checks.
++Phase 07A is a new owner-required product gate, scheduled after all core Phases 00–07 pass and before Phase 10. Existing phase IDs remain stable; required count rises from 9 to 10, optional count stays 2. Phases 08 and 09 remain optional, lower priority than 07A; defer those first if time is tight. Deferring the new required LAN-sharing gate requires an explicit owner scope decision, never silent completion. Online sharing is a future extension, not part of the 07A gate. Any sharing/optional feature that changes core code requires rerunning impacted earlier checks.
+ 
+ ### Target schedule (not a prediction)
+ - Dec 26–29: 00–01; prove local ASR, Windows strategy, model choice.
+@@ -114,7 +125,7 @@ Phases 08 and 09 are optional and can be attempted only after core Phase 06 work
+ - Jan 5–9: 04; end-to-end offline transcript.
+ - Jan 10–13: 05–06; packaged test and real participants.
+ - Jan 14–16: 07; platform reliability, reserve time for problems.
+-- Jan 17–18: optional 08/09 only if P0 passed.
++- Jan 17–18: required 07A only after 00–07 pass; optional 08/09 only if core plus 07A pass and time remains. This is a target, not feasibility evidence; seek an owner scope/schedule decision if 07A cannot be completed.
+ - Jan 19: 10 release freeze and user review; Jan 20 buffer and submission before 23:59 IST.
+ If schedule slips, defer stretch features, not the recording/consent/install/setup gates. If Windows fails, disclose it and seek owner scope decision; never silently claim both OSs work.
+ 
+@@ -126,11 +137,11 @@ For language feasibility record a small consented or licensed corpus with Englis
+ 
+ Setup test: a novice begins at installer/package and ends when recording can start. Record installer size, model download/provisioning time, platform, user prompts and full elapsed time; if separately measuring preprovisioned offline install, label it clearly. Do not use engineering setup time as proof of novice setup.
+ 
+-Privacy and consent: explain purpose, local storage, export/sharing and deletion; obtain affirmative consent from every participant before start, offer withdrawal/stop if anyone objects or new participant joins, no covert controls. The app records organizer attestation, not proof of legal compliance. For the demo, get separate consent for publication/screenshots. Use high-contrast recording indicator not color-only, accessible labels, big timer, visible stop. Do not claim encryption at rest unless implemented and tested; document OS protection, data directory, deletion behavior and backups. Never hold mic during processing. Offline validation disconnect network and test recording, transcription, edit/save/export. Publishing is not offline.
++Privacy and consent: explain purpose, local storage, export/sharing and deletion; obtain affirmative consent from every participant before start, offer withdrawal/stop if anyone objects or new participant joins, no covert controls. The app records organizer attestation, not proof of legal compliance. For the demo, get separate consent for publication/screenshots. Use high-contrast recording indicator not color-only, accessible labels, big timer, visible stop. Do not claim encryption at rest unless implemented and tested; document OS protection, data directory, deletion behavior and backups. Never hold mic during processing. Offline validation disconnect network and test recording, transcription, edit/save/export. Internet publishing is not offline. The later LAN-sharing test disconnects WAN while retaining same-Wi-Fi peer connectivity and uses no external assets or backend.
+ 
+ ## 7. Data and release standards
+ 
+-Use per-session stable ID, UTC timestamps plus display timezone, audio duration and path, status, selected engine/model/version, language mode, consent attestation (not sensitive names by default), transcript segments {id, start_ms, end_ms, text, speaker_id?}, user edits, notes and export metadata. Use safe paths, atomic writes, schema migrations, cancellation and retry states. Distinguish recording duration from processing time. Don't expose raw logs to UI by default; avoid personal speech in debugging logs. Local deletion should clearly specify whether it removes audio/transcript/notes; do not promise secure erasure from SSD/backups. Use synthetic or explicit-authorized fixtures for published repo. Final release includes model licenses/NOTICE, third-party attributions, SHA-256 package hashes, OS requirements, install/uninstall instructions, offline limitations and error help. Signing/download hosting costs require owner approval. Generate Windows package with appropriate installer system after confirming support; macOS app/DMG per architecture only as actually built. No developer dependencies on end-user path. Windows VM/CI builds are useful, but fresh-device runtime test is separate evidence.
++Use per-session stable ID, UTC timestamps plus display timezone, audio duration and path, status, selected engine/model/version, language mode, consent attestation (not sensitive names by default), transcript segments {id, start_ms, end_ms, text, speaker_id?}, user edits, notes and export metadata. For 07A, track share ID, approved session/revision and export snapshot, host approval timestamp, selected interface, finite expiry and revocation/generation; ephemeral codes/authorization must not reactivate after restart or enter logs/evidence. See docs/lan-sharing.md for the access boundary. Use safe paths, atomic writes, schema migrations, cancellation and retry states. Distinguish recording duration from processing time. Don't expose raw logs to UI by default; avoid personal speech in debugging logs. Local deletion should clearly specify whether it removes audio/transcript/notes; do not promise secure erasure from SSD/backups. Use synthetic or explicit-authorized fixtures for published repo. Final release includes model licenses/NOTICE, third-party attributions, SHA-256 package hashes, OS requirements, install/uninstall instructions, offline limitations and error help. Signing/download hosting costs require owner approval. Generate Windows package with appropriate installer system after confirming support; macOS app/DMG per architecture only as actually built. No developer dependencies on end-user path. Windows VM/CI builds are useful, but fresh-device runtime test is separate evidence.
+ 
+ ## 8. Cross-agent status protocol
+ 
+@@ -159,4 +170,4 @@ Start Phase 00 only. Ask owner only when required for permissions or ambiguity;
+ 
+ ## 10. Phase 00 verification addendum — 2026-12-26
+ 
+-The canonical project root is /Users/nihalt/Documents/projects/vartha; starter documents were moved here without discarding history. See docs/environment.md for measured tools, docs/development.md for setup and the outstanding Git command, docs/platform-plan.md for the unprovisioned Windows build/runtime path, docs/requirements.md for official-source traceability, and evidence/README.md for data handling. The official guide adds a public repository/open license, demo/photos, cost documentation and AI disclosure to Phase 10 preparation; private proof must stay private. Authenticated submission fields remain unverified. No dependency/model install, CI configuration, UI or ASR implementation is part of Phase 00. A missing Git repository blocks the Phase 00 gate; no owner approval for Phase 01 has been given.
++The canonical project root is /Users/nihalt/Documents/projects/vartha; starter documents were moved here without discarding history. See docs/environment.md for measured tools, docs/development.md for setup and Git verification, docs/platform-plan.md for the unprovisioned Windows build/runtime path, docs/requirements.md for official-source traceability, and evidence/README.md for data handling. The official guide adds a public repository/open license, demo/photos, cost documentation and AI disclosure to Phase 10 preparation; private proof must stay private. Authenticated submission fields remain unverified. No dependency/model install, CI configuration, UI or ASR implementation is part of Phase 00. The original missing-Git blocker is historical: owner initialized main at 7dd01ff812c149c1240a9241ba61ae921c7f4365 with an origin remote, verified locally during revalidation. See current gate evidence in PROGRESS.md. No owner approval for Phase 01 has been given. The new required Phase 07A is specified only, not implemented.
+diff --git a/DECISIONS.md b/DECISIONS.md
+index f0bfa24..0c928ea 100644
+--- a/DECISIONS.md
++++ b/DECISIONS.md
+@@ -16,3 +16,11 @@ Keep Rust/Tauri 2 + React/TypeScript direction from DEC-0001. Select npm as the
+ 
+ ## DEC-0004 — 2026-12-26T22:21:00.970262+05:30 — Phase 00 — Codex — Authoritative requirements and evaluation scope
+ The official matching challenge is https://makerfaire.in/makewithmakey/challenges/1; https://makerfaire.in/makewithmakey/guide explicitly confirms 20 January 2027, 23:59 IST. This supersedes the unverified year in DEC-0000, not its privacy/platform priorities. Submission entry https://makerfaire.in/makewithmakey/submit is sign-in gated; authenticated fields remain unverified. Track public-repository/open-license/demo/photos/cost/AI disclosure requirements for Phase 10 without publishing or selecting an owner license now. Clarify software-only documentation interpretations before release. Initial ASR comparison must include owner-requested multilingual Whisper Small and Whisper Large V3 Turbo Q5; optional tiny/base is only supplementary, not a replacement. Engine/version, quantization, license, hashes, speed/memory/accuracy all remain unverified Phase 01 work. CODEX.md updated to 1.2; sources and gate map in docs/requirements.md. Revisit organizer rules before submission and model candidates after measured comparison.
++
++## DEC-0005 — 2026-12-26T22:33:25.702632+05:30 — Phase 00 specification — Codex — Host-controlled LAN sharing
++Owner explicitly requested transcript sharing without participant desktop installation or external backend/internet. Alternatives: required cloud service, always-on local file server, or opt-in embedded Rust server scoped to approved transcripts. Adopt the latter as a proposed architecture: Axum/Tokio candidate, local browser assets/QR, immutable host-approved revision, unpredictable expiring access code, share-scoped expiring browser authorization, read/download only, per-peer/global rate and resource limits, and revocation checked on all subsequent reads/downloads including existing browsers. Raw recordings/host files/Tauri administration remain unreachable; no automatic publication. Recording consent and sharing permission are separate. Plain LAN HTTP is not encrypted, recipient copies cannot be recalled, and interface/firewall/security/lifecycle behavior needs explicit testing. Exact versions, QR/auth implementation, TLS usability, code/TTL/limiter settings require Phase 07A review and pins.
++Place this new owner-required product gate at Phase 07A after all core 00–07 gates and before release 10; preserve existing phase IDs. Required denominator becomes 10, optional remains 2 (08/09). This supersedes only the earlier 9-phase count and broad no-web-server/non-goal language, not the Rust-first architecture or privacy defaults. Deferral of this required gate needs an explicit owner scope decision; optional online sharing remains future scope with separate design/approval. Do not implement now or install dependencies.
++Specification/acceptance: docs/lan-sharing.md, SH-01–SH-11 (all NOT RUN), linked from CODEX.md 1.3 and requirements/platform plans. Official sources checked 2026-12-26: https://docs.rs/axum/0.8.9/axum/ (observed Axum 0.8.9) and https://docs.rs/tower/0.5.3/tower/limit/index.html (observed Tower 0.5.3); routing/middleware candidates, not selected dependencies or proof of complete authorization/rate-limit protection. Revisit at Phase 07A for maintained dependencies, licensing, actual installed-host/browser evidence and regression results.
++
++## DEC-0006 — 2026-12-26T22:36:33.462706+05:30 — Phase 00 — Codex — Close bootstrap gate after actual Git verification
++Owner reports completing Git initialization externally. Verified correct top-level and .git path, main at 7dd01ff812c149c1240a9241ba61ae921c7f4365, entry clean status and existing origin https://github.com/MrNihalT/vartha.git; local tracking refs 0/0, no network fetch. All 8 revalidation checks executed and passed; raw results in evidence/phase-00/validation-recheck-20261226.json, fresh toolchain/compiler evidence in environment-recheck-20261226.json, gate in gate-recheck-20261226.md. This resolves DEC-0002's missing-repository blocker without bypassing permissions or rewriting historical failures. Phase 00 PASSED, 1/10 required (DEC-0005 adds 07A), 0/2 optional. Missing CMake and unassigned Windows access remain documented future work as permitted by the Phase 00 inventory/plan gate; not compatibility or application-build passes. No phase advance until owner approves 01. Revisit only on actual repo/toolchain drift or a defect in this evidence. No dependency installation or sharing implementation.
+diff --git a/HANDOFF.md b/HANDOFF.md
+index 9c28d68..21db572 100644
+--- a/HANDOFF.md
++++ b/HANDOFF.md
+@@ -62,3 +62,44 @@ Files present and uncommitted at handoff (all attributable to starter move/Phase
+ - evidence/phase-00/validation-final.json
+ - evidence/phase-00/validation.json
+ - scripts/inventory_environment.py
++
++## HND-0005 — 2026-12-26T22:30:27.786670+05:30 — Codex receipt / Phase 00 revalidation
++Read current Markdown and inspected actual Git. Owner resolved prior Git blocker outside the agent: root /Users/nihalt/Documents/projects/vartha, main tracking origin/main, HEAD 7dd01ff812c149c1240a9241ba61ae921c7f4365 (Initial commit). Entry status clean; local tracking ref counts 0 ahead/0 behind (no network fetch). Existing origin https://github.com/MrNihalT/vartha.git observed, not created/fetched/pushed by this agent. Previous BLOCKED snapshots are historical, pending full revalidation before PASSED. Plan: rerun inventory/compiler probes, actual-root ignore/provenance/links/isolation checks; document owner-requested LAN sharing and tests in future required Phase 07A after Phase 07; synchronize docs/trackers, then wait before Phase 01. No sharing implementation or phase advance authorized.
++
++## HND-0006 — 2026-12-26T22:33:25.702632+05:30 — Codex interim specification checkpoint
++Phase 00 IN_PROGRESS, 0/10 required, 0/2 optional. Git entry receipt in HND-0005; main/HEAD 7dd01ff812c149c1240a9241ba61ae921c7f4365 unchanged, documentation/evidence edits uncommitted. Fresh inventory saved to evidence/phase-00/environment-recheck-20261226.json (exit 0; compiler smokes all pass; known CMake/sysctl/CLT findings retained). CODEX.md 1.3, DEC-0005 and docs/lan-sharing.md specify required future Phase 07A after core 00–07 with SH-01–SH-11 tests; optional online extension remains future scope. No listener/crate/dependency/QR or sharing tests implemented. Next: rerun actual-root Phase 00 checks, then save gate pass only if all execute successfully, update snapshot/README/gate/handoff and stop before 01.
++
++## HND-0007 — 2026-12-26T22:36:33.462706+05:30 — Codex → owner / next agent — Phase 00 PASSED
++
++- Phase 00 PASSED after executed 8/8 bootstrap checks; required 1/10, optional 0/2. Phase 01 NOT_STARTED and explicitly awaiting owner approval. Do not treat this handoff as approval. New required Phase 07A sharing is specified only, after core 00–07 pass, before final 10; optional 08/09 unchanged and optional online extension remains future scope.
++- Actual root /Users/nihalt/Documents/projects/vartha; main, HEAD 7dd01ff812c149c1240a9241ba61ae921c7f4365 (Initial commit); metadata inside this root/.git. Owner resolved earlier Git init failure and added existing origin https://github.com/MrNihalT/vartha.git. Entry clean, local HEAD...origin/main refs 0/0. No fetch/push, remote visibility check, init retry, metadata mutation or commit by agent. New docs/evidence uncommitted; full dirty list below. No other owner edits were present or discarded.
++- Verified work: fresh sanitized tool/compiler inventory, actual-repository isolation/ignore checks, provenance and links, official challenge/submission/Tauri-source recheck, current setup/requirements/platform docs, CODEX.md 1.3, DEC-0005 LAN requirement and DEC-0006 gate closure, CHG-0005–0007. Prior blocked evidence and append-only history retained.
++- Evidence: evidence/phase-00/environment-recheck-20261226.json (inventory exit 0, per-probe exits retained), validation-recheck-20261226.json (validator exit 0, 8/8 pass, exact Git/ignore commands), gate-recheck-20261226.md (current gate); original reports remain historical. All 31 actual-root ignore cases pass, four entry hashes unchanged, all nine starter docs retained, fresh Rust/Clang compile/run probes exit 0. git diff --check exit 0 during checks. No application/UI/ASR/model/install/Windows/sharing tests executed.
++- Environment unchanged: macOS 27.3.1 arm64, Apple M5/10 logical CPUs/16 GiB RAM, free 798,720,000,000 bytes; Rust/Cargo 1.99.1, Node24.22.1/npm11.19.1, Apple clang21, CLT SDK27.3. Only Rust aarch64-apple-darwin target. CMake/Ninja/Tauri CLI absent from PATH; direct sysctl denied, Node os API supplied hardware; xcodebuild fails with CLT selected. No tools/models installed. These are inventory, not dependency pins.
++- Sharing requirement: docs/lan-sharing.md and CODEX.md section3.1/Phase07A specify embedded Rust/Axum candidate with local assets, explicit host approval of immutable transcript snapshots, expiring access code/local URL/locally generated QR, read-only browser viewing/approved downloads, per-peer/global resource/rate limits, selected LAN-interface binding, revocation of codes plus derived browsers, no raw recordings/host files/Tauri administration and no automatic publication. Separate recording/sharing permission, HTTP trust limits and inability to recall recipient copies are explicit. SH-01–SH-11 acceptance tests all NOT RUN. Axum0.8.9/Tower0.5.3 docs observed; no dependencies pinned/installed and no sharing crate, server, QR, code or route created. Optional online sharing needs future design/approval.
++- Exact next action: wait for owner Phase01 approval. After approval run git status --short --branch; read CODEX.md Phase01 and latest PROGRESS/DECISIONS/HANDOFF before edits. Then verify needed ASR native prerequisites and authorized identical English/Malayalam/code-switch fixtures, compare multilingual Whisper Small and Large V3 Turbo Q5 with real versions/hashes/licenses/settings/timing/memory, and obtain Windows smoke evidence or explicitly block cross-platform claim. Do not implement sharing during Phase01. No ASR engine/model baseline exists yet.
++- Owner resources later: Windows runner/device/tester unassigned; no CI configured; authenticated submission fields/software-only photos/BOM interpretation, open-license selection, naming/signing/hosting remain unresolved. Official deadline 2027-01-20 23:59 IST confirmed; no registration/submission/account action. Missing tools/resources do not waive future gates.
++- Do not restart 00, reinitialize Git, rewrite past failures, claim remote/public visibility or passed Windows/ASR/sharing tests, or expose private recordings. No real participant data acquired.
++
++Git status --short at checkpoint (all changes from this session):
++
++```text
++ M CHANGELOG.md
++ M CODEX.md
++ M DECISIONS.md
++ M HANDOFF.md
++ M PROGRESS.md
++ M README.md
++ M docs/development.md
++ M docs/environment.md
++ M docs/platform-plan.md
++ M docs/requirements.md
++ M evidence/README.md
++ M evidence/phase-00/gate.md
++?? docs/lan-sharing.md
++?? evidence/phase-00/environment-recheck-20261226.json
++?? evidence/phase-00/gate-recheck-20261226.md
++?? evidence/phase-00/validation-recheck-20261226.json
++```
++
++Final post-documentation audit — 2026-12-26T22:37:10.791554+05:30: inline Python audit exit 0; all 18 Markdown files have resolving relative links, append-only CHANGELOG/DECISIONS/HANDOFF prefixes and all original raw evidence bytes preserved, historical gate body retained, Python syntax valid, 11 future sharing acceptance rows present/unrun, no application manifests/crates/models, current progress/gate consistent; git diff --check exit 0. No additional dirty paths created by this audit.
+diff --git a/PROGRESS.md b/PROGRESS.md
+index 25af7b2..4ed4438 100644
+--- a/PROGRESS.md
++++ b/PROGRESS.md
+@@ -1,39 +1,43 @@
+ # Current state — Vartha
+ 
+-Updated: 2026-12-26T22:23:24.334713+05:30
+-Active phase: 00 — Bootstrap
+-State: BLOCKED
+-Required phases passed: 0/9 (0%)
++Updated: 2026-12-26T22:36:33.462706+05:30
++Active phase: 00 — Bootstrap (complete; awaiting owner review)
++State: PASSED
++Required phases passed: 1/10
+ Optional phases passed: 0/2
+-Implementation: bootstrap documents and developer compiler probes only. No application, installer, models, recording or ASR evaluation exists. Phase 01 has not started and is not authorized.
+-Stack: Rust-first; Tauri 2 + React/TypeScript planned; npm selected. Dependency/toolchain pins will be added with real manifests. Initial model evaluation must include multilingual Whisper Small and Whisper Large V3 Turbo Q5.
++Implementation: bootstrap documentation, inventory and compiler probes only. No app, installer, model, recording, ASR evaluation or sharing implementation. Phase 01 is NOT_STARTED and needs explicit owner approval.
++Stack: Rust-first; Tauri 2 + React/TypeScript proposed; npm selected. Host versions are observations; dependency pins/lockfiles follow actual manifests. Initial ASR comparison: multilingual Whisper Small and Whisper Large V3 Turbo Q5.
+ 
+ | Phase | State | Evidence / next gate |
+ | --- | --- | --- |
+-| 00 Bootstrap | BLOCKED | Git initialization denied; all independent bootstrap checks passed, see evidence/phase-00/gate.md |
+-| 01 Feasibility | NOT_STARTED | Owner approval after 00; local ASR comparison and Windows smoke |
+-| 02 App foundation | NOT_STARTED | Desktop shell and macOS/Windows build checks |
+-| 03 Recording and consent | NOT_STARTED | Affirmative consent, visible capture, recoverable playable audio |
++| 00 Bootstrap | PASSED | evidence/phase-00/gate-recheck-20261226.md; fresh validation 8/8 |
++| 01 Feasibility | NOT_STARTED | Await approval; identical authorized language fixtures, actual local model comparison, Windows smoke or explicit block |
++| 02 App foundation | NOT_STARTED | Desktop shell and actual macOS/Windows build checks |
++| 03 Recording and consent | NOT_STARTED | Affirmative consent, visible recording and recoverable playable audio |
+ | 04 Offline transcription | NOT_STARTED | UI-driven local model, editor and exports |
+-| 05 Distribution | NOT_STARTED | Installed macOS and Windows tests |
++| 05 Distribution | NOT_STARTED | Installed macOS and Windows packages/tests |
+ | 06 Real-world validation | NOT_STARTED | Real 120+ sec, 3+ consenting speakers; independent setup <300 sec |
+ | 07 Reliability | NOT_STARTED | Installed cross-platform QA and privacy |
++| 07A Host-controlled LAN sharing | NOT_STARTED | Required after 00–07 PASSED; docs/lan-sharing.md and SH-01–SH-11 all unrun |
+ | 08 Speaker/language enhancements | NOT_STARTED | Optional measured feature |
+-| 09 Notes/publishing | NOT_STARTED | Optional reviewed feature |
+-| 10 Final release | NOT_STARTED | Evidence, submission docs and owner-approved submission |
++| 09 Notes/publishing | NOT_STARTED | Optional reviewed notes; online sharing remains future extension |
++| 10 Final release | NOT_STARTED | All required gates including 07A, release evidence and owner-approved submission |
+ 
+-Canonical root: /Users/nihalt/Documents/projects/vartha. All nine starter Markdown files moved here, preserving original hashes before tracker/spec updates. No earlier completed phase or application work existed.
+-Git: git init -b main failed exit 1 (Operation not permitted); read probes exit 128. Managed workspace marks .git read-only. No repository, branch, HEAD, commit or remote exists. All project files are uncommitted; no Git diff/status can be obtained. Preexisting .DS_Store was preserved and ignored.
++Required denominator is now 10 because owner-requested LAN transcript sharing is a distinct required Phase 07A. Existing phase IDs remain stable; optional 08/09 remain 2. See DEC-0005. Core functionality/consent/offline ASR/packaging must be verified before 07A; no sharing implementation in Phase 00/01.
+ 
+-Environment: macOS 27.3.1 arm64, Apple M5, 16 GiB RAM, free disk 798,720,000,000 bytes at inventory. Rust/Cargo 1.99.1, Node 24.22.1/npm 11.19.1, Apple clang 21, CLT SDK 27.3. CMake/Ninja/Tauri CLI absent from PATH; full Xcode not selected. No environment changes/installations. See docs/environment.md and evidence/phase-00/environment.json.
++Canonical root: /Users/nihalt/Documents/projects/vartha. Git verified: main, HEAD 7dd01ff812c149c1240a9241ba61ae921c7f4365 (Initial commit), .git inside this root. Entry tree clean; owner-created origin https://github.com/MrNihalT/vartha.git observed. Local HEAD...origin/main refs 0/0; no fetch/push, remote visibility query or Git metadata mutation by agent. Current documentation/evidence edits are uncommitted; see git status and HND-0007. Historical init failure is resolved, not repeated.
+ 
+-Checks: inventory script exit 0 (not a gate pass); Rust/Clang compile and run probes all exit 0. Final bootstrap validation 7/8 checks pass; sole remaining failure is actual repository isolation (Git exit 128). All 31 ignore cases pass, original four unchanged entry documents match hashes, all nine starter docs retained, Markdown links resolve, missing CMake is honestly reported, and no application scaffolding exists. Original link-scan ordering failure is preserved and resolved in validation-final.json. Direct sysctl probes failed exit 1; successful Node API supplied CPU/RAM. xcodebuild exit 1 is expected with CLT selected.
++Environment recheck: macOS 27.3.1 arm64, Apple M5/10 CPUs, 16 GiB RAM, free disk 798,720,000,000 bytes. Rust/Cargo 1.99.1, Node 24.22.1/npm 11.19.1, Apple clang 21/CLT SDK 27.3. CMake/Ninja/Tauri CLI missing from PATH; sysctl denied; xcodebuild fails with CLT selected. These are recorded inventory findings, not 00 blockers. No installations performed. See docs/environment.md and evidence/phase-00/environment-recheck-20261226.json.
+ 
+-Unrun: Rust workspace fmt/clippy/test, frontend checks, Tauri/ASR/Windows builds, model evaluation, recording/consent, installer/runtime/setup tests. No relevant app manifests/models or Windows access exist. Tool availability/compiler probes cannot pass these later gates.
++Executed validation: all 8 checks pass in evidence/phase-00/validation-recheck-20261226.json (validator exit 0), including actual root/.git/branch/HEAD/status/remotes and git diff --check (exit 0). Four fresh compiler compile/run commands pass. All 31 ignore cases pass against the actual repository; lockfiles/manifests remain trackable. Four unchanged agent-entry files match initial hashes; nine starter docs retained; all checked Markdown links resolve; phase scope remains bootstrap only. First-session failed reports remain historical evidence. Final documentation links/whitespace reviewed before handoff.
+ 
+-Official challenge and 2027-01-20 23:59 IST deadline verified. Submission documentation requirements mapped in docs/requirements.md; authenticated form fields, software-only photo/BOM interpretation, license choice, public hosting, provisional naming, signing and Windows runner/device assignment remain open. See DEC-0002–0004 and docs/platform-plan.md.
++New sharing requirement: host explicitly approves an immutable transcript revision/audience and enables an embedded Rust web server (Axum/Tokio/Tower candidates), generates expiring access code/local URL/local QR, and controls revocation. Participants use read-only browsers and approved downloads over same-Wi-Fi LAN with no internet/external backend. No raw recordings, remote host controls or automatic publication. Existing-browser credentials must expire/revoke too. Rate/resource limits, safe rendering, cache policy, selected-interface/lifecycle/firewall/HTTP trust limits and recipient-copy limitations are specified in docs/lan-sharing.md. SH-01–SH-11 are NOT RUN; optional online sharing needs separate design/approval. No dependencies selected or installed.
+ 
+-Last verified checkpoint: evidence/phase-00/gate.md and validation-final.json; no commit possible under current permissions.
+-Latest change: CHG-0004.
+-Latest handoff: HND-0004.
+-Next smallest action: owner runs git init -b main in this root from a normal permitted terminal or enables workspace Git-metadata writes; verify exact top-level, main branch, status and remotes using docs/development.md. Log evidence, review files and update Phase 00 gate. Stop for owner approval before Phase 01. Do not repeat completed bootstrap work or bypass the .git restriction.
++Remaining future risks: Windows runner/device/tester unassigned, native ASR prerequisites/CMake, model/license/hash evaluation, authenticated submission form fields, software-only photo/cost interpretation, project license, naming, signing and hosting decisions. Official challenge/guide, submission entry and Tauri prerequisites revisited; deadline confirmed 2027-01-20 23:59 IST. Existing origin does not verify public visibility or license. No account/submission action.
++
++Unrun: workspace fmt/clippy/test, frontend typecheck/lint/tests, Tauri/ASR/Windows builds, recording/consent, installers, timed setup/user tests and sharing security/runtime tests. Relevant manifests, models, feature implementation or platform access do not exist; these are not waived later gates.
++
++Last verified checkpoint: evidence/phase-00/gate-recheck-20261226.md and validation-recheck-20261226.json, on HEAD 7dd01ff812c149c1240a9241ba61ae921c7f4365; new work uncommitted.
++Latest change: CHG-0007.
++Latest handoff: HND-0007.
++Next smallest action: wait for explicit owner approval for Phase 01. On approval read root instructions/latest trackers, git status --short --branch and CODEX.md Phase 01; confirm authorized English/Malayalam/mixed fixtures and needed native prerequisites before evaluating Small vs Large V3 Turbo Q5. Do not reinitialize Git, repeat completed 00 or implement sharing.
+diff --git a/README.md b/README.md
+index ea11b74..38f0827 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ Vartha is a planned offline-first desktop recorder and transcript editor for the Capture the Conversation challenge. It is intended to help organizers turn consenting multilingual discussions into readable, editable records, with Malayalam, English and mixed-language speech as priorities.
+ 
+-Phase 00 bootstrap is **BLOCKED on Git initialization** in the agent workspace. There is no application, installer, transcription engine or downloaded model yet. Phase 01 requires owner approval after the Phase 00 gate passes.
++Phase 00 bootstrap is **PASSED** after verified Git initialization and 8/8 bootstrap checks. There is no application, installer, transcription engine or downloaded model yet. Phase 01 requires owner approval after the Phase 00 gate passes.
+ 
+ The intended stack is Rust with Tauri 2 and React/TypeScript. Rust will own recording consent, audio, local persistence and inference. Whisper Small (multilingual) and Whisper Large V3 Turbo Q5 are initial evaluation candidates, not validated dependencies or quality claims. CPU inference is the first baseline; acceleration requires measurements.
+ 
+@@ -11,11 +11,12 @@ Start with [AGENTS.md](AGENTS.md), [CODEX.md](CODEX.md), [PROGRESS.md](PROGRESS.
+ - [Developer setup and current commands](docs/development.md)
+ - [Actual host inventory and missing tools](docs/environment.md)
+ - [Windows build and runtime plan](docs/platform-plan.md)
++- [Planned host-controlled LAN transcript sharing (Phase 07A)](docs/lan-sharing.md)
+ - [Requirements and submission traceability](docs/requirements.md)
+ - [Evidence handling](evidence/README.md)
+-- [Phase 00 gate report](evidence/phase-00/gate.md)
++- [Phase 00 gate report](evidence/phase-00/gate-recheck-20261226.md)
+ 
+-Recording and processing functionality is future work. The required design obtains affirmative consent before capture, keeps a visible recording indicator, and processes locally after model provisioning. No audio was recorded or uploaded during bootstrap. Do not add participant recordings, transcripts, credentials, weights or generated binaries to Git. `.gitignore` is a guardrail; review every staged change.
++Recording and processing functionality is future work. The required design obtains affirmative consent before capture, keeps a visible recording indicator, and processes locally after model provisioning. No audio was recorded or uploaded during bootstrap. Host-approved browser/LAN transcript sharing is a later required feature, with expiring codes, local URL/QR, read-only downloads and revocation; it is specified but unimplemented. Do not add participant recordings, transcripts, credentials, weights or generated binaries to Git. `.gitignore` is a guardrail; review every staged change.
+ 
+ The [official challenge](https://makerfaire.in/makewithmakey/challenges/1) and [sprint guide](https://makerfaire.in/makewithmakey/guide) were checked on 2026-12-26. The verified deadline is 2027-01-20 at 23:59 IST. Submission preparation remains Phase 10; no registration, publication or submission has occurred. An open-source license must be selected before publication; no project license is granted by this bootstrap.
+ 
+diff --git a/docs/development.md b/docs/development.md
+index 9e38c08..3c42945 100644
+--- a/docs/development.md
++++ b/docs/development.md
+@@ -2,21 +2,22 @@
+ 
+ The project root is `/Users/nihalt/Documents/projects/vartha`. The nine original starter documents were moved here intact before tracking updates; [their original hashes](../evidence/phase-00/starter-sha256.json) preserve provenance. There is currently no Cargo.toml, package.json, lockfile or runnable application. Do not run a scaffolder or download models before Phase 01 approval.
+ 
+-Read the root agent and tracking documents before edits. Keep the active phase and append-only change, decision and handoff records synchronized. See [the actual inventory](environment.md), [platform plan](platform-plan.md) and [gate report](../evidence/phase-00/gate.md).
++Read the root agent and tracking documents before edits. Keep the active phase and append-only change, decision and handoff records synchronized. See [the actual inventory](environment.md), [platform plan](platform-plan.md) and [passed gate report](../evidence/phase-00/gate-recheck-20261226.md).
+ 
+-## Resolve the Git blocker
++## Verify the initialized repository
+ 
+-`git init -b main` failed with exit 1 because the managed agent workspace forbids writing `.git`. No alternate Git metadata directory was created and no commit or remote exists. Run the following in a normal local terminal with permission to initialize this project, or grant the workspace Git-metadata write access:
++The owner resolved the initial Git blocker in a normal terminal. Revalidation found this exact root on main, HEAD `7dd01ff812c149c1240a9241ba61ae921c7f4365` (Initial commit), with existing origin `https://github.com/MrNihalT/vartha.git`. Entry status was clean. The agent did not initialize again, create the remote, fetch, push or inspect GitHub visibility. The previous initialization failure remains historical evidence.
+ 
+ ```sh
+ cd /Users/nihalt/Documents/projects/vartha
+-git init -b main
+ git rev-parse --show-toplevel
+ git status --short --branch
++git log -1 --format='%H %s'
+ git remote -v
++git diff --check
+ ```
+ 
+-The reported top-level must be this project, branch must be main, and no unexpected remote should exist. Inspect all files and ignore behavior before a checkpoint commit. Record actual output and commit/status in the trackers; no automatic push or public release is authorized. These commands are the outstanding Phase 00 step, not permission to start Phase 01. Git creation in this session was attempted once and failed; do not repeatedly retry under unchanged permissions.
++Verify this project root, inspect all changed/untracked files and staged content, and preserve owner work. The current documentation/evidence updates are uncommitted. Local tracking refs are not proof of current remote state without a fetch. Do not reinitialize, configure CI, fetch/push, publish or begin another phase just to validate bootstrap. Git metadata may still be read-only to the agent; reading the existing repository suffices for Phase 00.
+ 
+ ## Repeat the inventory
+ 
+@@ -35,3 +36,7 @@ On a fresh Mac, the official CLT setup command is `xcode-select --install`; do n
+ In Phase 01, verify releases, licenses, redistribution and native build requirements for whisper-rs/whisper.cpp and the initial multilingual Whisper Small / Whisper Large V3 Turbo Q5 candidates. Pin actual engine commit/release, quantization, model hash and decode settings before comparing. Acquire only authorized fixtures; record consent/licensing and keep private data out of Git. No performance or accuracy result exists yet.
+ 
+ Use npm with package-lock.json when the frontend is introduced; use npm ci for reproducible installs after that lockfile exists. Use a Rust workspace with Cargo.lock, and explicit toolchain/target settings when Rust dependencies are introduced. There are no dependencies to install or lock yet. Full fmt/clippy/test/frontend/Tauri commands are unrun because their project manifests do not exist. No developer dependency should be needed by end users.
++
++## Later LAN sharing
++
++Required Phase 07A follows passed core Phases 00–07. See [the design and SH-01–SH-11 tests](lan-sharing.md). Do not add Axum, a QR crate, a listener or browser routes in Phase 00/01. Offline recording/transcription must remain independent of sharing.
+diff --git a/docs/environment.md b/docs/environment.md
+index 7e779a8..407c856 100644
+--- a/docs/environment.md
++++ b/docs/environment.md
+@@ -1,6 +1,6 @@
+ # Phase 00 environment inventory
+ 
+-Measured 2026-12-26T22:18:45+05:30 by `python3 scripts/inventory_environment.py` (exit 0). Raw per-probe results: [environment.json](../evidence/phase-00/environment.json). Values below are reported by this host, not minimum supported product specifications.
++Re-measured 2026-12-26T22:30:29+05:30 by `python3 scripts/inventory_environment.py` (exit 0). Current per-probe results: [environment-recheck-20261226.json](../evidence/phase-00/environment-recheck-20261226.json). The [first inventory](../evidence/phase-00/environment.json) is preserved as historical evidence. Values below are reported by this host, not minimum supported product specifications.
+ 
+ | Item | Observed result |
+ | --- | --- |
+@@ -9,7 +9,7 @@ Measured 2026-12-26T22:18:45+05:30 by `python3 scripts/inventory_environment.py`
+ | CPU | Apple M5, 10 logical CPUs reported by Node os API |
+ | RAM | 17,179,869,184 bytes (16 GiB), Node os.totalmem() |
+ | Free disk | 798,720,000,000 bytes (~743.87 GiB), Python disk_usage at inventory time |
+-| Git | 2.54.0 (Apple Git-157); repository initialization blocked |
++| Git | 2.54.0 (Apple Git-157); initialized by owner at correct root on main, HEAD 7dd01ff812c149c1240a9241ba61ae921c7f4365; existing origin observed |
+ | Rust / Cargo | rustc 1.99.1 (58cf8f9c3); cargo 1.99.1 (5f94df478) |
+ | Active toolchain | stable-aarch64-apple-darwin (default); only aarch64-apple-darwin installed |
+ | Rust checks available | rustfmt 1.10.0-stable; clippy 0.1.99 |
+@@ -28,3 +28,5 @@ Direct `sysctl` memory/CPU probes failed (exit 1, operation not permitted). Node
+ Rust and Clang each compiled, linked and ran a minimal console probe (four exit-0 commands, temporary sources/binaries removed). These are toolchain smoke checks only. No Tauri/WebKit application, Rust workspace, frontend, ASR engine, model, microphone recording or Windows binary was built or tested.
+ 
+ No dependencies, developer tools, weights or runtimes were installed. Observed versions are inventory, not project pins: select compatible maintained releases and commit toolchain configuration and lockfiles when introducing dependencies in the appropriate phase. Missing means absent from PATH, not a whole-disk installation audit.
++
++Revalidation resolved the historical missing-repository blocker. The entry tree was clean; inventory was generated after receipt/tracker updates, so its Git status correctly contains those edits. No Git write permission, remote visibility, CI availability or application compatibility is inferred from successful read probes. All four compiler probes were run again and passed; known missing tools and denied probes are unchanged.
+diff --git a/docs/platform-plan.md b/docs/platform-plan.md
+index ba26cf9..dd36f83 100644
+--- a/docs/platform-plan.md
++++ b/docs/platform-plan.md
+@@ -1,6 +1,6 @@
+ # Platform build and runtime plan
+ 
+-Decision DEC-0003; recorded 2026-12-26. Current access is one local macOS arm64 host. Windows device/VM/tester access, hosted runner, repository hosting, CI permissions and budget are unconfirmed. This is a plan, not a configured workflow or compatibility claim.
++Decision DEC-0003; recorded 2026-12-26. Current access is one local macOS arm64 host. Windows device/VM/tester access, hosted runner, CI permissions and budget are unconfirmed. An existing GitHub origin was observed during Phase 00 revalidation; visibility and hosted CI availability were not queried. This is a plan, not a configured workflow or compatibility claim.
+ 
+ | Target | Planned build route | Required runtime evidence | Current state |
+ | --- | --- | --- | --- |
+@@ -10,10 +10,12 @@ Decision DEC-0003; recorded 2026-12-26. Current access is one local macOS arm64
+ 
+ Phase 01 must obtain a Windows ASR build smoke result or explicitly mark the cross-platform claim blocked, as CODEX.md requires. Phase 02 must obtain the Windows desktop build evidence. A CI artifact alone never passes the installed runtime gates in Phases 05–07. If no Windows machine is arranged, preserve the blocked platform status and seek an owner scope decision; do not silently remove Windows.
+ 
+-Before enabling CI, choose and record the available Windows runner's exact OS/image and tool versions, pin actions to reviewed commits, and use minimal read permissions. Establish a remote only with owner authorization; do not run paid CI or publish artifacts automatically. Build commands will be finalized with actual manifests. Required checks will include locked native builds, cargo fmt/clippy/test and frontend checks where present, plus later installer artifacts and checksums. Logs must identify runner image, commit, engine/model settings and command exits.
++Before enabling CI, choose and record the available Windows runner's exact OS/image and tool versions, pin actions to reviewed commits, and use minimal read permissions. Preserve the existing owner-created origin; change/add remotes only with owner authorization; do not run paid CI or publish artifacts automatically. Build commands will be finalized with actual manifests. Required checks will include locked native builds, cargo fmt/clippy/test and frontend checks where present, plus later installer artifacts and checksums. Logs must identify runner image, commit, engine/model settings and command exits.
+ 
+ Windows preparation: verify Desktop development with C++, Windows SDK, MSVC Rust target, CMake/native ASR prerequisites, Node/npm and WebView2 on the actual runner. These checks have not been executed on Windows. NSIS is the initial installer route to investigate; no installer dependency/version is selected yet.
+ 
+ The [Tauri Windows installer documentation](https://v2.tauri.app/distribute/windows-installer/) supports NSIS executables and WiX MSI; MSI generation requires Windows. Its default WebView2 bootstrap path may need network. Evaluate the documented offlineInstaller mode for disconnected installation, then test it; embedding a bootstrapper alone does not demonstrate offline installation. Models also need verified local import or provisioning. Until tested, claim only the intended offline-after-provisioning workflow.
+ 
+ The [macOS bundle documentation](https://v2.tauri.app/distribute/macos-application-bundle/) describes app bundling and native configuration. In Phases 02–05 configure and test microphone purpose strings/permissions and packaged resource discovery. Signing/notarization and Windows signing are unresolved; never bypass OS security or describe unsigned builds as signed. Purchase, distribution and public release require owner authorization.
++
++For later required Phase 07A, test embedded-server packaging and OS firewall/interface behavior on both installed host targets, with a separate browser device on the same LAN and WAN unavailable. Participant phone browsers require no Vartha install and do not expand native mobile build scope. See [the sharing specification](lan-sharing.md); all sharing runtime/security checks are unrun.
+diff --git a/docs/requirements.md b/docs/requirements.md
+index 58aa015..e08884f 100644
+--- a/docs/requirements.md
++++ b/docs/requirements.md
+@@ -11,6 +11,8 @@ Sources checked via read-only web access on 2026-12-26: [challenge](https://make
+ | Offline processing | Product P1 priority; 04/06 disconnected record-to-export after provisioning | Unimplemented; no zero-internet install claim |
+ | Malayalam, English and code switching | 01 Small vs Large V3 Turbo Q5 with identical authorized fixtures/manual references; 04 original-script UI output | No model installed, pinned or evaluated |
+ | Speaker labels, optional Manglish representation | Optional 08 with reference evaluation and editable uncertain labels | NOT_STARTED; preserve original text |
++| Host-controlled transcript sharing (owner requirement) | Required 07A, only after 00–07 pass: embedded Rust/Axum candidate, code/local URL/QR, approved read-only browser view/download, expiry, rate limits, revocation, same-Wi-Fi offline operation | Specified in [lan-sharing.md](lan-sharing.md); SH-01–SH-11 unrun; no implementation |
++| Optional online sharing | Future extension with separate architecture/approval; never a LAN prerequisite | No implementation/provider selected |
+ | Notes and explicit publishing | Optional 09; review grounded claims/destination and consent | NOT_STARTED; no automatic cloud sharing |
+ 
+ ## Submission preparation for Phase 10
+@@ -22,3 +24,5 @@ Registration and submission need sign-in. The inspected submission page only exp
+ Judging weights from the guide: brief/functionality 25%, usable completeness 25%, documentation 20%, local usefulness 20%, creativity 10%. Phase priorities already favor consent, functioning recording, offline multilingual processing and packaging. No scope expansion or gate waiver follows from the rubric.
+ 
+ Outstanding risks: authenticated submission checklist, software-only photo/cost interpretation, provisional project-name clearance, Windows runtime access, missing CMake/native engine prerequisites, model/third-party redistribution review, and signing/hosting decisions. Preserve P0 acceptance and owner review even under deadline pressure.
++
++Phase 00 revalidation: official challenge/guide and Tauri prerequisite pages were revisited on 2026-12-26; brief/deadline remain consistent. The owner-added LAN requirement is separate from the organizer brief and adds required Phase 07A (10 required phases total), with no waiver of existing P0 gates.
+diff --git a/evidence/README.md b/evidence/README.md
+index 71ea562..a85e036 100644
+--- a/evidence/README.md
++++ b/evidence/README.md
+@@ -2,7 +2,7 @@
+ 
+ Commit sanitized reports with phase, timestamp, exact command, per-command exit codes, host/target, limitations and artifact references. A successful report-generation command is not proof that its probes or acceptance gate passed. Preserve dated results; use a new filename on rerun.
+ 
+-Phase 00 uses [the environment inventory](phase-00/environment.json), [starter file hashes](phase-00/starter-sha256.json) and [gate report](phase-00/gate.md). The initial Git failure is preserved in [repository-init.txt](phase-00/repository-init.txt).
++Current Phase 00 evidence: [fresh inventory](phase-00/environment-recheck-20261226.json), [executed 8/8 validation](phase-00/validation-recheck-20261226.json), [starter file hashes](phase-00/starter-sha256.json) and [passed gate report](phase-00/gate-recheck-20261226.md). The [first inventory](phase-00/environment.json) and [historical blocked gate](phase-00/gate.md) remain preserved. The initial Git failure is preserved in [repository-init.txt](phase-00/repository-init.txt).
+ 
+ Later evaluation reports must identify engine/model version and SHA-256, license/source, settings, fixture authorization, duration, wall time, real-time factor, memory measurement method, language/reference normalization and reviewer findings. Compare models on identical files. Synthetic compiler/audio fixtures cannot pass a real-discussion gate.
+ 
+diff --git a/evidence/phase-00/gate.md b/evidence/phase-00/gate.md
+index 2a4474b..e463254 100644
+--- a/evidence/phase-00/gate.md
++++ b/evidence/phase-00/gate.md
+@@ -1,3 +1,5 @@
++> Historical first-session report. Superseded by the [verified Phase 00 recheck: PASSED](gate-recheck-20261226.md). The original failures below are preserved.
++
+ # Phase 00 acceptance gate
+ 
+ Date: 2026-12-26 IST. Agent: Codex. **State: BLOCKED**. Required phases passed: 0/9; optional: 0/2. No Phase 01 authorization or work.
+diff --git a/docs/lan-sharing.md b/docs/lan-sharing.md
+new file mode 100644
+index 0000000..47a1138
+--- /dev/null
++++ b/docs/lan-sharing.md
+@@ -0,0 +1,54 @@
++# Host-controlled transcript sharing — proposed, not implemented
++
++Owner requirement recorded 2026-12-26. This specification belongs to **required Phase 07A**, after Phases 00–07 pass and before final release Phase 10. It adds no listener, HTTP routes, dependencies, QR generator or application behavior now. Optional online sharing remains future scope with a separate owner-approved design and privacy review.
++
++## Product flow and boundary
++
++The discussion host reviews an existing transcript, chooses a saved revision and download formats, explicitly approves sharing that content, sets an expiry, and enables LAN sharing. The desktop app displays the session access code, local browser URL, locally generated QR code, expiry/countdown and Stop sharing control. Participants on the same Wi-Fi open the URL or scan the QR code, enter or exchange the code, then read and download the approved transcript in a browser without installing Vartha. A phone browser is a participant client, not a new mobile application target.
++
++Sharing is off by default and does not start during recording, transcription, app launch or recovery. Recording consent is not sharing approval: the host must confirm participant permission for this specific audience/content and explain that recipients can save copies. The approval screen previews the exact transcript revision, any names/metadata included, allowed formats, network/interface, expiry and transport limitations. There is no automatic cloud upload, external backend, external QR service, telemetry or public publishing. The host laptop must remain running and reachable. Guest-network client isolation/firewall rules can prevent LAN access even on the same Wi-Fi; give actionable local help without bypassing OS protections.
++
++## Proposed Rust architecture
++
++- Add a modular Rust sharing adapter, such as `crates/sharing/`, only in Phase 07A. Evaluate Axum with Tokio and Tower middleware; do not install or pin them in Phase 00. Keep lifecycle and approval in the Rust domain, controlled through narrow local Tauri commands. The participant HTTP router cannot call Tauri commands, edit sessions, record audio, run inference or administer sharing.
++- Serve a small read-only browser UI and all assets directly from the embedded server. No CDN, remote fonts, browser speech service, participant account or app installation. Render text safely with accessible timestamps and Malayalam/English Unicode support; downloads use the same approved snapshot as the page.
++- A share holds an opaque ID, session/revision ID, immutable approved transcript snapshot, approved export formats, host approval timestamp, expiry, revocation/generation state and selected bind address/port. Keep join credentials and participant authorization ephemeral; store no plaintext access codes in session metadata, evidence or logs. Durable approval audit metadata, if stored, must not reactivate a listener after restart.
++- Generate a fresh unpredictable access code using an established OS-backed random source. Evaluate a 12-character unambiguous Base32 code and 30-minute default expiry, configurable with a finite cap; finalize usability/security settings and dependency maintenance/license review at implementation. Codes are bearer access, not verified participant identities. Use standard authentication primitives/libraries; do not invent cryptography.
++- Show a local IP/port URL with a manual code-entry fallback; a code alone cannot locate an offline host. Generate QR codes entirely locally. If the QR includes a code, put it in a URL fragment, exchange it in a small POST body, then remove it from the address bar/history entry; do not put credentials in URL paths/query strings, Referer headers or access logs. Treat the QR itself as a secret. Decide and test the exact URL contract in 07A.
++- After a successful exchange, issue an opaque, expiring browser authorization scoped to that share/revision (for example a host-only HttpOnly, SameSite cookie). It must expire no later than the share, and every transcript, download, HEAD and conditional request must check both authorization and current share generation/expiry/revocation. Issuing a browser credential must not extend sharing lifetime. TLS-only cookie flags require an actual HTTPS transport; no claim of transport security on plain HTTP.
++- Start the listener only after approval, bound to the explicitly selected private LAN interface/address and an available unprivileged port. Avoid wildcard interfaces, public/VPN exposure, port forwarding, UPnP and tunnels. Re-evaluate interface/IP changes; fail closed and require host confirmation to bind again. Stop/close removes the listener when no active shares remain. Sleep, restart/crash recovery and expired shares must not silently resume access.
++- Permit only the join/auth exchange, approved transcript read, approved transcript download and necessary embedded static assets. Do not mount the app-data/session directory or a generic file server. No audio, microphone streams, models, consent records, debug logs, database paths, host filesystem paths or unapproved drafts may be served, even to authenticated clients. Identifiers are not authorization; enforce session isolation and normalized fixed routing.
++- Use bounded per-peer join-attempt limits plus a global limit, request/body/time limits and bounded concurrent reads/downloads; do not trust client-supplied forwarding headers for peer identity. Evaluate Tower rate/concurrency layers as building blocks; those layers alone are not a complete per-client brute-force policy. Return a tested 429/Retry-After policy without leaking session existence through auth errors, and bound/expire limiter entries. Reject unexpected Host/Origin, disable cross-origin access, apply CSRF protection to credential exchange, and never expose host mutation routes remotely. Log only sanitized aggregate outcomes.
++- Render participant text without executable HTML. Set a restrictive CSP, no-store cache policy, no-referrer and content-type protections; prevent service-worker/offline caches and use safe download filenames/content disposition. Content permissions do not imply that malicious browsers or recipients cannot save what they receive.
++
++## Approval, expiry and revocation semantics
++
++Use fail-closed states: private → approved snapshot → active → expired/revoked/stopped. Only the local host can approve, rotate codes, extend an explicitly reviewed share or revoke access. Editing a private transcript does not alter an active snapshot. Sharing a new revision requires a new preview/approval and invalidates the old share credentials. Session deletion first revokes active shares. Code rotation invalidates the old code and all derived browser credentials, not just future joins.
++
++Use a monotonic lifetime while running, record a displayable expiry time, and invalidate ephemeral authorization on restart. Test wall-clock changes and expiry boundaries; a clock rollback must not prolong access. On revoke/expiry/stop, deny subsequent reads and downloads, invalidate all associated browser credentials, cancel queued work and terminate in-flight transfers where feasible. Browser polling may clear an open page on revocation, but already delivered text, screenshots and saved downloads cannot be retracted. Approval and help must state this limit clearly. Do not promise remote deletion.
++
++LAN HTTP requires explicit trusted-network disclosure: the selected local interface, codes and rate limits do not encrypt traffic or guarantee confidentiality against network observers. Review a usable local HTTPS option in 07A, documenting certificate/browser trust and offline constraints. Do not call LAN mode encrypted unless implemented and tested. No internet or external certificate service may be required for the offline LAN gate.
++
++## Acceptance tests — all NOT RUN, required in Phase 07A
++
++| ID | Test and passing evidence |
++| --- | --- |
++| SH-01 | With installed macOS and Windows host builds, WAN disconnected but LAN Wi-Fi enabled, a second device's browser opens URL and QR paths, joins by code, reads Malayalam/English/mixed text and downloads an approved transcript. No participant Vartha install or internet requests; all assets work offline. Record exact OS/browser/device/network topology and observed results. |
++| SH-02 | Before explicit content/audience approval no code/QR is usable, transcript response exists or listener is opened. Recording consent alone cannot activate sharing. Rejected approval leaves the session private. |
++| SH-03 | Readers/downloads contain exactly the approved revision/metadata/formats with correct timestamps and UTF-8. Private edits stay private; approving a replacement invalidates old code and browser credentials. Test two simultaneous shares for authorization isolation. |
++| SH-04 | Missing, invalid, malformed, guessed, expired and wrong-session codes/credentials reveal no transcript or private session metadata. Codes/QRs are generated locally and credentials do not appear in server logs, query strings, Referer or persisted session files. |
++| SH-05 | Deterministic expiry-boundary and clock-change tests deny both new joins and existing authenticated reads/downloads. Browser credentials never outlive a share. Host rotation invalidates all prior credentials. |
++| SH-06 | Host revocation/stop/session deletion denies joins plus all subsequent reads, downloads, HEAD and conditional requests from already authenticated clients. Test active/queued transfers and clearly disclose previously received content cannot be recalled. |
++| SH-07 | Configured per-peer and global join limits, concurrent request/download limits, body sizes and timeouts are exercised. Excess attempts get documented 429/retry behavior; forged proxy headers do not bypass limits; limiter memory remains bounded; a client cannot exhaust the recording/transcription UI. Capture actual configuration/results rather than claimed throughput. |
++| SH-08 | Unauthenticated and authenticated probes for audio/raw recordings, files, traversal/encoded paths, databases, models, logs and Tauri/admin/mutation routes return no private content. CSRF, cross-origin requests, unexpected Host/DNS rebinding attempts, HTML/script text and download filenames do not bypass the boundary. |
++| SH-09 | Listener is absent by default and after app close/restart/crash recovery, stop or last-share expiry. Test multiple interfaces, VPN/public addresses, IP change, occupied port, sleep/resume, denied firewall prompt and Wi-Fi client isolation. Bind only the chosen LAN address; no tunnels, remote requests or OS-security bypasses. |
++| SH-10 | Browser responses use the documented no-store/security policy, have no service worker or external assets, and open-page expiry/revocation feedback is accurate. Verify QR scan fallback, keyboard access, readable code/countdown and safe rendering on supported desktop and phone browsers. HTTP/TLS limitations and irrevocable recipient copies are visible before host approval. |
++| SH-11 | Rerun affected recording consent, offline inference, persistence, packaging and installed golden-flow checks after the sharing dependency/runtime changes. Package/start the embedded server without end-user developer tools on both host OSs. No Phase 07A pass from a dev-only localhost test. |
++
++Security/policy tests may use synthetic transcripts; any real participant test needs separate sharing/publication permission. Record sanitized evidence in `evidence/phase-07a/` when implemented, never real credentials or private text. No Phase 00 check is evidence that SH-01–SH-11 passes.
++
++## Source review and later decisions
++
++Read on 2026-12-26: [Axum documentation](https://docs.rs/axum/0.8.9/axum/) (observed 0.8.9) describes routing/state, Tokio integration and Tower middleware; [Tower limits](https://docs.rs/tower/0.5.3/tower/limit/index.html) (observed 0.5.3) supplies rate/concurrency building blocks. These are candidate feasibility sources, not selected/pinned project dependencies or a production security validation. Recheck maintenance, licenses, platform support, exact versions/features and the QR/auth/limiter implementations before Phase 07A.
++
++Optional online sharing would need a separately approved destination/backend, authentication, transport security, retention/deletion, publication consent and revocation semantics. It must not be introduced as a requirement for LAN sharing, recording or transcription. No online architecture, provider, account or implementation is selected now.
+diff --git a/evidence/phase-00/environment-recheck-20261226.json b/evidence/phase-00/environment-recheck-20261226.json
+new file mode 100644
+index 0000000..40faf84
+--- /dev/null
++++ b/evidence/phase-00/environment-recheck-20261226.json
+@@ -0,0 +1,343 @@
++{
++  "timestamp": "2026-12-26T22:30:29.395075+05:30",
++  "root": "/Users/nihalt/Documents/projects/vartha",
++  "os": "Darwin",
++  "architecture": "arm64",
++  "disk_bytes": {
++    "total": 994610155520,
++    "used": 195890155520,
++    "free": 798720000000
++  },
++  "probes": [
++    {
++      "command": [
++        "git",
++        "--version"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "git version 2.54.0 (Apple Git-157)",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "rev-parse",
++        "--show-toplevel"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "/Users/nihalt/Documents/projects/vartha",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "status",
++        "--short",
++        "--branch"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "## main...origin/main\n M CHANGELOG.md\n M HANDOFF.md\n M PROGRESS.md",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "rustc",
++        "--version"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "cargo",
++        "--version"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "cargo 1.99.1 (5f94df478 2026-08-27)",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "rustup",
++        "show",
++        "active-toolchain"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "stable-aarch64-apple-darwin (default)",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "rustup",
++        "target",
++        "list",
++        "--installed"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "aarch64-apple-darwin",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "cargo",
++        "fmt",
++        "--version"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "rustfmt 1.10.0-stable (58cf8f9c35 2026-10-13)",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "cargo",
++        "clippy",
++        "--version"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "clippy 0.1.99 (58cf8f9c35 2026-10-13)",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "node",
++        "--version"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "v24.22.1",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "npm",
++        "--version"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "11.19.1",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "node",
++        "-e",
++        "const o=require('node:os'); console.log(JSON.stringify({architecture:o.arch(),total_memory_bytes:o.totalmem(),cpu_count:o.cpus().length,cpu_model:o.cpus()[0]?.model}));"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "{\"architecture\":\"arm64\",\"total_memory_bytes\":17179869184,\"cpu_count\":10,\"cpu_model\":\"Apple M5\"}",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "cmake",
++        "--version"
++      ],
++      "status": "missing",
++      "exit_code": null
++    },
++    {
++      "command": [
++        "clang",
++        "--version"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.3.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "make",
++        "--version"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "GNU Make 3.81\nCopyright (C) 2006  Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.\nThere is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A\nPARTICULAR PURPOSE.\n\nThis program built for i386-apple-darwin11.3.0",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "python3",
++        "--version"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "Python 3.15.1",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "sw_vers"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t27.3.1\nBuildVersion:\t\t26C91",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "uname",
++        "-m"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "arm64",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "sysctl",
++        "-n",
++        "hw.memsize"
++      ],
++      "status": "failed",
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": "sysctl: sysctl fmt -1 1024 1: Operation not permitted"
++    },
++    {
++      "command": [
++        "sysctl",
++        "-n",
++        "machdep.cpu.brand_string"
++      ],
++      "status": "failed",
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": "sysctl: sysctl fmt -1 1024 1: Operation not permitted"
++    },
++    {
++      "command": [
++        "sysctl",
++        "-n",
++        "hw.ncpu"
++      ],
++      "status": "failed",
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": "sysctl: sysctl fmt -1 1024 1: Operation not permitted"
++    },
++    {
++      "command": [
++        "df",
++        "-k",
++        "/Users/nihalt/Documents/projects/vartha"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   971298980 164000000 780000000    18% 1633154 7813022320    0%   /System/Volumes/Data",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "xcode-select",
++        "-p"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "/Library/Developer/CommandLineTools",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "xcrun",
++        "--show-sdk-path"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "xcrun",
++        "--show-sdk-version"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "27.3",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "xcodebuild",
++        "-version"
++      ],
++      "status": "failed",
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": "xcode-select: error: tool 'xcodebuild' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance"
++    }
++  ],
++  "compiler_smokes": [
++    {
++      "command": [
++        "rustc",
++        "rust_probe.rs",
++        "-o",
++        "rustc-probe"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "rustc-probe"
++      ],
++      "exit_code": 0,
++      "stdout": "vartha rust toolchain ok",
++      "stderr": "",
++      "status": "passed"
++    },
++    {
++      "command": [
++        "clang",
++        "native_probe.c",
++        "-o",
++        "clang-probe"
++      ],
++      "status": "passed",
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "clang-probe"
++      ],
++      "exit_code": 0,
++      "stdout": "vartha native toolchain ok",
++      "stderr": "",
++      "status": "passed"
++    }
++  ],
++  "optional_tool_paths": {
++    "pnpm": null,
++    "yarn": null,
++    "corepack": "/usr/local/bin/corepack",
++    "cargo-tauri": null,
++    "ninja": null,
++    "cl": null,
++    "msbuild": null,
++    "makensis": null,
++    "wix": null
++  },
++  "limitations": [
++    "No Tauri/ASR/application build or Windows runtime test.",
++    "Missing commands mean not found on PATH, not proof of absence elsewhere.",
++    "No environment variables, serial numbers, credentials or participant data collected."
++  ]
++}
+diff --git a/evidence/phase-00/gate-recheck-20261226.md b/evidence/phase-00/gate-recheck-20261226.md
+new file mode 100644
+index 0000000..e8a8ebb
+--- /dev/null
++++ b/evidence/phase-00/gate-recheck-20261226.md
+@@ -0,0 +1,31 @@
++# Phase 00 acceptance gate — verified recheck
++
++Date: 2026-12-26 IST. Agent: Codex. **State: PASSED**. Required phases: **1/10** (00 only); optional: 0/2. New required Phase 07A adds LAN sharing after the core. **Wait for owner approval before Phase 01.**
++
++| Acceptance item | Observed evidence and disposition |
++| --- | --- |
++| Isolated initialized repository | Correct root `/Users/nihalt/Documents/projects/vartha`, metadata at this root's `.git`, branch main, HEAD `7dd01ff812c149c1240a9241ba61ae921c7f4365` (Initial commit). Entry tree clean. Existing origin `https://github.com/MrNihalT/vartha.git` observed; local HEAD/origin-main refs agree (0/0). No fetch/push, remote visibility query or metadata writes by this agent. |
++| Hardware and disk | Fresh inventory reports macOS 27.3.1 arm64, Apple M5/10 logical CPUs, 16 GiB RAM and 798,720,000,000 free bytes. Denied sysctl probes are retained; successful Node os API supplies CPU/RAM. |
++| Rust, JS and native prerequisites | Rust/Cargo 1.99.1, Node 24.22.1/npm 11.19.1, Apple clang 21, CLT SDK 27.3; rustfmt/clippy available. Rust compile/run and native Clang compile/run all passed again. |
++| Missing tools honestly recorded | CMake, Ninja and Tauri CLI not on PATH. xcodebuild fails with CLT selected; desktop CLT is allowed by official Tauri guidance. Missing-tool inventory is accepted at 00, not proof of a later native ASR/Tauri build. No installations performed. |
++| Windows plan | Native x64 MSVC runner/device route, separate normal-user installed-runtime tests and firewall/LAN tests documented. No Windows access assigned, CI provisioned or compatibility result claimed. This is a plan as required at 00. |
++| Initial docs/setup and privacy | Root instructions preserved, current setup/README/requirements/platform/evidence plans updated, relative links checked, all 31 ignore expectations pass in the actual repository. All four unchanged agent-entry documents match original hashes; all nine starter documents remain. |
++| Challenge and submission rules | Official challenge, guide, submission entry and Tauri prerequisites revisited. Deadline remains 2027-01-20 at 23:59 IST. Authenticated form fields and software-only documentation interpretations remain logged risks, not fabricated verification. |
++
++## Executed checks
++
++- Fresh `python3 scripts/inventory_environment.py`, invoked by captured subprocess: exit 0; [raw inventory](environment-recheck-20261226.json). Individual probes retain their own exits. Four compiler build/run commands exit 0. No Tauri or ASR build.
++- Inline Python acceptance validator: exit 0, **8/8 checks passed**; [full report with exact Git/ignore commands and exits](validation-recheck-20261226.json). It covers Markdown links, unchanged entry hashes, starter preservation, fresh compiler results, missing-tool honesty, phase scope, actual-repository ignore rules and repository isolation/status/remotes/whitespace. Ignore matches return 0; allowed files return 1 as expected. All 31 expectations pass; no tracked file unexpectedly matches private/build ignore rules. This is not a full content/secret audit.
++- `git diff --check`: exit 0 during revalidation. Existing phase evidence remains unchanged; original missing-repository failures were not rewritten or deleted.
++
++Bootstrap pass means its stated inventory, setup, repository and planning gate passed. It does not mean the product, dependency graph, Windows runtime or sharing architecture has been built or validated. New documentation/evidence is uncommitted on the verified initial HEAD.
++
++## Future sharing requirement, specification only
++
++[Host-controlled LAN sharing](../../docs/lan-sharing.md) is required Phase 07A after all 00–07 gates pass, before release 10. It specifies explicit approval of transcript snapshots, an embedded Rust/Axum candidate, browser-only participants, local URL/access code/QR, expiry, read-only viewing/downloads, rate limits and host revocation including previously authorized browsers. Raw recordings, private drafts and remote administration remain inaccessible. LAN mode needs no external backend/internet; online sharing is future scope. All SH-01–SH-11 tests are **NOT RUN**. No listener/dependency/QR implementation was added.
++
++## Remaining work and stop condition
++
++Phase 01 is NOT_STARTED and requires owner approval. Once authorized, follow CODEX.md Phase 01: inspect actual Git, resolve only needed native prerequisites, obtain authorized identical English/Malayalam/code-switch fixtures, evaluate multilingual Whisper Small and Whisper Large V3 Turbo Q5 locally with model/engine versions, licenses and hashes, measured timing/memory and a Windows build smoke result or explicit platform block. Do not implement LAN sharing in that phase.
++
++Unrun: Rust workspace fmt/clippy/test, frontend checks, Tauri/ASR/model verification, recording/consent, installers, Windows compilation/runtime, setup/user tests and all sharing tests. The relevant app manifests, implementation, models or Windows access do not exist. These are later gates, not waived tests.
+diff --git a/evidence/phase-00/validation-recheck-20261226.json b/evidence/phase-00/validation-recheck-20261226.json
+new file mode 100644
+index 0000000..72401f6
+--- /dev/null
++++ b/evidence/phase-00/validation-recheck-20261226.json
+@@ -0,0 +1,1160 @@
++{
++  "timestamp": "2026-12-26T22:34:38.351609+05:30",
++  "checks": [
++    {
++      "name": "markdown_relative_links",
++      "passed": true,
++      "detail": {
++        "files_read": 17,
++        "missing": []
++      }
++    },
++    {
++      "name": "unchanged_agent_entry_documents",
++      "passed": true,
++      "detail": [
++        "AGENTS.md",
++        "CLAUDE.md",
++        "GEMINI.md",
++        "PROMPTS.md"
++      ]
++    },
++    {
++      "name": "starter_documents_present",
++      "passed": true,
++      "detail": [
++        "AGENTS.md",
++        "CHANGELOG.md",
++        "CLAUDE.md",
++        "CODEX.md",
++        "DECISIONS.md",
++        "GEMINI.md",
++        "HANDOFF.md",
++        "PROGRESS.md",
++        "PROMPTS.md"
++      ]
++    },
++    {
++      "name": "compiler_smokes",
++      "passed": true,
++      "detail": [
++        {
++          "command": [
++            "rustc",
++            "rust_probe.rs",
++            "-o",
++            "rustc-probe"
++          ],
++          "status": "passed",
++          "exit_code": 0,
++          "stdout": "",
++          "stderr": ""
++        },
++        {
++          "command": [
++            "rustc-probe"
++          ],
++          "exit_code": 0,
++          "stdout": "vartha rust toolchain ok",
++          "stderr": "",
++          "status": "passed"
++        },
++        {
++          "command": [
++            "clang",
++            "native_probe.c",
++            "-o",
++            "clang-probe"
++          ],
++          "status": "passed",
++          "exit_code": 0,
++          "stdout": "",
++          "stderr": ""
++        },
++        {
++          "command": [
++            "clang-probe"
++          ],
++          "exit_code": 0,
++          "stdout": "vartha native toolchain ok",
++          "stderr": "",
++          "status": "passed"
++        }
++      ]
++    },
++    {
++      "name": "inventory_reports_missing_cmake",
++      "passed": true,
++      "detail": "Missing CMake is accepted by Phase 00 inventory gate; no claim of installation."
++    },
++    {
++      "name": "phase_scope",
++      "passed": true,
++      "detail": "No app/ASR/sharing code, dependency manifest, model or listener introduced."
++    },
++    {
++      "name": "private_data_and_lockfile_ignore_rules",
++      "passed": true,
++      "detail": {
++        "scope": "Actual Vartha repository, not a temporary fixture.",
++        "cases": [
++          {
++            "path": "recordings/session.wav",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": "sessions/session.json",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": "transcripts/session.txt",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": "private/consent.json",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": "tests/private/fixture.json",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": "tests/sample.flac",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": "tests/sample.mp4",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": "models/ggml-small.bin",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": "models/turbo.gguf",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": "models/diarizer.onnx",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": "data/app.sqlite-wal",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": "data/app.db-shm",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": ".env",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": ".env.local",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": "certs/signing.p12",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": ".aws/credentials",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": "target/debug/app",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": "node_modules/example/index.js",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": "dist/index.html",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": "releases/Vartha.dmg",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": "releases/Vartha-setup.exe",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": ".DS_Store",
++            "expected_ignored": true,
++            "exit_code": 0,
++            "passed": true
++          },
++          {
++            "path": "Cargo.lock",
++            "expected_ignored": false,
++            "exit_code": 1,
++            "passed": true
++          },
++          {
++            "path": "package-lock.json",
++            "expected_ignored": false,
++            "exit_code": 1,
++            "passed": true
++          },
++          {
++            "path": "models/manifest.json",
++            "expected_ignored": false,
++            "exit_code": 1,
++            "passed": true
++          },
++          {
++            "path": "releases/manifest.json",
++            "expected_ignored": false,
++            "exit_code": 1,
++            "passed": true
++          },
++          {
++            "path": "crates/core/src/lib.rs",
++            "expected_ignored": false,
++            "exit_code": 1,
++            "passed": true
++          },
++          {
++            "path": "src/main.tsx",
++            "expected_ignored": false,
++            "exit_code": 1,
++            "passed": true
++          },
++          {
++            "path": "evidence/phase-00/environment.json",
++            "expected_ignored": false,
++            "exit_code": 1,
++            "passed": true
++          },
++          {
++            "path": "README.md",
++            "expected_ignored": false,
++            "exit_code": 1,
++            "passed": true
++          },
++          {
++            "path": ".env.example",
++            "expected_ignored": false,
++            "exit_code": 1,
++            "passed": true
++          }
++        ],
++        "tracked_file_count": 24,
++        "unexpected_ignored_tracked_paths": [],
++        "limitation": "Ignore checks and tracked-path inspection are not a content/secret audit or proof of remote visibility."
++      }
++    },
++    {
++      "name": "actual_repository_isolation",
++      "passed": true,
++      "detail": {
++        "root": {
++          "command": [
++            "git",
++            "rev-parse",
++            "--show-toplevel"
++          ],
++          "exit_code": 0,
++          "stdout": "/Users/nihalt/Documents/projects/vartha",
++          "stderr": ""
++        },
++        "git_dir": {
++          "command": [
++            "git",
++            "rev-parse",
++            "--absolute-git-dir"
++          ],
++          "exit_code": 0,
++          "stdout": "/Users/nihalt/Documents/projects/vartha/.git",
++          "stderr": ""
++        },
++        "branch": {
++          "command": [
++            "git",
++            "branch",
++            "--show-current"
++          ],
++          "exit_code": 0,
++          "stdout": "main",
++          "stderr": ""
++        },
++        "head": {
++          "command": [
++            "git",
++            "rev-parse",
++            "HEAD"
++          ],
++          "exit_code": 0,
++          "stdout": "7dd01ff812c149c1240a9241ba61ae921c7f4365",
++          "stderr": ""
++        },
++        "status": {
++          "command": [
++            "git",
++            "status",
++            "--short",
++            "--branch"
++          ],
++          "exit_code": 0,
++          "stdout": "## main...origin/main\n M CHANGELOG.md\n M CODEX.md\n M DECISIONS.md\n M HANDOFF.md\n M PROGRESS.md\n M README.md\n M docs/development.md\n M docs/environment.md\n M docs/platform-plan.md\n M docs/requirements.md\n?? docs/lan-sharing.md\n?? evidence/phase-00/environment-recheck-20261226.json",
++          "stderr": ""
++        },
++        "remotes": {
++          "command": [
++            "git",
++            "remote",
++            "-v"
++          ],
++          "exit_code": 0,
++          "stdout": "origin\thttps://github.com/MrNihalT/vartha.git (fetch)\norigin\thttps://github.com/MrNihalT/vartha.git (push)",
++          "stderr": ""
++        },
++        "tracking_ref_counts": {
++          "command": [
++            "git",
++            "rev-list",
++            "--left-right",
++            "--count",
++            "HEAD...origin/main"
++          ],
++          "exit_code": 0,
++          "stdout": "0\t0",
++          "stderr": ""
++        },
++        "diff_whitespace": {
++          "command": [
++            "git",
++            "diff",
++            "--check"
++          ],
++          "exit_code": 0,
++          "stdout": "",
++          "stderr": ""
++        },
++        "remote_limit": "Existing origin observed; no fetch, push, visibility query or metadata mutation."
++      }
++    }
++  ],
++  "passed": 8,
++  "total": 8,
++  "gate_state": "PASSED",
++  "commands": [
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "recordings/session.wav"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "sessions/session.json"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "transcripts/session.txt"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "private/consent.json"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "tests/private/fixture.json"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "tests/sample.flac"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "tests/sample.mp4"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "models/ggml-small.bin"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "models/turbo.gguf"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "models/diarizer.onnx"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "data/app.sqlite-wal"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "data/app.db-shm"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        ".env"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        ".env.local"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "certs/signing.p12"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        ".aws/credentials"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "target/debug/app"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "node_modules/example/index.js"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "dist/index.html"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "releases/Vartha.dmg"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "releases/Vartha-setup.exe"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        ".DS_Store"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "Cargo.lock"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "package-lock.json"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "models/manifest.json"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "releases/manifest.json"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "crates/core/src/lib.rs"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "src/main.tsx"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "evidence/phase-00/environment.json"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "README.md"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        ".env.example"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "ls-files"
++      ],
++      "exit_code": 0,
++      "stdout": ".gitattributes\n.gitignore\nAGENTS.md\nCHANGELOG.md\nCLAUDE.md\nCODEX.md\nDECISIONS.md\nGEMINI.md\nHANDOFF.md\nPROGRESS.md\nPROMPTS.md\nREADME.md\ndocs/development.md\ndocs/environment.md\ndocs/platform-plan.md\ndocs/requirements.md\nevidence/README.md\nevidence/phase-00/environment.json\nevidence/phase-00/gate.md\nevidence/phase-00/repository-init.txt\nevidence/phase-00/starter-sha256.json\nevidence/phase-00/validation-final.json\nevidence/phase-00/validation.json\nscripts/inventory_environment.py",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        ".gitattributes"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        ".gitignore"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "AGENTS.md"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "CHANGELOG.md"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "CLAUDE.md"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "CODEX.md"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "DECISIONS.md"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "GEMINI.md"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "HANDOFF.md"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "PROGRESS.md"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "PROMPTS.md"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "README.md"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "docs/development.md"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "docs/environment.md"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "docs/platform-plan.md"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "docs/requirements.md"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "evidence/README.md"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "evidence/phase-00/environment.json"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "evidence/phase-00/gate.md"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "evidence/phase-00/repository-init.txt"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "evidence/phase-00/starter-sha256.json"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "evidence/phase-00/validation-final.json"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "evidence/phase-00/validation.json"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "check-ignore",
++        "--no-index",
++        "-q",
++        "scripts/inventory_environment.py"
++      ],
++      "exit_code": 1,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "rev-parse",
++        "--show-toplevel"
++      ],
++      "exit_code": 0,
++      "stdout": "/Users/nihalt/Documents/projects/vartha",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "rev-parse",
++        "--absolute-git-dir"
++      ],
++      "exit_code": 0,
++      "stdout": "/Users/nihalt/Documents/projects/vartha/.git",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "branch",
++        "--show-current"
++      ],
++      "exit_code": 0,
++      "stdout": "main",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "rev-parse",
++        "HEAD"
++      ],
++      "exit_code": 0,
++      "stdout": "7dd01ff812c149c1240a9241ba61ae921c7f4365",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "status",
++        "--short",
++        "--branch"
++      ],
++      "exit_code": 0,
++      "stdout": "## main...origin/main\n M CHANGELOG.md\n M CODEX.md\n M DECISIONS.md\n M HANDOFF.md\n M PROGRESS.md\n M README.md\n M docs/development.md\n M docs/environment.md\n M docs/platform-plan.md\n M docs/requirements.md\n?? docs/lan-sharing.md\n?? evidence/phase-00/environment-recheck-20261226.json",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "remote",
++        "-v"
++      ],
++      "exit_code": 0,
++      "stdout": "origin\thttps://github.com/MrNihalT/vartha.git (fetch)\norigin\thttps://github.com/MrNihalT/vartha.git (push)",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "rev-list",
++        "--left-right",
++        "--count",
++        "HEAD...origin/main"
++      ],
++      "exit_code": 0,
++      "stdout": "0\t0",
++      "stderr": ""
++    },
++    {
++      "command": [
++        "git",
++        "diff",
++        "--check"
++      ],
++      "exit_code": 0,
++      "stdout": "",
++      "stderr": ""
++    }
++  ],
++  "environment_evidence": "environment-recheck-20261226.json",
++  "source_review": {
++    "date": "2026-12-26",
++    "read_only_urls": [
++      "https://makerfaire.in/makewithmakey/challenges/1",
++      "https://makerfaire.in/makewithmakey/guide",
++      "https://makerfaire.in/makewithmakey/submit",
++      "https://v2.tauri.app/start/prerequisites/",
++      "https://docs.rs/axum/0.8.9/axum/",
++      "https://docs.rs/tower/0.5.3/tower/limit/index.html"
++    ],
++    "findings": "Challenge/deadline and prerequisite guidance remain consistent; authenticated submission fields unavailable without sign-in. Axum/Tower are future candidates only."
++  },
++  "notes": [
++    "Original failed reports are preserved.",
++    "No application/ASR/sharing/Windows runtime tests; these are later gates.",
++    "Phase 00 accepts recorded missing tools and a documented unassigned Windows plan.",
++    "LAN-sharing spec SH-01\u2013SH-11 is documentation only and adds required Phase 07A, after core 00\u201307."
++  ]
++}

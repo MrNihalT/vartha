@@ -1,3 +1,5 @@
+> Historical first-session report. Superseded by the [verified Phase 00 recheck: PASSED](gate-recheck-20261226.md). The original failures below are preserved.
+
 # Phase 00 acceptance gate
 
 Date: 2026-12-26 IST. Agent: Codex. **State: BLOCKED**. Required phases passed: 0/9; optional: 0/2. No Phase 01 authorization or work.
