@@ -46,12 +46,12 @@ def sections(audio):
         start=end
 
 
-def transcribe(audio,mode,adapted,spelling,consensus=False,labels=False):
+def transcribe(audio,mode,adapted,spelling,consensus=False,labels=False,speaker_count=-1):
     turns = []
     unavailable = False
     if labels:
         try:
-            turns = speakers.detect(audio,-1)
+            turns = speakers.detect(audio,speaker_count)
         except (OSError, ValueError, RuntimeError):
             unavailable = True
     table=None
@@ -140,5 +140,7 @@ if __name__=='__main__':
     if not 3200<=len(data)<=32000*1800 or len(data)%2:
         sys.exit(2)
     audio=np.frombuffer(data,dtype='<i2').astype('float32')/32768
-    for row in transcribe(audio,mode,version=='adapted',spelling=='spell','compare' in options,'speakers' in options):
+    count = next((n for n in range(2,9) if f'count={n}' in options),-1)
+    for row in transcribe(audio,mode,version=='adapted',spelling=='spell',
+                          'compare' in options,'speakers' in options,count):
         print(json.dumps(row),flush=True)

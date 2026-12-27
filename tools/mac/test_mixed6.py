@@ -62,6 +62,24 @@ class SpeakerTests(unittest.TestCase):
         label(row,turns,*ranges[1])
         self.assertEqual(row['speaker'],2)
 
+    def test_long_pause_can_be_relabelled(self):
+        audio=np.zeros(80000,np.float32)
+        turns=[(0,32000,1),(48000,80000,1)]
+        self.assertEqual(list(spans(audio,turns,sections)),[(0,40000),(40000,80000)])
+
+    def test_keep_context_within_a_known_turn(self):
+        audio=np.zeros(128000,np.float32)
+        turns=[(0,32000,1),(48000,80000,1),(96000,128000,2)]
+        self.assertEqual(list(spans(audio,turns,sections)),[(0,88000),(88000,128000)])
+
+    def test_count_forwarding(self):
+        audio=np.zeros(80000,np.float32)
+        turns=[(0,32000,1),(48000,80000,2)]
+        with patch('worker.engine'),patch('speakers.detect',return_value=turns) as detect:
+            rows=list(transcribe(audio,'ml',False,False,labels=True,speaker_count=2))
+            self.assertEqual(detect.call_args.args[1],2)
+            self.assertEqual([r['speaker'] for r in rows],[1,2])
+
     def test_overlap_unknown(self):
         for turns in [[],[(0,3000,1)],[(0,32000,1),(20000,35000,2)]]:
             row={}

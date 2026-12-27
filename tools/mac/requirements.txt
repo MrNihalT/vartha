@@ -1,0 +1,12 @@
+# Runtime packages for the Apple Silicon preview
+numpy==2.5.5
+sherpa-onnx==2.0.4
+sherpa-onnx-core==2.0.4
+torch==2.16.0
+sentencepiece==0.2.3
+# Local Malayalam adaptation and regression checks
+onnx==1.24.0
+onnxruntime==1.32.0
+kaldi-native-fbank==1.24.0
+pyarrow==27.0.0
+soundfile==0.14.0

@@ -12,7 +12,7 @@ root=Path(__file__).resolve().parents[2]
 os.chdir(root)
 dist=root/'dist'
 dist.mkdir(exist_ok=True)
-app=dist/'Vartha Mixed 6.app'
+app=dist/'Vartha Mixed 7.app'
 contents=app/'Contents'
 resources=contents/'Resources'
 mac=contents/'MacOS'
@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory() as tmp:
     entries=[block(tag,(icons/f'icon_{size}x{size}{suffix}.png').read_bytes())
              for size,normal,retina in variants for tag,suffix in [(normal,''),(retina,'@2x')]]
     (resources/'Vartha.icns').write_bytes(block('icns',b''.join(entries)))
-info=dict(CFBundleIconFile='Vartha.icns',CFBundleIdentifier='in.vartha.offline.lab.mixed6',CFBundleName='Vartha Mixed 6',CFBundleExecutable='Vartha',
+info=dict(CFBundleIconFile='Vartha.icns',CFBundleIdentifier='in.vartha.offline.lab.mixed7',CFBundleName='Vartha Mixed 7',CFBundleExecutable='Vartha',
           CFBundlePackageType='APPL',CFBundleShortVersionString='0.1.0',CFBundleVersion='1',
           LSMinimumSystemVersion='14.0',NSHighResolutionCapable=True,
           NSMicrophoneUsageDescription='Record consenting speakers for transcription on this Mac.',

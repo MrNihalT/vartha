@@ -42,8 +42,11 @@ def detect(audio, count):
 def spans(audio, turns, sections):
     """Cut near speaker changes. Retain all intervening silence and short speech."""
     cuts = [0]
+    single_group = len({who for _,_,who in turns}) == 1
     for (_,end,who),(start,_,other) in zip(turns,turns[1:]):
-        if who == other or end-start > RATE*.2:
+        # When Auto merges every voice, keep long pauses editable. Otherwise
+        # keep the decoder context intact throughout each detected turn.
+        if (who == other and (not single_group or start-end < RATE*.8)) or end-start > RATE*.2:
             continue
         mid = (end+start)//2
         if mid-cuts[-1]<RATE or len(audio)-mid<RATE:

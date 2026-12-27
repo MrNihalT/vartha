@@ -38,14 +38,14 @@ import Foundation
         let left = #"{"start":0,"end":10,"text":"ഒരു call-ഇൽ","beforeJoin":"ഒരു call","joinsNext":true,"speaker":1}"#
         let right = #"{"start":10,"end":20,"text":"വരാം","beforeJoin":"ിൽ വരാം","speaker":1,"english":"later"}"#
         studio.readings = [try! JSONDecoder().decode(Segment.self,from:Data(left.utf8))]
-        precondition(studio.assembledDraft() == "Speaker 1 · ഒരു call")
+        precondition(studio.assembledDraft() == "Speaker 1\nഒരു call")
         studio.readings.append(try! JSONDecoder().decode(Segment.self,from:Data(right.utf8)))
         studio.text = studio.assembledDraft()
         studio.timestamps(true)
-        let joined = "[00:00] Speaker 1 · ഒരു call-ഇൽ\n\n[00:10] Speaker 1 · വരാം"
+        let joined = "[00:00] Speaker 1\nഒരു call-ഇൽ\n\n[00:10] Speaker 1\nവരാം"
         precondition(studio.text == joined)
         studio.toggleJoin(0)
-        precondition(studio.text == "[00:00] Speaker 1 · ഒരു call\n\n[00:10] Speaker 1 · ിൽ വരാം")
+        precondition(studio.text == "[00:00] Speaker 1\nഒരു call\n\n[00:10] Speaker 1\nിൽ വരാം")
         studio.toggleJoin(0)
         precondition(studio.text == joined)
         studio.chooseReading(1,"later")
@@ -72,6 +72,26 @@ import Foundation
         precondition(!studio.busy && studio.source != nil && studio.text == manual)
         studio.clear()
         precondition(studio.speakerOverrides.isEmpty && studio.splitJoins.isEmpty && !studio.showTimes)
+        studio.consent = true
+        studio.speakerCount = 2
+        precondition(studio.detectSpeakers && !studio.consent)
+        studio.groupedTake = true
+        studio.readings = [try! JSONDecoder().decode(Segment.self,from:Data(left.utf8)),
+                           try! JSONDecoder().decode(Segment.self,from:Data(right.utf8))]
+        studio.text = studio.assembledDraft()
+        studio.assign(1,2)
+        precondition(studio.speakerTotal == 2 && studio.text.contains("\n\nSpeaker 2\n"))
+        studio.assign(1,0)
+        precondition(studio.speakerTotal == 1 && studio.text.contains("Unassigned\n"))
+        studio.assign(1,2)
+        studio.timestamps(true)
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at:url) }
+        try! studio.writeTranscript(to:url)
+        let saved = try! String(contentsOf:url,encoding:.utf8)
+        precondition(saved == studio.text && saved.contains("[00:10] Speaker 2\n"))
+        studio.clear()
+        precondition(!studio.groupedTake && !studio.conversation && studio.speakerTotal == 0)
         print("Review checks passed")
     }
 }
