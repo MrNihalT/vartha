@@ -12,7 +12,7 @@ root=Path(__file__).resolve().parents[2]
 os.chdir(root)
 dist=root/'dist'
 dist.mkdir(exist_ok=True)
-app=dist/'Vartha Mixed 5.app'
+app=dist/'Vartha Mixed 6.app'
 contents=app/'Contents'
 resources=contents/'Resources'
 mac=contents/'MacOS'
@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory() as tmp:
     entries=[block(tag,(icons/f'icon_{size}x{size}{suffix}.png').read_bytes())
              for size,normal,retina in variants for tag,suffix in [(normal,''),(retina,'@2x')]]
     (resources/'Vartha.icns').write_bytes(block('icns',b''.join(entries)))
-info=dict(CFBundleIconFile='Vartha.icns',CFBundleIdentifier='in.vartha.offline.lab.mixed5',CFBundleName='Vartha Mixed 5',CFBundleExecutable='Vartha',
+info=dict(CFBundleIconFile='Vartha.icns',CFBundleIdentifier='in.vartha.offline.lab.mixed6',CFBundleName='Vartha Mixed 6',CFBundleExecutable='Vartha',
           CFBundlePackageType='APPL',CFBundleShortVersionString='0.1.0',CFBundleVersion='1',
           LSMinimumSystemVersion='14.0',NSHighResolutionCapable=True,
           NSMicrophoneUsageDescription='Record consenting speakers for transcription on this Mac.',
@@ -69,7 +69,10 @@ if '--code-only' not in sys.argv:
     copy(adapted/'ml-v1/model.int8.onnx',resources/adapted/'model.int8.onnx')
     (resources/adapted/'sha256.txt').write_text(json.loads((adapted/'ml-v1/report.json').read_text())['sha256'])
 copy(root/'models/weights/indic-adapted/ml-v1/spelling.json',resources/'models/weights/indic-adapted/spelling.json')
-for file in ['mac/recover.py','mac/specialists.py','mac/mixed_context.py','mac/coverage_ml.py','mac/consensus.py','mac/orthography.py','mac/worker.py','live-test/bilingual.py','live-test/gama.py','live-test/server.py','live-test/refined.py']:
+speakers=Path('models/weights/speakers')
+for name in ['model.onnx','3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx','LICENSE','README.md']:
+    copy(speakers/name,resources/speakers/name)
+for file in ['mac/speakers.py','mac/seams.py','mac/recover.py','mac/specialists.py','mac/mixed_context.py','mac/coverage_ml.py','mac/consensus.py','mac/orthography.py','mac/worker.py','live-test/bilingual.py','live-test/gama.py','live-test/server.py','live-test/refined.py']:
     copy(Path('tools')/file,resources/'tools'/file)
 subprocess.run(['codesign','--force','--sign','-','--timestamp=none',app],check=True)
 subprocess.run(['codesign','--verify','--strict',app],check=True)

@@ -12,6 +12,11 @@ struct Segment: Decodable {
     var checkAudio: Bool? = nil
     let malayalam: String?
     let english: String?
+    var speaker: Int? = nil
+    var overlap: Bool? = nil
+    var speakerFailed: Bool? = nil
+    var beforeJoin: String? = nil
+    var joinsNext: Bool? = nil
 }
 
 func clock(_ time: Double) -> String {
@@ -29,6 +34,7 @@ func readAudio(_ url: URL) async throws -> Data {
         AVNumberOfChannelsKey: 1, AVLinearPCMBitDepthKey: 16,
         AVLinearPCMIsFloatKey: false, AVLinearPCMIsBigEndianKey: false,
         AVLinearPCMIsNonInterleaved: false])
+    guard reader.canAdd(output) else { throw AudioFailure.unreadable }
     reader.add(output)
     guard reader.startReading() else { throw AudioFailure.unreadable }
     var pcm = Data()
@@ -36,6 +42,7 @@ func readAudio(_ url: URL) async throws -> Data {
         try Task.checkCancellation()
         guard let buffer = CMSampleBufferGetDataBuffer(sample) else { throw AudioFailure.unreadable }
         let n = CMBlockBufferGetDataLength(buffer)
+        if n == 0 { continue }
         if pcm.count+n > 32000*1800 { throw AudioFailure.limit }
         var block = Data(count: n)
         let status = block.withUnsafeMutableBytes {
@@ -50,11 +57,11 @@ func readAudio(_ url: URL) async throws -> Data {
 
 final class Job: @unchecked Sendable {
     let process = Process()
-    func run(_ audio: Data, mode: String, adapted: Bool, spelling: Bool, consensus: Bool, show: @escaping (Segment)->Void) throws {
+    func run(_ audio: Data, mode: String, adapted: Bool, spelling: Bool, consensus: Bool, speakers: Bool = false, show: @escaping (Segment)->Void) throws {
         let base = Bundle.main.resourceURL!
         process.executableURL = base.appendingPathComponent("python/bin/python3.12")
         process.arguments = ["-I", "-B", base.appendingPathComponent("tools/mac/worker.py").path,
-                             mode, adapted ? "adapted" : "base", spelling ? "spell" : "raw", consensus ? "compare" : "single"]
+                             mode, adapted ? "adapted" : "base", spelling ? "spell" : "raw", consensus ? "compare" : "single"] + (speakers ? ["speakers"] : [])
         process.currentDirectoryURL = base
         let input = Pipe(), output = Pipe()
         process.standardInput = input
@@ -64,6 +71,8 @@ final class Job: @unchecked Sendable {
         try process.run()
         defer { if process.isRunning { process.terminate() } }
         try Task.checkCancellation()
+        // A cancelled worker may close its pipe before the entire take is sent.
+        _ = fcntl(input.fileHandleForWriting.fileDescriptor, F_SETNOSIGPIPE, 1)
         try input.fileHandleForWriting.write(contentsOf: audio)
         try input.fileHandleForWriting.close()
         var pending = Data()
@@ -90,10 +99,68 @@ final class Job: @unchecked Sendable {
     @Published var review = false
     @Published var selected = [Int:String]()
 
+    @Published var detectSpeakers = false
+    @Published var speakerOverrides = [Int:Int]()
+    @Published var showTimes = false
+    @Published var splitJoins = Set<Int>()
+    @Published var levelWarning = ""
+    private var quietTicks = 0
+    private var peakTicks = 0
+    private var indicator: NSStatusItem?
+
+    func speaker(_ index: Int) -> Int {
+        let row = readings[index]
+        return speakerOverrides[index] ?? row.speaker ?? (row.overlap == true ? -1 : 0)
+    }
+
+    func joinIndex(_ index: Int) -> Int? {
+        guard readings[index].beforeJoin != nil else { return nil }
+        let left = readings[index].joinsNext == true ? index : index-1
+        guard readings.indices.contains(left), readings.indices.contains(left+1),
+              readings[left].joinsNext == true, readings[left+1].beforeJoin != nil else { return nil }
+        return left
+    }
+
+    func reading(_ index: Int) -> String {
+        if let value = selected[index] { return value }
+        let row = readings[index]
+        if let original = row.beforeJoin {
+            // Don't show only half a repair, even when cancelling mid-job.
+            guard let left = joinIndex(index), !splitJoins.contains(left),
+                  selected[left] == nil, selected[left+1] == nil,
+                  speaker(left) == speaker(left+1) else { return original }
+        }
+        return row.text
+    }
+
+    func toggleJoin(_ left: Int) {
+        guard !busy, readings.indices.contains(left), joinIndex(left) == left,
+              text == assembledDraft(), selected[left] == nil, selected[left+1] == nil,
+              speaker(left) == speaker(left+1) else { return }
+        if !splitJoins.insert(left).inserted { splitJoins.remove(left) }
+        text = assembledDraft()
+    }
+
+    func assign(_ index: Int, _ number: Int?) {
+        guard !busy, readings.indices.contains(index), text == assembledDraft() else { return }
+        speakerOverrides[index] = number
+        text = assembledDraft()
+    }
+
+    func timestamps(_ enabled: Bool) {
+        guard !busy, text == assembledDraft() else { return }
+        showTimes = enabled
+        text = assembledDraft()
+    }
+
     func assembledDraft() -> String {
         readings.enumerated().compactMap { index, row -> String? in
-            let value = selected[index] ?? row.text
-            return value.isEmpty ? nil : value
+            let value = reading(index)
+            guard !value.isEmpty else { return nil }
+            let id = speaker(index)
+            let label = id > 0 ? "Speaker \(id) · " : (id < 0 ? "Multiple voices · " : "")
+            let time = showTimes ? "[\(clock(row.start))] " : ""
+            return time + label + value
         }.joined(separator: "\n\n")
     }
 
@@ -131,12 +198,42 @@ final class Job: @unchecked Sendable {
     var job: Job?
     var generation = UUID()
 
-    func clear() {
+    func resetDraft() {
+        readings = []
+        selected.removeAll()
+        speakerOverrides.removeAll()
+        splitJoins.removeAll()
+        showTimes = false
+        text = ""
+    }
+
+    func cancelJob() {
         generation = UUID()
-        readings = []; selected.removeAll(); review = false
         task?.cancel()
         if let p = job?.process, p.isRunning { p.terminate() }
-        task = nil; job = nil
+        task = nil
+        job = nil
+        busy = false
+        status = "Cancelled · Audio kept until you clear or close"
+    }
+
+    func removeIndicator() {
+        if let item = indicator { NSStatusBar.system.removeStatusItem(item) }
+        indicator = nil
+        quietTicks = 0; peakTicks = 0; levelWarning = ""
+    }
+
+    func meter(_ peak: Float) {
+        quietTicks = peak < -45 ? quietTicks + 1 : 0
+        peakTicks = peak > -1 ? 12 : max(0,peakTicks - 1)
+        levelWarning = peakTicks > 0 ? "Too loud · Move back" : (quietTicks >= 35 ? "Very quiet · Check the mic" : "")
+    }
+
+    func clear() {
+        cancelJob()
+        resetDraft()
+        review = false
+        removeIndicator()
         recorder?.stop(); recorder = nil
         timer?.invalidate(); timer = nil
         player?.stop(); player = nil; playing = false
@@ -146,8 +243,14 @@ final class Job: @unchecked Sendable {
         seconds = 0; progress = 0; level = .init(repeating: 0, count: 68)
     }
 
+    func visibilityLost() {
+        // A permission dialog can return after the window was hidden.
+        if waiting { generation = UUID(); waiting = false; consent = false }
+        if recording { stop() }
+    }
+
     func start() {
-        guard consent, !busy, !waiting, source == nil else { return }
+        guard consent, !recording, !busy, !waiting, source == nil else { return }
         waiting = true
         let token = generation
         Task { [self] in
@@ -167,12 +270,17 @@ final class Job: @unchecked Sendable {
                 r.isMeteringEnabled = true
                 guard r.record(forDuration: 1799) else { throw AudioFailure.unreadable }
                 recorder = r; recording = true; status = "Recording"; title = "Microphone"
+                let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+                item.button?.title = "🔴 Vartha REC"
+                indicator = item
                 timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
                     Task { @MainActor in
                         guard let self, let r = self.recorder else { return }
                         if !r.isRecording { self.stop(); return }
                         self.seconds = r.currentTime
+                        self.indicator?.button?.title = "🔴 Vartha REC " + clock(self.seconds)
                         r.updateMeters()
+                        self.meter(r.peakPower(forChannel: 0))
                         self.level.removeFirst()
                         self.level.append(min(1,pow(10,Double(r.averagePower(forChannel: 0))/40)))
                     }
@@ -184,6 +292,7 @@ final class Job: @unchecked Sendable {
     func stop() {
         guard recording, let url = temporary else { return }
         recorder?.stop(); recorder = nil; timer?.invalidate(); timer = nil
+        removeIndicator()
         consent = false; recording = false; source = url
         transcribe()
     }
@@ -199,8 +308,8 @@ final class Job: @unchecked Sendable {
     func transcribe() {
         guard !busy, let url = source else { return }
         player?.stop(); timer?.invalidate(); playing = false
-        readings = []; selected.removeAll(); text = ""; progress = 0; busy = true; status = "Reading audio…"
-        let current = Job(), token = UUID(), language = mode, tuned = adapted, spell = spelling, compare = mode == "both" ? coverage : (consensus && mode == "ml")
+        resetDraft(); showTimes = detectSpeakers; progress = 0; busy = true; status = "Reading audio…"
+        let current = Job(), token = UUID(), speakers = detectSpeakers, language = mode, tuned = adapted, spell = spelling, compare = mode == "both" ? coverage : (consensus && mode == "ml")
         generation = token; job = current
         task = Task.detached { [weak self] in
             do {
@@ -208,22 +317,22 @@ final class Job: @unchecked Sendable {
                 let duration = Double(pcm.count)/32000
                 DispatchQueue.main.async { [weak self] in
                     guard let self, self.generation == token else { return }
-                    self.seconds = duration; self.status = "Transcribing on this Mac…"
+                    self.seconds = duration; self.status = speakers ? "Checking speakers and transcribing…" : "Transcribing on this Mac…"
                 }
-                try current.run(pcm,mode: language,adapted: tuned,spelling: spell, consensus: compare) { [weak self] segment in
+                try current.run(pcm,mode: language,adapted: tuned,spelling: spell, consensus: compare, speakers: speakers) { [weak self] segment in
                     DispatchQueue.main.async { [weak self] in
                         guard let self, self.generation == token else { return }
                         self.readings.append(segment)
-                        if !segment.text.isEmpty {
-                            self.text += (self.text.isEmpty ? "" : "\n\n") + segment.text
-                        }
+                        self.text = self.assembledDraft()
                         self.progress = min(1,segment.end/duration)
                     }
                 }
                 DispatchQueue.main.async { [weak self] in
                     guard let self, self.generation == token else { return }
                     self.busy = false; self.job = nil
-                    self.status = self.text.isEmpty ? "No speech detected" : "Draft ready · Check against the audio"
+                    self.status = self.text.isEmpty ? "No speech detected" :
+                        (self.readings.first?.speakerFailed == true ? "Assign speakers manually in Review audio" :
+                            (speakers ? "Draft ready · Check speaker guesses and words" : "Draft ready · Check against the audio"))
                 }
             } catch {
                 let message: String
@@ -244,18 +353,33 @@ final class Job: @unchecked Sendable {
         if playing { player?.stop(); timer?.invalidate(); playing = false; return }
         guard let source else { return }
         player = try? AVAudioPlayer(contentsOf: source)
-        player?.currentTime = segment?.start ?? 0
+        let padding = segment?.beforeJoin == nil ? 0.0 : 1.5
+        player?.currentTime = max(0,(segment?.start ?? 0) - padding)
         playing = player?.play() == true
         guard playing else { status = "Cannot play this file."; return }
         timer?.invalidate()
         timer = Timer.scheduledTimer(withTimeInterval: 0.08, repeats: true) { [weak self] t in
             Task { @MainActor in
                 guard self?.timer === t else { return }
-                if let segment, let player = self?.player, player.currentTime >= segment.end {
+                if let segment, let player = self?.player, player.currentTime >= segment.end + padding {
                     player.stop()
                 }
                 if self?.player?.isPlaying != true { self?.playing = false; t.invalidate() }
             }
+        }
+    }
+
+    func saveAudio() {
+        guard !recording, let url = temporary, source == url else { return }
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.wav]
+        panel.nameFieldStringValue = "Vartha.wav"
+        panel.message = "Save only with everyone’s agreement. Choose a private folder."
+        if panel.runModal() == .OK, let destination = panel.url, destination != url {
+            do {
+                try Data(contentsOf: url).write(to: destination, options: .atomic)
+                status = "Saved a copy of the recording"
+            } catch { status = "Unable to save audio." }
         }
     }
 
@@ -316,6 +440,15 @@ struct Workspace: View {
     private static let translations = [
         "New recording": "പുതിയ റെക്കോർഡിങ്",
         "Ready": "തയ്യാർ",
+        "Checking speakers and transcribing…": "സംസാരിക്കുന്നവരെ വേർതിരിച്ച് എഴുത്താക്കുന്നു…",
+        "Draft ready · Check speaker guesses and words": "കരട് തയ്യാർ · സംസാരിച്ചവരെയും വാക്കുകളും പരിശോധിക്കുക",
+        "Assign speakers manually in Review audio": "കേട്ട് പരിശോധിക്കുമ്പോൾ സംസാരിച്ചവരെ തിരഞ്ഞെടുക്കുക",
+        "Cancelled · Audio kept until you clear or close": "റദ്ദാക്കി · മായ്ക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നതുവരെ ഓഡിയോ ലഭ്യമാണ്",
+        "Saved a copy of the recording": "റെക്കോർഡിങ്ങിന്റെ പകർപ്പ് സേവ് ചെയ്തു",
+        "Unable to save audio.": "ഓഡിയോ സേവ് ചെയ്യാനായില്ല.",
+        "Save audio": "ഓഡിയോ സേവ് ചെയ്യുക",
+        "Too loud · Move back": "ശബ്ദം കൂടുതലാണ് · അകലം കൂട്ടുക",
+        "Very quiet · Check the mic": "ശബ്ദം കുറവാണ് · മൈക്ക് പരിശോധിക്കുക",
         "Allow microphone access in System Settings → Privacy & Security.": "System Settings → Privacy & Security തുറന്ന് മൈക്രോഫോൺ അനുവദിക്കുക.",
         "Recording": "റെക്കോർഡ് ചെയ്യുന്നു",
         "Microphone": "മൈക്രോഫോൺ",
@@ -341,7 +474,6 @@ struct Workspace: View {
         "Compare the trained decoder with the original. Run again after switching.": "പരിശീലിത മോഡൽ പരീക്ഷിക്കാൻ ഇത് ഓണാക്കി വീണ്ടും പ്രവർത്തിപ്പിക്കുക.",
         "Stop and transcribe": "നിർത്തി എഴുത്താക്കുക",
         "Recording · 30 min limit": "റെക്കോർഡ് ചെയ്യുന്നു · പരമാവധി 30 മിനിറ്റ്",
-        "Cancel and clear": "റദ്ദാക്കി മായ്ക്കുക",
         "Stop": "നിർത്തുക",
         "Play": "കേൾക്കുക",
         "Run again": "വീണ്ടും പ്രവർത്തിപ്പിക്കുക",
@@ -376,14 +508,20 @@ struct Workspace: View {
                 Button(malayalam ? "English" : "മലയാളം") { malayalam.toggle() }
                     .accessibilityLabel(malayalam ? "Switch interface to English" : "മലയാളത്തിലേക്ക് മാറ്റുക")
                 Button(ui("Clear")) { studio.confirm = true }
-                    .disabled(studio.source == nil && !studio.busy && !studio.recording)
+                    .disabled(studio.source == nil)
             }
             VStack(alignment: .leading, spacing: 10) {
-                Picker(ui("Language"), selection:$studio.mode) {
-                    Text(ui("Malayalam")).tag("ml")
-                    Text(ui("Malayalam + English")).tag("both")
-                    Text(ui("English")).tag("en")
-                }.labelsHidden().pickerStyle(.segmented).frame(maxWidth:420)
+                HStack {
+                    Picker(ui("Language"), selection:$studio.mode) {
+                        Text(ui("Malayalam")).tag("ml")
+                        Text(ui("Malayalam + English")).tag("both")
+                        Text(ui("English")).tag("en")
+                    }.labelsHidden().pickerStyle(.segmented).frame(maxWidth:420)
+                    Spacer()
+                    Toggle(malayalam ? "സംസാരിക്കുന്നവരെ വേർതിരിക്കുക" : "Detect speakers", isOn:$studio.detectSpeakers)
+                        .toggleStyle(.switch)
+                        .help(malayalam ? "ഓരോ തവണയും താൽക്കാലിക നമ്പറുകൾ നൽകും. കേട്ട് പരിശോധിക്കുക." : "Estimate anonymous speaker numbers for the next run on this Mac. Check them in Review audio.")
+                }
                 if studio.mode != "en" {
                     HStack(spacing: 18) {
                         if studio.mode == "both" {
@@ -404,9 +542,12 @@ struct Workspace: View {
             VStack(alignment:.leading,spacing:16) {
                 HStack {
                     Circle().fill(studio.recording ? Color.red : Color.mint).frame(width:10,height:10)
-                    Text(ui(studio.status)).font(.headline).lineLimit(2)
+                    Text(ui(studio.status)).font(studio.recording ? .title.bold() : .headline).lineLimit(2)
                     Spacer()
-                    Text(clock(studio.seconds)).font(.system(size:21,weight:.medium,design:.monospaced))
+                    if studio.recording && !studio.levelWarning.isEmpty {
+                        Text(ui(studio.levelWarning)).bold()
+                    }
+                    Text(clock(studio.seconds)).font(.system(size:studio.recording ? 29 : 21,weight:.medium,design:.monospaced))
                 }
                 GeometryReader { geo in
                     HStack(spacing:3) {
@@ -427,8 +568,11 @@ struct Workspace: View {
                         Text(studio.temporary == nil ? studio.title : ui(studio.title)).lineLimit(1).truncationMode(.middle)
                         Spacer()
                         if studio.busy {
-                            Button(ui("Cancel and clear")) { studio.clear() }
+                            Button(ui("Cancel")) { studio.cancelJob() }
                         } else {
+                            if studio.temporary != nil {
+                                Button(ui("Save audio")) { studio.saveAudio() }
+                            }
                             Button { studio.play() } label: {
                                 Label(studio.playing ? ui("Stop") : ui("Play"),systemImage:studio.playing ? "stop.fill":"play.fill")
                             }
@@ -445,10 +589,14 @@ struct Workspace: View {
                     }
                 }.controlSize(.large)
             }.padding(22).foregroundStyle(.white).environment(\.colorScheme,.dark)
-                .background(Color(red:0.055,green:0.20,blue:0.19),in:RoundedRectangle(cornerRadius:20))
+                .background(studio.recording ? Color(red:0.56,green:0.05,blue:0.09) : Color(red:0.055,green:0.20,blue:0.19),in:RoundedRectangle(cornerRadius:20))
             if studio.source == nil && !studio.recording {
-                Toggle(ui("Everyone being recorded has agreed to this recording."),isOn:$studio.consent)
+                Toggle(studio.detectSpeakers
+                       ? (malayalam ? "റെക്കോർഡ് ചെയ്യാനും ശബ്ദം അനുസരിച്ച് സംസാരിച്ചവരെ വേർതിരിക്കാനും എല്ലാവരും സമ്മതിച്ചിട്ടുണ്ട്." :
+                          "Everyone agreed to recording and grouping voices by speaker on this Mac.")
+                       : ui("Everyone being recorded has agreed to this recording."),isOn:$studio.consent)
                     .disabled(studio.waiting)
+                    .onChange(of:studio.detectSpeakers) { _,_ in studio.consent = false }
             }
             HStack {
                 Text(ui("Transcript")).font(.title2.bold())
@@ -469,9 +617,9 @@ struct Workspace: View {
                 Button { NSPasteboard.general.clearContents()
                     NSPasteboard.general.setString(studio.text,forType:.string) } label: {
                     Label(ui("Copy"),systemImage:"doc.on.doc")
-                }.disabled(studio.text.isEmpty)
+                }.disabled(studio.text.isEmpty || studio.busy)
                 Button { studio.save() } label: { Label(ui("Save text"),systemImage:"square.and.arrow.down") }
-                    .disabled(studio.text.isEmpty)
+                    .disabled(studio.text.isEmpty || studio.busy)
             }
             ZStack(alignment:.topLeading) {
                 TextEditor(text:$studio.text).font(.system(size:18)).lineSpacing(7)
@@ -499,8 +647,17 @@ struct Workspace: View {
                         Button(malayalam ? "മടങ്ങുക" : "Done") { studio.review = false }.keyboardShortcut(.cancelAction)
                     }
                     let editable = studio.text == studio.assembledDraft()
+                    HStack {
+                        Toggle(malayalam ? "സമയം ചേർക്കുക" : "Timestamps", isOn:Binding(
+                            get:{ studio.showTimes }, set:{ studio.timestamps($0) }))
+                            .disabled(!editable)
+                        Spacer()
+                        Text(malayalam ? "ആരാണ് സംസാരിച്ചതെന്ന് കേട്ട് ഉറപ്പാക്കുക." : "Speaker labels are estimates. Listen to check each turn.")
+                            .foregroundStyle(.secondary)
+                    }
                     if editable {
-                        Text(malayalam ? "മറ്റൊരു വായന തിരഞ്ഞെടുത്താൽ ആ ഭാഗം മാത്രം മാറും." : "Choose an alternate to replace just that section. You can undo it here.")
+                        Text(malayalam ? "മറ്റൊരു വായനയോ സംസാരിച്ച ആളെയോ തിരഞ്ഞെടുക്കാം. ചേർത്ത വാക്കുകൾ രണ്ടായി പിരിയാം." :
+                             "Choose a reading or a speaker. Changing one side of a joined word can split it again.")
                     } else {
                         Text(malayalam ? "തിരുത്തലുകൾ സംരക്ഷിക്കാൻ പകരം വയ്ക്കൽ ഓഫാണ്. ആവശ്യമുള്ള വാക്കുകൾ പകർത്താം." : "You edited the draft. Copy individual words here to keep your edits safe.")
                     }
@@ -511,13 +668,41 @@ struct Workspace: View {
                                 Button { studio.play(row) } label: {
                                     Image(systemName:studio.playing ? "stop.fill" : "play.fill")
                                 }.buttonStyle(.bordered)
+                                .accessibilityLabel((studio.playing ? ui("Stop") : ui("Play"))+" "+clock(row.start))
                                 Text(clock(row.start)+" – "+clock(row.end)).monospacedDigit()
+                                Spacer()
+                                Menu {
+                                    Button(malayalam ? "ആദ്യ ക്രമീകരണം" : "Reset label") { studio.assign(i,nil) }
+                                    Button(malayalam ? "ലേബൽ വേണ്ട" : "No label") { studio.assign(i,0) }
+                                    Button(malayalam ? "പലരും" : "Multiple voices") { studio.assign(i,-1) }
+                                    Divider()
+                                    ForEach(1...max(12,studio.readings.compactMap(\.speaker).max() ?? 0),id:\.self) { n in
+                                        Button("Speaker \(n)") { studio.assign(i,n) }
+                                    }
+                                } label: {
+                                    let id = studio.speaker(i)
+                                    Text(id > 0 ? "Speaker \(id)" : id < 0 ? (malayalam ? "പലരും" : "Multiple voices") :
+                                        (malayalam ? "ആരാണ്?" : "Add speaker"))
+                                }.frame(width:155).disabled(!editable)
                                 if row.checkAudio == true {
                                     Label(malayalam ? "കേട്ട് ഉറപ്പാക്കുക" : "Check this section",
                                           systemImage:"ear").foregroundStyle(.orange)
                                 }
                             }
-                            Text(row.text.isEmpty ? (malayalam ? "എഴുത്തില്ല · കേട്ട് പരിശോധിക്കുക" : "No text · check audio") : row.text)
+                            if let left = studio.joinIndex(i), left == i {
+                                HStack {
+                                    Text(malayalam ? "അടുത്ത ഭാഗവുമായി ചേരുന്ന വാക്ക് പരിശോധിക്കുക" : "Check the word across this cut")
+                                    Spacer()
+                                    Button(studio.splitJoins.contains(i) ? (malayalam ? "വീണ്ടും ചേർക്കുക" : "Rejoin word") :
+                                            (malayalam ? "രണ്ട് ഭാഗങ്ങളും തിരികെ കൊണ്ടുവരുക" : "Restore both readings")) {
+                                        studio.toggleJoin(i)
+                                    }.buttonStyle(.bordered)
+                                        .disabled(!editable || studio.selected[i] != nil || studio.selected[i+1] != nil ||
+                                                  studio.speaker(i) != studio.speaker(i+1))
+                                }
+                            }
+                            let current = studio.reading(i)
+                            Text(current.isEmpty ? (malayalam ? "എഴുത്തില്ല · കേട്ട് പരിശോധിക്കുക" : "No text · check audio") : current)
                                 .font(.system(size:17)).textSelection(.enabled)
                             if row.reviewFailed == true {
                                 Text(malayalam ? "മറ്റൊരു വായന ലഭിച്ചില്ല" : "Could not check this section").foregroundStyle(.orange)
@@ -549,9 +734,15 @@ struct Vartha: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
     @StateObject private var studio = Studio()
     var body: some Scene {
-        Window("Vartha Mixed 5",id:"main") {
+        Window("Vartha Mixed 6",id:"main") {
             Workspace(studio:studio)
                 .onDisappear { studio.clear() }
+                .onReceive(NotificationCenter.default.publisher(for:NSApplication.didHideNotification)) { _ in
+                    studio.visibilityLost()
+                }
+                .onReceive(NotificationCenter.default.publisher(for:NSWindow.didMiniaturizeNotification)) { note in
+                    if (note.object as? NSWindow)?.title == "Vartha Mixed 6" { studio.visibilityLost() }
+                }
                 .onReceive(NotificationCenter.default.publisher(for:NSApplication.willTerminateNotification)) { _ in studio.clear() }
         }.defaultSize(width:940,height:780)
     }
@@ -560,17 +751,25 @@ struct Vartha: App {
 @main struct Launch {
     @MainActor static func main() async {
         let args = CommandLine.arguments
-        if args.count == 5 && args[1] == "--check-audio" {
+        if args.count == 5 && ["--check-audio","--check-speakers"].contains(args[1]) {
+            let labels = args[1] == "--check-speakers"
             do {
                 let data = try await readAudio(URL(fileURLWithPath: args[2]))
                 var regions = 0, malayalam = 0, latin = 0
-                try Job().run(data, mode:args[3], adapted:args[4]=="adapted", spelling:true, consensus:args[4]=="compare") { segment in
+                var ids = Set<Int>()
+                var end = 0.0, valid = true
+                try Job().run(data, mode:args[3], adapted:args[4]=="adapted", spelling:true, consensus:args[4]=="compare", speakers:labels) { segment in
+                    valid = valid && end == segment.start && segment.end > end && segment.speakerFailed != true
+                    end = segment.end
+                    if let speaker = segment.speaker { ids.insert(speaker) }
                     regions += 1
                     malayalam += segment.text.unicodeScalars.filter { (0xD00...0xD7F).contains($0.value) }.count
                     latin += segment.text.unicodeScalars.filter { (65...90).contains($0.value) || (97...122).contains($0.value) }.count
                 }
                 print("segments",regions,"Malayalam",malayalam,"Latin",latin)
-                exit(regions>0 && malayalam+latin>0 ? 0 : 1)
+                if labels { print("speaker groups",ids.count) }
+                valid = valid && end == Double(data.count)/32000 && (!labels || !ids.isEmpty)
+                exit(valid && regions>0 && malayalam+latin>0 ? 0 : 1)
             } catch { print("Offline verification failed",type(of:error)); exit(1) }
         }
         Vartha.main()

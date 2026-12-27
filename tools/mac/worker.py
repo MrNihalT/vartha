@@ -10,7 +10,9 @@ sys.path.insert(0,str(ROOT/'tools/mac'))
 from orthography import correct
 import numpy as np
 from consensus import compare
-from recover import prepare, select, uncertain
+from recover import prepare, select, uncertain, protect_script
+from seams import reconcile
+import speakers
 from server import ML, recognizer, sherpa_onnx
 
 
@@ -44,7 +46,14 @@ def sections(audio):
         start=end
 
 
-def transcribe(audio,mode,adapted,spelling,consensus=False):
+def transcribe(audio,mode,adapted,spelling,consensus=False,labels=False):
+    turns = []
+    unavailable = False
+    if labels:
+        try:
+            turns = speakers.detect(audio,-1)
+        except (OSError, ValueError, RuntimeError):
+            unavailable = True
     table=None
     if spelling and mode!='en':
         table=json.loads((ADAPTED/'spelling.json').read_text())
@@ -58,7 +67,8 @@ def transcribe(audio,mode,adapted,spelling,consensus=False):
         model=engine(adapted)
     else:
         raise ValueError('Unknown language')
-    for i,j in sections(audio):
+    pending = None
+    for i,j in speakers.spans(audio,turns,sections):
         part=audio[i:j]
         quiet=False
         if mode=='both':
@@ -103,12 +113,25 @@ def transcribe(audio,mode,adapted,spelling,consensus=False):
             # An optional review must never change the primary draft.
             if needs_check:
                 row['text'] = select(text,joint,ml,en,short)
+            row['text'] = protect_script(row['text'],joint,ml)
             row['checkAudio'] = quiet or row['text']!=text or (needs_check and len(short.split())>len(text.split()))
             for proposal in (text, short if row['checkAudio'] else '', previous, short, joint):
                 if proposal and proposal.split()!=row['text'].split():
                     row['alternate'] = proposal
                     break
-        yield row
+        if labels:
+            speakers.label(row,turns,i,j)
+            if unavailable:
+                row['speakerFailed'] = True
+        if mode != 'both':
+            yield row
+            continue
+        if pending is not None:
+            reconcile(pending,row,audio,model)
+            yield pending
+        pending = row
+    if pending is not None:
+        yield pending
 
 
 if __name__=='__main__':
@@ -117,5 +140,5 @@ if __name__=='__main__':
     if not 3200<=len(data)<=32000*1800 or len(data)%2:
         sys.exit(2)
     audio=np.frombuffer(data,dtype='<i2').astype('float32')/32768
-    for row in transcribe(audio,mode,version=='adapted',spelling=='spell',options==['compare']):
+    for row in transcribe(audio,mode,version=='adapted',spelling=='spell','compare' in options,'speakers' in options):
         print(json.dumps(row),flush=True)

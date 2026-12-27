@@ -54,11 +54,18 @@ def prepare(part):
     if not len(part):
         return part
     peak = float(np.max(np.abs(part)))
-    if peak >= .003 or peak < 2/32768:
+    if peak < 2/32768:
         return part
-    centered = part - np.mean(part)
-    level = float(np.max(np.abs(centered)))
-    if level < 2/32768:
+    # One cable click or a DC offset can hide a very quiet conversation.
+    # Only change this path if nearly the entire AC signal is below threshold.
+    offset = np.median(part)
+    centered = part - offset
+    level = float(np.percentile(np.abs(centered),99.9))
+    if level < 2/32768 or level >= .003:
+        return part
+    # Preserve already decodable speech unless an outlier exceeds the
+    # normal peaks by at least 20 dB or the baseline itself is too high.
+    if peak >= .003 and peak < 10*level and abs(float(offset)) < .003:
         return part
     # Do not amplify a stationary noise floor.
     blocks = len(part)//320
@@ -67,7 +74,7 @@ def prepare(part):
     energy = np.mean(centered[:blocks*320].reshape(-1,320)**2,axis=1)
     if np.percentile(energy,95) <= 5*np.percentile(energy,20):
         return part
-    return centered*min(64,.05/level)
+    return np.clip(centered*min(64,.05/level),-.95,.95)
 
 
 def agreement(text, ml, en):
@@ -111,4 +118,20 @@ def select(text,joint,ml,en,short):
     longer = restore(text,joint,ml,en)
     if longer!=text and keys(longer)==other:
         return longer
+    return text
+
+
+def protect_script(text, joint, ml):
+    """Reject English hallucinations only with two Malayalam-only witnesses."""
+    words = keys(joint)
+    if (not re.search('[A-Za-z]',text) or len(words)<4 or
+            not all(re.fullmatch('[ഀ-ൿ]+',w) for w in words+keys(ml)) or
+            any(c.isdigit() for c in text+joint+ml)):
+        return text
+    # Retain a short loan in an otherwise Malayalam sentence. Both a
+    # sustained English reading and a supported replacement are required.
+    if (len(re.findall('[a-zA-Z]+',text)) >= 3 and
+            agreement(joint,ml,'') >= max(3,.55*len(words)) and
+            .75*len(words) <= len(keys(ml)) <= 1.35*len(words)):
+        return ml
     return text
