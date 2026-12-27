@@ -1,8 +1,8 @@
 # Vartha for Mac · user guide
 
-Record a conversation or open an audio file, then review and save an editable transcript in **Malayalam, English, or both**. Vartha processes audio on your Mac. The app includes its speech models and works offline.
+Record a conversation or open an audio file, then review and save an editable transcript in **Malayalam, English, or both**. Vartha processes audio on your Mac. After the initial download, recording and transcription work offline.
 
-**Current Mac preview · Vartha Mixed 7**
+**[Download Vartha for Mac](https://github.com/MrNihalT/vartha/releases/download/v0.1.0-preview.1/Vartha-macOS-arm64.dmg)** · v0.1.0-preview.1
 
 This is an evaluation build. Mixed-language speech can lose words or use the wrong script. Check the audio before relying on a transcript, especially for names, numbers and decisions.
 
@@ -10,20 +10,18 @@ This is an evaluation build. Mixed-language speech can lose words or use the wro
 
 ## Install on Mac
 
-You need an **Apple Silicon Mac** (M-series), macOS 14 or later and about **4 GB** for the app, plus room for recordings. Testing so far covers the development Mac. Intel Macs and Windows do not have a verified build.
+Use an **Apple Silicon Mac** (M-series) with **macOS 14 or later** and **8 GB of free space**. The preview is ad-hoc signed and lacks Apple notarisation. If macOS blocks it, stop and request a Developer ID signed and notarised build. Keep macOS protections enabled.
 
-**Already installed?** Open Finder, press **Shift–Command–G**, enter `~/Applications`, then open **Vartha Mixed 7**.
+1. [Download Vartha-macOS-arm64.dmg](https://github.com/MrNihalT/vartha/releases/download/v0.1.0-preview.1/Vartha-macOS-arm64.dmg) or choose that file under **Assets** on the [release page](https://github.com/MrNihalT/vartha/releases/tag/v0.1.0-preview.1). GitHub’s **Code → Download ZIP** is the source archive.
+2. Open the DMG. Drag **Vartha Preview.app** onto **Applications**, wait for the copy and eject the disk. Launch the copy in Applications.
+3. Choose **Download & set up**. Leave the app open. It downloads about 3.6 GB from GitHub, PyPI and Hugging Face, including the runtime and speech models. Their [separate terms and sources](build-mac.md#github-preview) apply. Setup checks SHA-256 digests. No separate Python installation is needed.
+4. When you see the language selector and **Open audio**, you can disconnect from the internet. The microphone is used only when you start a recording with consent.
 
-**Have the complete app bundle?** Use these steps for a trusted preview copy.
+![First-run download and setup screen](../media/mac-setup.png)
 
-1. If you received a ZIP, double-click it to extract the app. Keep the app bundle intact.
-2. In Finder, choose **Go → Home**. Open **Applications** there, or create that folder if needed.
-3. Drag **Vartha Mixed 7.app** into that folder. Wait for the copy to finish, then double-click the app.
-4. Confirm you see the language selector and **Open audio**. The interface may start in Malayalam. Select **English** at the top to change the interface without changing the speech language.
+**Interrupted setup** — Choose **Retry setup** after checking the connection and free space. Completed library and model files are checked and reused. Downloads can take longer than five minutes on slower connections.
 
-**Only have the GitHub source?** Check for a verified installer on [Releases](https://github.com/MrNihalT/vartha/releases). GitHub’s **Download ZIP** contains source code and omits the speech models and runtime. A complete preview bundle is required for the steps above. Developers with the provisioned environment can use the [Mac build notes](build-mac.md).
-
-The local preview is ad-hoc signed and has not been notarized. If macOS blocks it, stop and request a verified build from the maintainer. Keep macOS security protections enabled.
+**Remove the preview** — Quit the app, remove Vartha Preview from Applications and remove only `~/Library/Application Support/Vartha/preview-1` in Finder to reclaim the local runtime and models. Separately saved transcripts and audio stay where you exported them.
 
 ## Make your first transcript
 
@@ -35,7 +33,7 @@ Start with a short recording you have permission to use.
 | People switch between languages | Malayalam + English · മലയാളം + ഇംഗ്ലീഷ് |
 | Mostly English | English · ഇംഗ്ലീഷ് |
 
-For a first mixed transcript leave **Spelling** on, **Tuned Malayalam** off and **Extra review** off. The last option adds slower alternate readings for review. It does not switch the main transcript to a different mode.
+Leave **Extra review** off for a faster first mixed transcript. Turn it on for slower alternate readings. The local Mixed 7 build also shows **Spelling** and **Tuned Malayalam**. The GitHub preview uses the base models.
 
 ### Label a group conversation
 
@@ -66,6 +64,8 @@ Choose **Open audio**, select a WAV or M4A file up to 30 minutes long, and wait 
 
 ## മലയാളത്തിൽ
 
+Apple Silicon മാക്കിൽ (macOS 14 അല്ലെങ്കിൽ അതിന് ശേഷം) മുകളിലെ DMG തുറന്ന് **Vartha Preview** ആപ്ലിക്കേഷൻ **Applications** ഫോൾഡറിലേക്ക് പകർത്തുക. ആപ്പ് തുറന്ന് **മലയാളം** തിരഞ്ഞെടുത്ത ശേഷം **ഡൗൺലോഡ് ചെയ്യുക** അമർത്തുക. ആദ്യമായി ഏകദേശം 3.6 GB ഡൗൺലോഡ് ചെയ്യണം. 8 GB സ്ഥലം കരുതുക. പിന്നീട് ഇന്റർനെറ്റ് ആവശ്യമില്ല. macOS തടഞ്ഞാൽ സുരക്ഷാ ക്രമീകരണങ്ങൾ മാറ്റരുത്.
+
 1. മുകളിൽ **മലയാളം** തിരഞ്ഞെടുത്താൽ ആപ്പിലെ നിർദേശങ്ങൾ മലയാളത്തിൽ കാണാം. സംസാരഭാഷ വേറെ തിരഞ്ഞെടുക്കാം.
 2. രണ്ടു ഭാഷകളും ഇടകലർത്തി സംസാരിക്കുമ്പോൾ **മലയാളം + ഇംഗ്ലീഷ്** തിരഞ്ഞെടുക്കുക.
 3. **ഓഡിയോ തുറക്കുക** വഴി ഫയൽ തിരഞ്ഞെടുക്കാം. നേരിട്ട് റെക്കോർഡ് ചെയ്യാൻ എല്ലാവരുടെയും സമ്മതം വാങ്ങിയ ശേഷം **റെക്കോർഡ് ചെയ്യുക** അമർത്തുക.
@@ -81,11 +81,13 @@ Choose **Open audio**, select a WAV or M4A file up to 30 minutes long, and wait 
 | Microphone unavailable | Check **System Settings → Privacy & Security → Microphone** and the input selected under **Sound**. |
 | Missing words or wrong language | Replay the section and compare both language readings. If the entire recording is in one language, save your draft, choose that mode and select **Run again**. |
 | Audio will not open | Try a shorter WAV or M4A with an audible speech track. |
-| Transcription fails | Check you opened the complete app bundle. A source ZIP or a copied executable alone cannot run the recognizers. |
+| Transcription fails | Save any work and quit. If a file is damaged, move only the preview-1 folder described above aside and open the app again to repeat setup. |
 
 ## Project status
 
-Phase 00 is complete. Phase 01 remains open for speech quality, repeatable builds, licensing and platform checks. The Mac preview is available for local evaluation. Public distribution and Windows verification are pending.
+Phase 00 is complete. Phase 01 remains open for speech quality, repeatable builds, licensing and platform checks. On the development Mac, a clean setup downloaded and verified 3,613,804,277 bytes of dependencies. A separate test interrupted setup and completed a retry with a partial model. We copied the app from the read-only disk image, ejected it, checked the signature and used the copied app with networking denied. The bilingual file produced three sections with both scripts and two estimated speaker groups. Single-language file checks also passed.
+
+This covers file processing on one Mac. A second Mac, microphone recording with a real group, timed independent setup and Windows remain unverified.
 
 [Development setup](development.md) · [Mac experiments](mac-evaluation.md) · [Phase tracker](../PROGRESS.md) · [Acceptance gate](../evidence/phase-01/gate.md) · [Contributor handoff](../RESUME.md) · [Privacy and evidence](../evidence/README.md)
 

@@ -2,7 +2,9 @@
 
 [Official documentation guide](https://makerfaire.in/makewithmakey/guide) · [Challenge](https://makerfaire.in/makewithmakey/challenges/1) · [Local README](../README.md)
 
-This audit covers the local files. The public branch was verified at `6d9b4b0` before adding the [owner-approved recording](../media/recorded.mov). Confirm that reviewers can open the revised README, demo and licence before marking the submission complete.
+[Download the Mac preview](https://github.com/MrNihalT/vartha/releases/download/v0.1.0-preview.1/Vartha-macOS-arm64.dmg) · [Release notes](https://github.com/MrNihalT/vartha/releases/tag/v0.1.0-preview.1) · [Owner-approved recording](../media/recorded.mov)
+
+The preview is for Apple Silicon on macOS 14 or later. It needs a one-time download and has no notarisation. An independent installation and the real discussion test are still pending.
 
 | README item | Local assessment |
 | --- | --- |

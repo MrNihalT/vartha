@@ -1,6 +1,26 @@
-# Build Vartha Mixed 7 on Apple Silicon
+# Build Vartha on Apple Silicon
 
-This is the developer build path. Organisers with a complete trusted app can go straight to [install and record](mac-guide.md). The preview was built on one provisioned Mac. Reproduction on a clean Mac remains unverified.
+Organisers can [download and install the app](mac-guide.md#install-on-mac). Developers can build either the GitHub preview or the separate local Mixed 7 research bundle.
+
+## GitHub preview
+
+On Apple Silicon with the Apple command line tools, Swift, a macOS SDK and Python 3, start from a clean checkout.
+
+```sh
+git clone --branch v0.1.0-preview.1 https://github.com/MrNihalT/vartha.git
+cd vartha
+bash tools/mac/package-preview.sh
+cd dist
+shasum -a 256 -c Vartha-macOS-arm64.dmg.sha256
+```
+
+The script builds an ad-hoc signed app, verifies the signature and packages the DMG. For repeat builds, move the prior preview app, image and checksum out of dist first. Code signing timestamps, volume metadata and compiler differences can change a rebuilt image’s digest.
+
+The preview contains Vartha code and a [manifest](../tools/mac/downloads.json). After the user chooses setup, [the bootstrap](../tools/mac/setup.sh) verifies [Astral’s standalone CPython 3.12.16](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215) before extraction. [Setup](../tools/mac/setup_models.py) checks the pinned [PyPI](https://pypi.org/) wheels, installs them from disk, tests the imports and checks the [models below](#2-provision-the-models). The sources include [sherpa-onnx speaker models](https://k2-fsa.github.io/sherpa/onnx/speaker-diarization/models.html). The manifest records exact URLs, sizes and SHA-256 digests checked on 27 December 2026. Each upstream project retains its own licence. Check those terms for your use. The MIT licence covers original Vartha code only.
+
+## Local Mixed 7 research bundle
+
+The remaining steps apply only to the full development build with the experimental decoder and spelling table. Keep this bundle local.
 
 ## 1. Prepare the environment
 
@@ -30,7 +50,7 @@ Download the actual binary files from these sources to the folders below, relati
 | zip-en | [Zipformer, csukuangfj conversion](https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-small-en-2023-06-26/tree/e8add5377a6cb7b629b5a0e08d6afe7a73442814) | encoder, decoder and joiner files ending in -epoch-99-avg-1.int8.onnx and tokens.txt |
 | speakers | [Segmentation archive and 3D-Speaker download links](mac-evaluation.md#mixed-6-checks) | model.onnx, LICENSE and README.md from the archive plus 3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx |
 
-The app verifies model digests in [server.py](../tools/live-test/server.py), [gama.py](../tools/live-test/gama.py), [bilingual.py](../tools/live-test/bilingual.py) and [speakers.py](../tools/mac/speakers.py). The speaker threshold and speech models carry over from Mixed 6.
+The app verifies model digests in [indic.py](../tools/live-test/indic.py), [gama.py](../tools/live-test/gama.py), [bilingual.py](../tools/live-test/bilingual.py) and [speakers.py](../tools/mac/speakers.py). The speaker threshold and speech models carry over from Mixed 6.
 
 ## 3. Recreate the optional decoder and spelling table
 

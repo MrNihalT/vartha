@@ -4,6 +4,10 @@
 
 Software for macOS · Independent maker [@MrNihalT](https://github.com/MrNihalT) · City withheld for privacy
 
+[**Download Vartha for Mac (.dmg)**](https://github.com/MrNihalT/vartha/releases/download/v0.1.0-preview.1/Vartha-macOS-arm64.dmg) · [Release notes and checksum](https://github.com/MrNihalT/vartha/releases/tag/v0.1.0-preview.1)
+
+**Apple Silicon · macOS 14 or later.** Drag Vartha Preview to Applications, open it and select **Download & set up**. First use downloads about 3.6 GB. Allow 8 GB of free space. Transcription runs offline after setup. This preview is ad-hoc signed and has no Apple notarisation. macOS may block it.
+
 [Watch the screen recording](media/recorded.mov) · [Guided walkthrough](media/vartha-demo.mp4) · [Install and use Vartha](docs/mac-guide.md) · [മലയാളത്തിൽ](docs/mac-guide.md#മലയാളത്തിൽ) · [Build from source](docs/build-mac.md)
 
 ## The problem
@@ -42,7 +46,7 @@ flowchart TD
     B --> L[Optional local WAV copy]
 ```
 
-SwiftUI handles the window and AVFoundation handles capture, audio import and replay. The app sends audio through a local pipe to a bundled Python worker. The worker uses IndicConformer for Malayalam, Parakeet and Zipformer for English, and Gama to help locate language switches. Optional speaker grouping uses sherpa-onnx with pyannote segmentation and 3D-Speaker. The worker sends back timed sections. Processing works offline after the models are in place.
+SwiftUI handles the window and AVFoundation handles capture, audio import and replay. The app sends audio through a local pipe to a Python worker on the same Mac. The worker uses IndicConformer for Malayalam, Parakeet and Zipformer for English, and Gama to help locate language switches. Optional speaker grouping uses sherpa-onnx with pyannote segmentation and 3D-Speaker. The worker sends back timed sections. Processing works offline after the models are in place.
 
 [Inside the bundle](docs/build-mac.md#4-test-and-package) · This view shows the installed model folders and the code that chooses a speaker for each turn.
 
@@ -65,8 +69,8 @@ The **₹0 total** counts additional purchases for this software build. It assum
 
 ## Build steps
 
-1. **Prepare the Mac.** Follow the [source build instructions](docs/build-mac.md) to install the developer tools, provision the public models, generate the spelling table and build the app. A source ZIP excludes speech models. A complete local preview bundle occupies about 4 GB.
-2. **Open the app.** With a trusted complete bundle, copy **Vartha Mixed 7.app** to your home Applications folder and open it. Follow the [installation guide](docs/mac-guide.md#install-on-mac) if needed. This development build is ad-hoc signed and has no notarisation.
+1. **Install the Mac preview.** Open the [DMG](https://github.com/MrNihalT/vartha/releases/download/v0.1.0-preview.1/Vartha-macOS-arm64.dmg), drag **Vartha Preview** to Applications and eject the disk. Open the copied app. See the [installation guide](docs/mac-guide.md#install-on-mac) or [build from source](docs/build-mac.md).
+2. **Set up offline transcription.** Select [Download & set up](media/mac-setup.png). The app downloads and verifies public components. The local Mixed 7 build shown in the video also includes an experimental Malayalam decoder and spelling table that are excluded from this download.
 3. **Choose the language and speakers.** Select Malayalam, English or both. In [the setup screen](media/choose.png), select the number of speakers if known. Choose Auto to estimate it or Off to skip grouping.
 4. **Ask before recording.** Explain what will be kept and who can read it. Get agreement from every participant, including for speaker grouping when enabled. Check the consent box and select Record. Keep the red panel and timer visible. Stop if someone joins or withdraws consent. Alternatively open an authorised file.
 5. **Stop and transcribe.** Wait for [local processing](media/working.png). In [Speakers](media/turns.png), replay each turn and select its number to correct a label. Mark overlapping speech as Multiple voices.
@@ -81,6 +85,7 @@ Original Vartha code is available under the [MIT licence](LICENSE). Dependencies
 | Mac app, consent, transcript and export | [Vartha.swift](tools/mac/Vartha.swift) · [Icon.swift](tools/mac/Icon.swift) |
 | Audio sections and voice grouping | [worker.py](tools/mac/worker.py) · [speakers.py](tools/mac/speakers.py) |
 | Mixed speech and word boundaries | [bilingual.py](tools/live-test/bilingual.py) · [seams.py](tools/mac/seams.py) |
+| First-run setup | [Setup.swift](tools/mac/Setup.swift) · [Pinned downloads](tools/mac/downloads.json) · [Installer](tools/mac/setup_models.py) |
 | Packaging and checks | [build.py](tools/mac/build.py) · [ReviewCheck.swift](tools/mac/ReviewCheck.swift) |
 | Earlier Rust speech experiments | [ASR crate](crates/asr) · [CLI](tools/asr-cli) |
 
@@ -88,6 +93,7 @@ Original Vartha code is available under the [MIT licence](LICENSE). Dependencies
 
 | Check | Observed result |
 | --- | --- |
+| Mac v0.1.0-preview.1 | A fresh DMG copy ran with networking denied on the development Mac. The bilingual control produced three continuous sections with both scripts and two estimated voice groups. English-only and Malayalam-only checks also passed. [Test scope](docs/mac-guide.md#project-status) |
 | Mixed 7 with two synthetic voices | Auto merged both voices. Choosing **2 speakers** returned **Speaker 1 → Speaker 2 → Speaker 1**. The saved UTF-8 file matched the edited text and timestamps. [Walkthrough](media/vartha-demo.mp4) |
 | Mixed 6 on 12 constructed Malayalam–English pairs | 160 word edits in 557 reference words, down from 178 in Mixed 5. Both missed eight words. [Counts and limitations](evidence/phase-01/mac-mixed6.json) |
 | Mixed 7 on a 144.48-second stress test | Three estimated voice groups, 13 continuous sections and 49 word edits in 189 words. The test repeats public read speech. It does not establish real meeting accuracy. [Test results](evidence/phase-01/mac-mixed7.json) |
@@ -102,6 +108,6 @@ Original Vartha code is available under the [MIT licence](LICENSE). Dependencies
 
 ## Credits and AI use
 
-I built Vartha independently. The app uses [SwiftUI](https://developer.apple.com/xcode/swiftui/), [AVFoundation](https://developer.apple.com/av-foundation/), [sherpa-onnx and its speaker examples](https://k2-fsa.github.io/sherpa/onnx/speaker-diarization/), [PyTorch](https://pytorch.org/), [NumPy](https://numpy.org/), [SentencePiece](https://github.com/google/sentencepiece) and [ONNX Runtime](https://onnxruntime.ai/). Thanks to AI4Bharat, the IndicConformer conversion contributors, the Gama team, NVIDIA, the Zipformer contributors, pyannote, 3D-Speaker and Google FLEURS. [Model sources and conversion credits](docs/build-mac.md#2-provision-the-models). Earlier experiments used [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and [whisper-rs](https://crates.io/crates/whisper-rs).
+I built Vartha independently. The preview downloads [standalone CPython](https://github.com/astral-sh/python-build-standalone) and [pinned packages](tools/mac/downloads.json) during setup. The app uses [SwiftUI](https://developer.apple.com/xcode/swiftui/), [AVFoundation](https://developer.apple.com/av-foundation/), [sherpa-onnx and its speaker examples](https://k2-fsa.github.io/sherpa/onnx/speaker-diarization/), [PyTorch](https://pytorch.org/), [NumPy](https://numpy.org/), [SentencePiece](https://github.com/google/sentencepiece) and [ONNX Runtime](https://onnxruntime.ai/). Thanks to AI4Bharat, the IndicConformer conversion contributors, the Gama team, NVIDIA, the Zipformer contributors, pyannote, 3D-Speaker and Google FLEURS. [Model sources and conversion credits](docs/build-mac.md#2-provision-the-models). Earlier experiments used [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and [whisper-rs](https://crates.io/crates/whisper-rs).
 
 **AI disclosure.** I used OpenAI Codex to help design the app, write and debug Swift, Python and Rust, compare speech models, run tests, prepare the walkthrough and write documentation. Vartha uses local speech models to transcribe Malayalam and English and estimate anonymous speaker groups. I used public FLEURS speech for Malayalam adaptation and testing. The walkthrough uses Mac-generated test voices. No participant audio was used for training.
