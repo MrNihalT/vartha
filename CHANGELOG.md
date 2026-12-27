@@ -289,3 +289,9 @@ Adjusted consent wording and invalidation, hide/minimize handling, pipe cancella
 
 ## CHG-0069 — 2026-12-27T05:43:00+05:30 — Phase 01 — Codex
 Source checkpoint 9617859. Installed final Mixed 6, verified signature, launch and PID. Offline native --check-speakers returned both scripts, three sections, two groups. Final check_bundle6.py --public reproduced 15/31 quiet impulse errors and 49/189 repeated read speech errors in 13 sections with three estimated groups. Updated docs/mac-evaluation.md, evidence/phase-01/{gate.md,mac-mixed6.json}, README, trackers and transfer prompts. Checks passed including local links and git diff --check. No automatic publication, push or phase advance.
+
+## CHG-0070 — 2026-12-27T05:49:00+05:30 — Phase 01 — Codex
+DEC-0036. Added MIT LICENSE, Mixed 7 Mac view, known speaker count, corrected replay controls and transcript layout, additional worker and Swift checks. Typecheck, Swift review and full build passed. Two-voice test in English produced 1/2/1 with count 2, 1/1/1 with Auto. Auto remains fallible. App installation and documentation demonstration pending. No recording or publication.
+
+## CHG-0071 — 2026-12-27T05:58:00+05:30 — Phase 01 — Codex
+Source checkpoint 844f024. Corrected broad pause splitting (DEC-0037). Installed and launched Mixed 7. Direct replacement copy failed mid-copy. Staged a complete copy and verified it before and after moving it in place. Final offline public check, synthetic export, 54 Mac tests, 20 lab tests, 11 tooling tests, 8 Rust tests, Clippy, fmt, JS syntax, Swift review and local Markdown checks passed. Reworked README, added software media, licence, pinned Python package list, build guide, user guide, checklist and sanitized evidence. Video decoded all 560 frames without audio. No form changes, upload, push or real group evidence.

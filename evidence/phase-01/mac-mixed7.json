@@ -1,0 +1,35 @@
+{
+  "build": "Vartha Mixed 7",
+  "phase": "01",
+  "host": "macOS arm64",
+  "network_during_inference": "denied",
+  "synthetic_example": {
+    "input": "Two built-in Mac voices, English, three utterances, 875 ms silence after each",
+    "seconds": 14.756,
+    "auto": [1, 1, 1],
+    "requested_count": 2,
+    "estimated_turns": [1, 2, 1],
+    "edited_export_matched_editor": true,
+    "video_seconds": 70,
+    "video_frames_decoded": 560,
+    "audio_tracks_in_demo": 0
+  },
+  "installed_public_test": {
+    "command": "tools/malayalam/check_bundle6.py --app <installed Mixed 7 bundle> --public",
+    "repeated_fleurs_pair_indices": [0, 1, 0, 1, 0],
+    "seconds": 144.48,
+    "automatic_groups": 3,
+    "contiguous_sections": 13,
+    "reference_words": 189,
+    "intermediate_pause_rule_errors": 56,
+    "word_errors": 49,
+    "insertions": 16,
+    "deletions": 0,
+    "substitutions": 33,
+    "wall_seconds": 58.0,
+    "quiet_impulse_errors_in_31_words": 15
+  },
+  "real_discussion_verified": false,
+  "novice_setup_seconds": null,
+  "diarization_error_rate": null
+}

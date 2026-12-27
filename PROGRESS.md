@@ -1,10 +1,12 @@
 # Vartha · Phase 01 technical feasibility
 
-**BLOCKED** · Required 1/10 · Optional 0/2 · Updated 2026-12-27 05:42 IST
+**BLOCKED** · Required 1/10 · Optional 0/2 · Updated 2026-12-27 05:58 IST
 
-[Resume here](RESUME.md) · [Gate](evidence/phase-01/gate.md) · HND-0055 · DEC-0035 · CHG-0069
+[Resume here](RESUME.md) · [Gate](evidence/phase-01/gate.md) · HND-0057 · DEC-0037 · CHG-0071
 
-Main source checkpoint `9617859` builds the [Mixed 6 Mac preview](README.md). Installed separately beside Mixed 5 on this Mac. No public release or push.
+Main source checkpoint `844f024` builds the [Mixed 7 Mac preview](README.md). Installed separately beside Mixed 6 on this Mac. No public release or push.
+
+[Week 1 audit](docs/week-1-review.md) · [Mixed 7 checks](evidence/phase-01/mac-mixed7.json). Solo entry. MIT for original code. All README headings, 70-second silent synthetic demo and five software images are local. GitHub still showed 5999968 at the last public check. No permissions granted or form submitted.
 
 ## Next experiment
 
@@ -12,7 +14,7 @@ Obtain independent natural references and turn boundaries for consented clips. C
 
 - [Evidence](evidence/phase-01/mac-mixed6.json) and [method](docs/mac-evaluation.md). Final reconciled 160/557 word edits versus 178/557 on 12 reused constructed pairs. Both had eight deletions. No 90% or real conversation accuracy claim.
 - Mixed 6 includes optional local speakers, manual labels, timestamps, recording warnings and WAV export. Speaker test on 144.48 s of repeated read speech produced three estimated groups. No real meeting, novice timing or live mic validation.
-- Mac tests 51, Swift review, lab tests 20, tooling tests 11, Rust tests 8, formatting, Clippy, JS syntax, local build and signature passed. Preserve ignored weights, caches, earlier builds and drafts.
+- Mac tests 54, Swift review, lab tests 20, tooling tests 11, Rust tests 8, formatting, Clippy, JS syntax, local build and signature passed. Preserve ignored weights, caches, earlier builds and drafts.
 
 ## Verified and remaining
 
@@ -134,3 +136,7 @@ HND-0054. Compare Mixed 5 and a separate Mac evaluation build offline. Repair br
 CHG-0066 · 50 Python tests passed. Installed verification, mixed comparison and reversible speaker review pending.
 CHG-0067 · Vartha Mixed 6 local build, boundary and both standalone modes checked. Real meeting and novice setup still unverified.
 CHG-0068 · Corrected the gain regression and installed Mixed 6 separately. Final installed checks running.
+
+## Plan — 2026-12-27 05:46 IST — Phase 01
+HND-0056. Add a conversation view, compare display and exports, build an isolated Mac preview, make an offline software walkthrough with synthetic input, update the README and document open proof requirements. Keep consent and licensing choices explicit.
+CHG-0070 · Mixed 7 built and review harness passed. Known count addressed the merged speaker fixture. Walkthrough and installed comparison pending.

@@ -148,3 +148,9 @@ Extend DEC-0033 in a separate Mac evaluation build. A timed mixed window with bo
 
 ## DEC-0035 — 2026-12-27T05:41:00+05:30 — Phase 01 — Codex
 Narrow DEC-0034. Pair 76 regressed after indiscriminately lifting already audible low peaks. Preserve the prior route unless the peak is at least ten times the robust level or the median offset reaches 0.003. The rerun restored parity. See docs/mac-evaluation.md. Reassess with quiet-room speech and varied microphones. Speaker detection remains opt-in because it changes cuts and requires participant agreement.
+
+## DEC-0036 — 2026-12-27 05:49 IST — Phase 01
+Owner selected MIT for original work and confirmed solo entry. Use the public maker handle and omit city. Keep third-party rights and private material separate. On a two-voice synthetic fixture automatic clustering merged both people. Extend DEC-0035 with an explicit speaker count and allow manual reassignment after a long pause. Keep grouping off by default, and display speaker numbers above their words in the conversation and export.
+
+## DEC-0037 — 2026-12-27 05:58 IST — Phase 01
+Limit extra long-pause cuts to recordings that produce one voice group. The wider rule produced 56 edits in 189 words on the repeated public control versus 49 after narrowing. Preserve this comparison in evidence/phase-01/mac-mixed7.json. Use a silent software walkthrough of actual offline inference with synthetic speech for README illustrations. Keep genuine participant and timed setup evidence outstanding. No publication or feature decision.

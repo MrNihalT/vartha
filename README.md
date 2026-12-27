@@ -1,92 +1,105 @@
 # Vartha
 
-Record a conversation or open an audio file, then review and save an editable transcript in **Malayalam, English, or both**. Vartha processes audio on your Mac. The app includes its speech models and works offline.
+**Week 1 · [Capture the conversation](https://makerfaire.in/makewithmakey/challenges/1)**
 
-**Current Mac preview · Vartha Mixed 6**
+Software for macOS · Independent maker [@MrNihalT](https://github.com/MrNihalT) · City withheld for privacy
 
-This is an evaluation build. Mixed-language speech can lose words or use the wrong script. Check the audio before relying on a transcript, especially for names, numbers and decisions.
+[Watch the 70-second walkthrough](media/vartha-demo.mp4) · [Install and use Vartha](docs/mac-guide.md) · [മലയാളത്തിൽ](docs/mac-guide.md#മലയാളത്തിൽ) · [Build from source](docs/build-mac.md)
 
-[Install](#install-on-mac) · [First transcript](#make-your-first-transcript) · [മലയാളത്തിൽ](#മലയാളത്തിൽ) · [Review](#check-and-save) · [Troubleshooting](#troubleshooting)
+## The problem
 
-## Install on Mac
+At a meetup, the person taking notes can miss a decision while trying to remember who said it. In Kerala, speakers often switch between Malayalam and English in the same sentence, which can leave gaps in the transcript. I built Vartha so an organiser can replay a turn, check the words and save a readable record on their own Mac.
 
-You need an **Apple Silicon Mac** (M-series), macOS 14 or later and about **4 GB** for the app, plus room for recordings. Testing so far covers the development Mac. Intel Macs and Windows do not have a verified build.
+## Demo
 
-**Already installed?** Open Finder, press **Shift–Command–G**, enter `~/Applications`, then open **Vartha Mixed 6**.
+[**Vartha Mixed 7 · MP4 · 1 min 10 s**](media/vartha-demo.mp4) shows the Mac app processing two synthetic English voices offline, correcting a speaker label and saving text. This silent walkthrough uses captures from an automated run. The input is 14.756 seconds long. Real participant recordings stay private.
 
-**Have the complete app bundle?** Use these steps for a trusted preview copy.
+![Vartha’s Speakers view with three turns attributed to Speaker 1, Speaker 2 and Speaker 1](media/turns.png)
 
-1. If you received a ZIP, double-click it to extract the app. Keep the app bundle intact.
-2. In Finder, choose **Go → Home**. Open **Applications** there, or create that folder if needed.
-3. Drag **Vartha Mixed 6.app** into that folder. Wait for the copy to finish, then double-click the app.
-4. Confirm you see the language selector and **Open audio**. The interface may start in Malayalam. Select **English** at the top to change the interface without changing the speech language.
+The same number and colour return when the same speaker speaks again. Each row has a time range and a replay button. **Speaker 1** means the first voice group the app found in this take. It cannot identify a person by name. Review the labels before relying on them.
 
-**Only have the GitHub source?** There is no public installer on [Releases](https://github.com/MrNihalT/vartha/releases) yet. GitHub’s **Download ZIP** contains source code and omits the speech models and runtime. A complete preview bundle is required for the steps above. Developers with the provisioned environment can use the [Mac build notes](docs/mac-evaluation.md).
+| Setup | Processing | Export |
+| --- | --- | --- |
+| ![Selecting English and two speakers before opening the recording](media/choose.png) | ![Vartha checking speakers and transcribing Workshop.wav locally](media/working.png) | ![Saved text with timestamps and speaker headings](media/saved.png) |
 
-The local preview is ad-hoc signed and has not been notarized. If macOS blocks it, stop and request a verified build from the maintainer. Keep macOS security protections enabled.
+## How it works
 
-## Make your first transcript
+```mermaid
+flowchart TD
+    A[Everyone agrees] --> B[Visible microphone recording]
+    C[Authorised audio file] --> D[Local 16 kHz mono audio]
+    B --> D
+    D --> E{Group voices?}
+    E -->|Auto or known count| F[Estimate anonymous speaker turns]
+    E -->|Off| G[Find quiet section boundaries]
+    F --> H[Transcribe each section on the Mac]
+    G --> H
+    H --> I[Check Malayalam and English readings]
+    I --> J[Replay audio and correct speaker labels]
+    J --> K[Edit words and save UTF-8 text]
+    B --> L[Optional local WAV copy]
+```
 
-Start with a short recording you have permission to use.
+SwiftUI handles the window and AVFoundation handles capture, audio import and replay. The app sends audio through a local pipe to a bundled Python worker. The worker uses IndicConformer for Malayalam, Parakeet and Zipformer for English, and Gama to help locate language switches. Optional speaker grouping uses sherpa-onnx with pyannote segmentation and 3D-Speaker. The worker sends back timed sections. Processing works offline after the models are in place.
 
-| What you hear | Speech mode |
+[Inside the bundle](docs/build-mac.md#4-test-and-package) · This view shows the installed model folders and the code that chooses a speaker for each turn.
+
+![Model sizes and the actual voice labelling function from the build](media/inside.png)
+
+## Bill of materials
+
+The **₹0 total** counts additional purchases for this software build. It assumes an existing compatible Mac with its built-in microphone. It excludes the original computer price, electricity, internet access and developer time.
+
+| Item | Quantity | Added cost | Source |
+| --- | ---: | ---: | --- |
+| Apple Silicon Mac with macOS 14 or later | 1 existing | ₹0 | [Mac](https://www.apple.com/in/mac/) |
+| Built-in microphone | 1 included | ₹0 | Included with the test laptop |
+| Swift compiler and macOS SDK | 1 toolchain | ₹0 | [Apple Developer](https://developer.apple.com/xcode/resources/) |
+| Local Python runtime and packages | 1 environment | ₹0 | [Dependencies](docs/build-mac.md) |
+| Malayalam, English and mixed speech models | 4 base models | ₹0 | [Sources and filenames](docs/build-mac.md#2-provision-the-models) |
+| Speaker segmentation and grouping | 2 models | ₹0 | [sherpa-onnx](https://k2-fsa.github.io/sherpa/onnx/speaker-diarization/models.html) |
+| Malayalam adaptation and spelling data | 1 training shard | ₹0 | [Google FLEURS](https://huggingface.co/datasets/google/fleurs) |
+| **Total additional cost** | | **₹0** | |
+
+## Build steps
+
+1. **Prepare the Mac.** Follow the [source build instructions](docs/build-mac.md) to install the developer tools, provision the public models, generate the spelling table and build the app. A source ZIP excludes speech models. A complete local preview bundle occupies about 4 GB.
+2. **Open the app.** With a trusted complete bundle, copy **Vartha Mixed 7.app** to your home Applications folder and open it. Follow the [installation guide](docs/mac-guide.md#install-on-mac) if needed. This development build is ad-hoc signed and has no notarisation.
+3. **Choose the language and speakers.** Select Malayalam, English or both. In [the setup screen](media/choose.png), select the number of speakers if known. Choose Auto to estimate it or Off to skip grouping.
+4. **Ask before recording.** Explain what will be kept and who can read it. Get agreement from every participant, including for speaker grouping when enabled. Check the consent box and select Record. Keep the red panel and timer visible. Stop if someone joins or withdraws consent. Alternatively open an authorised file.
+5. **Stop and transcribe.** Wait for [local processing](media/working.png). In [Speakers](media/turns.png), replay each turn and select its number to correct a label. Mark overlapping speech as Multiple voices.
+6. **Save a copy.** Choose Edit text to make corrections, then [Save text](media/saved.png). With permission, Save audio keeps a separate WAV. Closing or clearing discards the working draft and temporary microphone take. Saved files remain.
+
+## Code and files
+
+Original Vartha code is available under the [MIT licence](LICENSE). Dependencies, datasets, recordings and model weights retain their own terms. This software build has no circuit board, enclosure, wiring or CAD files. The interface and icon are defined in source.
+
+| Part | Source |
 | --- | --- |
-| Mostly Malayalam | Malayalam · മലയാളം |
-| People switch between languages | Malayalam + English · മലയാളം + ഇംഗ്ലീഷ് |
-| Mostly English | English · ഇംഗ്ലീഷ് |
+| Mac app, consent, transcript and export | [Vartha.swift](tools/mac/Vartha.swift) · [Icon.swift](tools/mac/Icon.swift) |
+| Audio sections and voice grouping | [worker.py](tools/mac/worker.py) · [speakers.py](tools/mac/speakers.py) |
+| Mixed speech and word boundaries | [bilingual.py](tools/live-test/bilingual.py) · [seams.py](tools/mac/seams.py) |
+| Packaging and checks | [build.py](tools/mac/build.py) · [ReviewCheck.swift](tools/mac/ReviewCheck.swift) |
+| Earlier Rust speech experiments | [ASR crate](crates/asr) · [CLI](tools/asr-cli) |
 
-For a first mixed transcript leave **Spelling** on, **Tuned Malayalam** off and **Extra review** off. The last option adds slower alternate readings for review. It does not switch the main transcript to a different mode.
+## Proof it works
 
-### Label a group conversation
-
-Turn on **Detect speakers** before recording or opening a file, with everyone’s agreement. This optional step groups similar voices on the Mac and adds timestamps. It can change where the app splits the audio. **Speaker 1**, **Speaker 2** and so on are guesses for this take. Check each turn, especially when people interrupt each other. Numbers can change on another run. Vartha doesn’t save a voice profile.
-
-For manual labels, leave detection off and choose **Add speaker** in **Review audio**. If you change the switch after transcription, save your edits before **Run again**.
-
-### Open a recording
-
-Choose **Open audio**, select a WAV or M4A file up to 30 minutes long, and wait for **Draft ready**. The original file stays untouched. You can do this without microphone permission.
-
-### Record a conversation
-
-1. Explain what will be recorded, who will see the transcript and how it will be kept. Get everyone’s agreement before checking the consent box. Include speaker grouping if enabled.
-2. Select **Record** and allow microphone access if prompted. Keep the red recording panel and timer visible to everyone. The menu bar also shows **Vartha REC**. Watch for volume warnings. Hiding the app or minimizing its window stops the recording.
-3. Select **Stop and transcribe** when finished, or immediately if someone joins or withdraws consent. Stop before 30 minutes.
-4. Let transcription finish before closing the app. Longer recordings can take several minutes. **Cancel** stops transcription and keeps the audio open for another run.
-
-## Check and save
-
-1. Open **Review audio** and play the time range you want to check. Start with any section marked **Check this section**. The app flags quiet audio, automatic changes and some possible omissions. It can still miss unflagged words.
-2. In mixed mode, compare the draft with **Malayalam only**, **English only** and any alternate reading. Identical or empty choices may be hidden. **Use for this section** selects that reading. **Restore original** undoes that choice. For a word joined across a cut, listen to both sides and use **Restore both readings** or **Rejoin word**. Changing the reading or speaker can split the word again.
-3. Use the menu next to each time range to assign a number, mark **Multiple voices**, or remove a label. **Reset label** returns to the original guess. Switch **Timestamps** on or off for the text file.
-4. Return to the editor and fix individual words. Once you edit manually, one-click replacements are disabled to protect your edits. You can still copy words from Review.
-5. Choose **Save text** to write a plain-text file, or **Copy** to put the transcript on the clipboard. Save before **Run again**, **Clear**, or closing the window.
-
-**Your microphone recording is temporary.** Save text exports words only. Clear and normal close remove the temporary take and discard the working draft. A forced quit can leave temporary audio behind. Run again replaces your edits. With everyone’s agreement, choose **Save audio** after transcription or cancellation to keep a separate WAV copy. Clearing the app leaves exported copies in place. Choose a private folder for exports and check whether it syncs to cloud storage.
-
-## മലയാളത്തിൽ
-
-1. മുകളിൽ **മലയാളം** തിരഞ്ഞെടുത്താൽ ആപ്പിലെ നിർദേശങ്ങൾ മലയാളത്തിൽ കാണാം. സംസാരഭാഷ വേറെ തിരഞ്ഞെടുക്കാം.
-2. രണ്ടു ഭാഷകളും ഇടകലർത്തി സംസാരിക്കുമ്പോൾ **മലയാളം + ഇംഗ്ലീഷ്** തിരഞ്ഞെടുക്കുക.
-3. **ഓഡിയോ തുറക്കുക** വഴി ഫയൽ തിരഞ്ഞെടുക്കാം. നേരിട്ട് റെക്കോർഡ് ചെയ്യാൻ എല്ലാവരുടെയും സമ്മതം വാങ്ങിയ ശേഷം **റെക്കോർഡ് ചെയ്യുക** അമർത്തുക.
-4. സംഭാഷണം കഴിഞ്ഞാൽ **നിർത്തി എഴുത്താക്കുക** അമർത്തുക. **കേട്ട് പരിശോധിക്കുക** വഴി ഓരോ ഭാഗവും കേട്ട് തിരുത്താം.
-5. സംസാരിച്ചവരെ വേർതിരിക്കാൻ എല്ലാവരുടെയും സമ്മതത്തോടെ റെക്കോർഡിങ്ങിന് മുമ്പ് **സംസാരിക്കുന്നവരെ വേർതിരിക്കുക** ഓണാക്കാം. ആപ്പ് നൽകുന്ന നമ്പറുകൾ കേട്ട് പരിശോധിക്കുക. ഓരോ ഭാഗത്തെയും നമ്പർ മാറ്റാനും **സമയം ചേർക്കുക** തിരഞ്ഞെടുക്കാനും കഴിയും.
-6. ആപ്പ് അടയ്ക്കുന്നതിന് മുമ്പ് **സേവ് ചെയ്യുക** അമർത്തി എഴുത്ത് സൂക്ഷിക്കുക. റെക്കോർഡിങ് താൽക്കാലികമാണ്. എല്ലാവരുടെയും സമ്മതമുണ്ടെങ്കിൽ **ഓഡിയോ സേവ് ചെയ്യുക** വഴി ശബ്ദവും പ്രത്യേകം സൂക്ഷിക്കാം.
-
-## Troubleshooting
-
-| Problem | What to do |
+| Check | Observed result |
 | --- | --- |
-| Record is disabled | Check that everyone agreed and no other take is open. Save any draft before clearing it. |
-| Microphone unavailable | Check **System Settings → Privacy & Security → Microphone** and the input selected under **Sound**. |
-| Missing words or wrong language | Replay the section and compare both language readings. If the entire recording is in one language, save your draft, choose that mode and select **Run again**. |
-| Audio will not open | Try a shorter WAV or M4A with an audible speech track. |
-| Transcription fails | Check you opened the complete app bundle. A source ZIP or a copied executable alone cannot run the recognizers. |
+| Mixed 7 with two synthetic voices | Auto merged both voices. Choosing **2 speakers** returned **Speaker 1 → Speaker 2 → Speaker 1**. The saved UTF-8 file matched the edited text and timestamps. [Walkthrough](media/vartha-demo.mp4) |
+| Mixed 6 on 12 constructed Malayalam–English pairs | 160 word edits in 557 reference words, down from 178 in Mixed 5. Both missed eight words. [Counts and limitations](evidence/phase-01/mac-mixed6.json) |
+| Mixed 7 on a 144.48-second stress test | Three estimated voice groups, 13 continuous sections and 49 word edits in 189 words. The test repeats public read speech. It does not establish real meeting accuracy. [Test results](evidence/phase-01/mac-mixed7.json) |
 
-## Project status
+**Week 1 validation remains open.** A consenting group still needs to record a real discussion of at least two minutes, confirm everyone could see the recording indicator and check the exported transcript against the audio. A nontechnical organiser also needs to install the app and reach recording readiness in under five minutes. [Validation checklist](docs/week-1-review.md). Private proof stays outside this repository.
 
-Phase 00 is complete. Phase 01 remains open for speech quality, repeatable builds, licensing and platform checks. The Mac preview is available for local evaluation. Public distribution and Windows verification are pending.
+## What we learned
 
-[Development setup](docs/development.md) · [Mac experiments](docs/mac-evaluation.md) · [Phase tracker](PROGRESS.md) · [Acceptance gate](evidence/phase-01/gate.md) · [Contributor handoff](RESUME.md) · [Privacy and evidence](evidence/README.md)
+- **A quiet passage can contain a loud click.** Using only the loudest sample hid speech. A broader gain adjustment then hurt an ordinary clip, so the app now checks for extreme peaks and a varying signal before amplifying.
+- **A pause can fall inside a word.** One English stem and its Malayalam ending landed in separate sections. The worker checks both sides of a cut and keeps the original readings available for review.
+- **Voice groups can merge.** Even a clean two-voice example fooled Auto. Choosing a known count helped that example. Next I would test fast interruptions, nearby voices and real Malayalam–English switches against human-checked turn times.
 
-OpenAI Codex assisted with research, implementation, evaluation and documentation. No open-source license has been granted for this project. Third-party components and models retain their own terms.
+## Credits and AI use
+
+I built Vartha independently. The app uses [SwiftUI](https://developer.apple.com/xcode/swiftui/), [AVFoundation](https://developer.apple.com/av-foundation/), [sherpa-onnx and its speaker examples](https://k2-fsa.github.io/sherpa/onnx/speaker-diarization/), [PyTorch](https://pytorch.org/), [NumPy](https://numpy.org/), [SentencePiece](https://github.com/google/sentencepiece) and [ONNX Runtime](https://onnxruntime.ai/). Thanks to AI4Bharat, the IndicConformer conversion contributors, the Gama team, NVIDIA, the Zipformer contributors, pyannote, 3D-Speaker and Google FLEURS. [Model sources and conversion credits](docs/build-mac.md#2-provision-the-models). Earlier experiments used [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and [whisper-rs](https://crates.io/crates/whisper-rs).
+
+**AI disclosure.** I used OpenAI Codex to help design the app, write and debug Swift, Python and Rust, compare speech models, run tests, prepare the walkthrough and write documentation. Vartha uses local speech models to transcribe Malayalam and English and estimate anonymous speaker groups. I used public FLEURS speech for Malayalam adaptation and testing. The walkthrough uses Mac-generated test voices. No participant audio was used for training.

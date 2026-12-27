@@ -1,6 +1,6 @@
 # Requirements and challenge traceability
 
-> For current challenge readiness use the [acceptance gate](../evidence/phase-01/gate.md). Local speech tests leave the packaged discussion, consent and novice setup requirements open.
+> The table below records the initial planning state. See the [Week 1 audit](week-1-review.md) for current documentation and proof. For current challenge readiness use the [acceptance gate](../evidence/phase-01/gate.md). Local speech tests leave the packaged discussion, consent and novice setup requirements open.
 
 Sources checked via read-only web access on 2026-12-26: [challenge](https://makerfaire.in/makewithmakey/challenges/1), [sprint guide](https://makerfaire.in/makewithmakey/guide), [program overview](https://makerfaire.in/makewithmakey), [submission entry](https://makerfaire.in/makewithmakey/submit). No account interaction or submission occurred. The matching organizer page confirms the supplied brief. The guide explicitly gives the year: **20 January 2027, 23:59 IST** (18:29 UTC), resolving the starter's inference.
 

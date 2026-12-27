@@ -43,3 +43,7 @@ On ten constructed pairs Full phrases reduced errors from 74 to 70 out of 263 wo
 ### Mixed 6 · 2026-12-27
 
 [Offline checks](mac-mixed6.json) · [Method and limits](../../docs/mac-evaluation.md). Private boundary control repaired with both originals retained. Reused constructed pairs still have 160 word edits in 557 words. The 144.48 s speaker test repeats public recordings and cannot establish diarization correctness or qualify as a real meeting. No product gate advances. No independent human conversational reference, novice setup timing, live group consent evidence, Windows proof or distribution approval.
+
+### Mixed 7 · 2026-12-27
+
+[Week 1 checklist](../../docs/week-1-review.md) · [Results](mac-mixed7.json). The two-voice synthetic test reproduced a merge with Auto. A known count of two recovered the expected sequence. The installed repeated public control matched Mixed 6 after narrowing the pause rule. No live group test or novice timing. Original code now has an MIT licence locally. Third-party review and other Phase 01 requirements remain open.

@@ -1,8 +1,14 @@
 # Vartha for Mac · Malayalam training trial
 
-## Current build · Vartha Mixed 6
+## Current build · Vartha Mixed 7
 
-For installation and use see the [user guide](../README.md). This is a local Phase 01 evaluation bundle. No public installer was listed by GitHub CLI at the 27 December check. The builder requires the existing Apple Silicon toolchain, standalone Python 3.12 environment, local models, adapted weights and spelling table. A checkout alone is insufficient. Run from the root of the provisioned Mac using a fresh build destination. The full builder copies dependencies, weights and code. Historical commands for prior names below refer to their respective revisions.
+[User guide](mac-guide.md) · [Build from source](build-mac.md) · [Week 1 checks](week-1-review.md)
+
+The new Speakers view shows turn numbers, audio replay and timestamps. The speaker picker defaults to Off. Auto estimates the number of voices, while 2–8 requests a known count. A wrong count can split or merge voices. If only one group is returned, pauses of at least 800 ms can separate editable sections. A broad pause rule made seven additional word errors on the long public control. It was dropped for multi-group recordings. Earlier builder and verification commands below refer to their historical revisions.
+
+## Previous build · Vartha Mixed 6
+
+For the current version see the [user guide](mac-guide.md). This is a local Phase 01 evaluation bundle. No public installer was listed by GitHub CLI at the 27 December check. The builder requires the existing Apple Silicon toolchain, standalone Python 3.12 environment, local models, adapted weights and spelling table. A checkout alone is insufficient. Run from the root of the provisioned Mac using a fresh build destination. The full builder copies dependencies, weights and code. Historical commands for prior names below refer to their respective revisions.
 
 ```sh
 .cache/bilingual/bin/python tools/mac/build.py
