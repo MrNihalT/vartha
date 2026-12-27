@@ -59,9 +59,16 @@ final class Job: @unchecked Sendable {
     let process = Process()
     func run(_ audio: Data, mode: String, adapted: Bool, spelling: Bool, consensus: Bool, speakerCount: Int = 0, show: @escaping (Segment)->Void) throws {
         let base = Bundle.main.resourceURL!
+        #if PUBLIC_PREVIEW
+        let decoder = "base", corrections = "raw"
+        process.environment = PreviewSetup.environment
+        process.executableURL = PreviewSetup.python
+        #else
+        let decoder = adapted ? "adapted" : "base", corrections = spelling ? "spell" : "raw"
         process.executableURL = base.appendingPathComponent("python/bin/python3.12")
+        #endif
         process.arguments = ["-I", "-B", base.appendingPathComponent("tools/mac/worker.py").path,
-                             mode, adapted ? "adapted" : "base", spelling ? "spell" : "raw", consensus ? "compare" : "single"] + (speakerCount == 0 ? [] : ["speakers","count=\(speakerCount)"])
+                             mode, decoder, corrections, consensus ? "compare" : "single"] + (speakerCount == 0 ? [] : ["speakers","count=\(speakerCount)"])
         process.currentDirectoryURL = base
         let input = Pipe(), output = Pipe()
         process.standardInput = input
@@ -666,9 +673,11 @@ struct Workspace: View {
                                 .toggleStyle(.switch)
                                 .help(malayalam ? "കൂടുതൽ സമയമെടുക്കാം. മാറ്റിയ ശേഷം വീണ്ടും പ്രവർത്തിപ്പിക്കുക." : "Slower. Run again after changing.")
                         }
+                        #if !PUBLIC_PREVIEW
                         Toggle(ui("Spelling"),isOn:$studio.spelling).toggleStyle(.switch)
                         Toggle(ui("Tuned Malayalam"),isOn:$studio.adapted)
                         .toggleStyle(.switch).help(ui("Compare the trained decoder with the original. Run again after switching."))
+                        #endif
                     }
                 }
             }.disabled(studio.busy || studio.recording || studio.waiting)
@@ -868,15 +877,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 struct Vartha: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
     @StateObject private var studio = Studio()
+    #if PUBLIC_PREVIEW
+    let windowName = "Vartha Preview"
+    #else
+    let windowName = "Vartha Mixed 7"
+    #endif
     var body: some Scene {
-        Window("Vartha Mixed 7",id:"main") {
-            Workspace(studio:studio)
+        Window(windowName,id:"main") {
+            Group {
+                #if PUBLIC_PREVIEW
+                PreviewRoot(studio:studio)
+                #else
+                Workspace(studio:studio)
+                #endif
+            }
                 .onDisappear { studio.clear() }
                 .onReceive(NotificationCenter.default.publisher(for:NSApplication.didHideNotification)) { _ in
                     studio.visibilityLost()
                 }
                 .onReceive(NotificationCenter.default.publisher(for:NSWindow.didMiniaturizeNotification)) { note in
-                    if (note.object as? NSWindow)?.title == "Vartha Mixed 7" { studio.visibilityLost() }
+                    if (note.object as? NSWindow)?.title == windowName { studio.visibilityLost() }
                 }
                 .onReceive(NotificationCenter.default.publisher(for:NSApplication.willTerminateNotification)) { _ in studio.clear() }
         }.defaultSize(width:940,height:780)

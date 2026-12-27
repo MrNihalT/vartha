@@ -1,5 +1,6 @@
 """CPU-only inference for the pinned Gama FastConformer/RNNT checkpoint."""
 import hashlib
+import os
 import re
 from pathlib import Path
 import tarfile
@@ -8,7 +9,7 @@ import torch
 from torch.nn import functional as F
 import sentencepiece
 
-MODEL = Path(__file__).resolve().parents[2] / "models/weights/gama/indic-streaming-stt.nemo"
+MODEL = Path(os.environ.get("VARTHA_DATA", Path(__file__).resolve().parents[2])) / "models/weights/gama/indic-streaming-stt.nemo"
 SHA256 = "1f0949f560f3e14b80b77fa0f483aa480ef23abecc198508b73e337fdad84eb0"
 
 

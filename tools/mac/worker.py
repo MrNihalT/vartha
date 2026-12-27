@@ -13,7 +13,7 @@ from consensus import compare
 from recover import prepare, select, uncertain, protect_script
 from seams import reconcile
 import speakers
-from server import ML, recognizer, sherpa_onnx
+from indic import ML, recognizer, sherpa_onnx
 
 
 ADAPTED = ML.parent/'indic-adapted'

@@ -614,3 +614,6 @@ Received HND-0059. Clean main f944990 matches origin/main, GitHub releases empty
 
 ## HND-0061 — 2026-12-27 06:21 IST — Phase 01 — Codex
 Start with RESUME.md then git status -sb. Main f944990 on entry. Private installation media created locally in dist only. Run `cd dist && shasum -a 256 -c Vartha-Mixed-7-macOS-arm64.dmg.sha256`. DMG 3289193230 bytes. See CHG-0073. Ejected after fresh-copy verification. Offline copy produced both scripts in 3 sections with 2 voice groups. No app code changed. Keep the installer, staging and models private. GitHub has no published installer. Phase 01 BLOCKED, required 1/10 optional 0/2. No external distribution or submission. Next obtain real group and independent setup evidence with appropriate consent.
+
+## HND-0062 — 2026-12-27 06:28 IST — Phase 01
+Received HND-0061. Clean main a308033, local Mixed 7 DMG over the GitHub release limit. Owner now explicitly requests a public GitHub Mac version. Preserve private weights, recordings and local DMG. Prepare a separate first-run download preview with verified public artifacts. No event submission or phase advance.

@@ -1,13 +1,14 @@
 """Ephemeral offline speaker turns. No names, profiles or embeddings are saved."""
 from collections import defaultdict
 import hashlib
+import os
 from pathlib import Path
 
 import numpy as np
 import sherpa_onnx as sherpa
 
 RATE = 16000
-WEIGHTS = Path(__file__).resolve().parents[2]/'models/weights/speakers'
+WEIGHTS = Path(os.environ.get("VARTHA_DATA", Path(__file__).resolve().parents[2]))/'models/weights/speakers'
 MODELS = {
     'model.onnx': '220ad67ca923bef2fa91f2390c786097bf305bceb5e261d4af67b38e938e1079',
     '3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx':

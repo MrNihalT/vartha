@@ -157,3 +157,6 @@ Limit extra long-pause cuts to recordings that produce one voice group. The wide
 
 ## DEC-0038 — 2026-12-27 06:16 IST — Phase 01
 Owner expressly cleared media/recorded.mov for public GitHub publication. Use one anchored exception and preserve all general video and recording exclusions. The silent original is separate from the guided MP4. This clearance does not cover replacement recordings, event permissions or any other material.
+
+## DEC-0039 — 2026-12-27 06:37 IST — Phase 01
+The owner requested the Mac version on GitHub after initially choosing local packaging. Publish a separate Apple Silicon prerelease. The 3,289,193,230-byte local Mixed 7 DMG exceeds the [GitHub asset limit](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) and contains local weights. Keep it private. Distribute only the code, icon, setup manifest, licence and instructions. Download the public runtime, packages and models from upstream only after a user action, verify them locally and run offline afterwards. Exclude the tuned decoder and spelling table. Preserve opt-in speaker grouping, consent, the Phase 01 block and all remaining validation requirements.

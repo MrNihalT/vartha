@@ -144,3 +144,5 @@ HND-0056. Add a conversation view, compare display and exports, build an isolate
 CHG-0070 · Mixed 7 built and review harness passed. Known count addressed the merged speaker fixture. Walkthrough and installed comparison pending.
 HND-0058 · 2026-12-27 06:16 IST. Plan to allow the approved MOV only, link it, verify privacy exclusions, commit, push and check GitHub.
 HND-0060 · Prepare a private local Mac DMG from the existing Mixed 7 app. Verify the image and a fresh copy offline. No distribution.
+HND-0062 · Plan a GitHub Mac preview with checksum-verified public components, a fresh setup test, offline smoke and public download verification. No private audio, weights or local training data in the release.
+CHG-0074 · Public-component setup and cancellation/retry passed on this Mac. Verify the fresh DMG copy, publish only the GitHub preview and check the anonymous link.

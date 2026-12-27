@@ -1,5 +1,6 @@
 """Local Malayalam/English speech lab. Keep independent decoders available for review."""
 import hashlib
+import os
 from difflib import SequenceMatcher
 from itertools import groupby
 from pathlib import Path
@@ -10,7 +11,7 @@ import sherpa_onnx
 
 from gama import Gama
 
-EN = Path(__file__).resolve().parents[2] / "models/weights/parakeet"
+EN = Path(os.environ.get("VARTHA_DATA", Path(__file__).resolve().parents[2])) / "models/weights/parakeet"
 
 
 def english_model(verifier=False):

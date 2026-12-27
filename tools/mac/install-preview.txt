@@ -1,0 +1,22 @@
+Vartha Preview 0.1.0 · Apple Silicon · macOS 14 or later
+
+1. Drag Vartha Preview to Applications, wait for the copy and eject this disk.
+2. Open Vartha Preview from Applications. This test build is ad-hoc signed
+   and has no Apple notarisation. If macOS blocks it, keep protections enabled.
+3. Choose Download & set up. Allow 8 GB of free space. Setup downloads about
+   3.6 GB from GitHub, PyPI and Hugging Face and checks SHA-256 digests.
+   After setup, you can transcribe offline. Use Retry setup after interruptions.
+4. Select Malayalam, English or both. Choose the speaker count if known.
+   Get everyone's agreement to recording and any speaker grouping. Keep the
+   red recording display visible. Stop if someone joins or withdraws consent.
+5. Replay and correct speaker guesses and words. Save text before closing.
+
+The public build uses the base models. The optional experimental Malayalam
+decoder and spelling table remain separate. Original code is under the MIT
+licence. Downloaded components retain their upstream terms.
+
+Guide and troubleshooting
+https://github.com/MrNihalT/vartha/blob/main/docs/mac-guide.md
+
+Sources and third-party credits
+https://github.com/MrNihalT/vartha/blob/main/docs/build-mac.md
