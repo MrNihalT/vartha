@@ -298,3 +298,6 @@ Source checkpoint 844f024. Corrected broad pause splitting (DEC-0037). Installed
 
 ## CHG-0072 — 2026-12-27 06:16 IST — Phase 01
 Added the owner-cleared original screen recording to media and linked it in README. Fixed the ignored-file cause with an exact .gitignore exception. Local checks verified a 70.41 s QuickTime file with one video track, zero audio tracks, valid documentation links and preserved ignores for other media. No application changes or gate changes.
+
+## CHG-0073 — 2026-12-27T06:21:00+05:30 — Phase 01 — Codex
+Owner requested local Mac installation media only. Created ignored dist/Vartha-Mixed-7-macOS-arm64.dmg and .sha256 alongside it. Used the verified local Mixed 7 app, Applications shortcut, install notes and original-code licence. hdiutil create/verify, shasum -a 256 -c, read-only mount, fresh ditto copy, eject, codesign --verify --strict and network-denied --check-speakers on the public bilingual control exited 0. macOS warned of hdiutil deprecations. No public download, live install test on another Mac, notarisation, upload or gate advancement.

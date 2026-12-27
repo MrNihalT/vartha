@@ -608,3 +608,9 @@ Received HND-0057. Verified local main and live origin/main 6d9b4b0. Owner pushe
 
 ## HND-0059 — 2026-12-27 06:16 IST — Phase 01 — Codex
 Read RESUME.md, git status -sb and git log -2 --oneline. Main at 6d9b4b0 on entry. Owner authorised adding media/recorded.mov and pushing this fix only. See CHG-0072. Verify the GitHub main tree against local HEAD and the video blob 656582da45b9c392787a80fdfcea63f1ab1686e1. Do not replace the tracked video with private footage. No application or model changes. Phase 00 passed, Phase 01 BLOCKED, required 1/10 optional 0/2. Real discussion, timed setup and other gates still open. No further publication authorised.
+
+## HND-0060 — 2026-12-27 06:19 IST — Phase 01
+Received HND-0059. Clean main f944990 matches origin/main, GitHub releases empty. Mixed 7 local signature verified. Owner requests Mac installation media locally only. No upload or release.
+
+## HND-0061 — 2026-12-27 06:21 IST — Phase 01 — Codex
+Start with RESUME.md then git status -sb. Main f944990 on entry. Private installation media created locally in dist only. Run `cd dist && shasum -a 256 -c Vartha-Mixed-7-macOS-arm64.dmg.sha256`. DMG 3289193230 bytes. See CHG-0073. Ejected after fresh-copy verification. Offline copy produced both scripts in 3 sections with 2 voice groups. No app code changed. Keep the installer, staging and models private. GitHub has no published installer. Phase 01 BLOCKED, required 1/10 optional 0/2. No external distribution or submission. Next obtain real group and independent setup evidence with appropriate consent.

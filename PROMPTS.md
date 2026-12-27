@@ -20,4 +20,4 @@ Read the full project docs and actual release tree. Verify every MUST HAVE indep
 
 ## 6. Continue the native Mac evaluation
 
-> Continue Vartha Phase 01 in /Users/nihalt/Documents/projects/vartha. Start with RESUME.md and AGENTS.md. Read CODEX.md, PROGRESS.md, DECISIONS.md, CHANGELOG.md and the latest HANDOFF.md entry (HND-0059 at transfer). Verify Git, preserve local changes and append a receipt. Focus on human-verified natural language switches and anonymous speaker turns. Do not record people or share audio, transcripts or model files. Stop at the Phase 01 gate.
+> Continue Vartha Phase 01 in /Users/nihalt/Documents/projects/vartha. Start with RESUME.md and AGENTS.md. Read CODEX.md, PROGRESS.md, DECISIONS.md, CHANGELOG.md and the latest HANDOFF.md entry (HND-0061 at transfer). Verify Git, preserve local changes and append a receipt. Focus on human-verified natural language switches and anonymous speaker turns. Do not record people or share audio, transcripts or model files. Stop at the Phase 01 gate.

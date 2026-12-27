@@ -1,12 +1,14 @@
 # Vartha · Phase 01 technical feasibility
 
-**BLOCKED** · Required 1/10 · Optional 0/2 · Updated 2026-12-27 06:16 IST
+**BLOCKED** · Required 1/10 · Optional 0/2 · Updated 2026-12-27 06:21 IST
 
-[Resume here](RESUME.md) · [Gate](evidence/phase-01/gate.md) · HND-0059 · DEC-0038 · CHG-0072
+[Resume here](RESUME.md) · [Gate](evidence/phase-01/gate.md) · HND-0061 · DEC-0038 · CHG-0073
 
 Main source checkpoint `844f024` builds the [Mixed 7 Mac preview](README.md). Installed separately beside Mixed 6 on this Mac. The owner pushed through 6d9b4b0.
 
 [Week 1 audit](docs/week-1-review.md) · [Mixed 7 checks](evidence/phase-01/mac-mixed7.json). Solo entry. MIT for original code. The README, synthetic demo and software images reached GitHub at 6d9b4b0. The owner approved the additional screen recording for public use. No event permissions changed or form submitted.
+
+**Local only** · The ignored Mixed 7 DMG and checksum in dist passed verification and offline file testing after a fresh copy on this Mac. No public installer URL.
 
 ## Next experiment
 
@@ -141,3 +143,4 @@ CHG-0068 · Corrected the gain regression and installed Mixed 6 separately. Fina
 HND-0056. Add a conversation view, compare display and exports, build an isolated Mac preview, make an offline software walkthrough with synthetic input, update the README and document open proof requirements. Keep consent and licensing choices explicit.
 CHG-0070 · Mixed 7 built and review harness passed. Known count addressed the merged speaker fixture. Walkthrough and installed comparison pending.
 HND-0058 · 2026-12-27 06:16 IST. Plan to allow the approved MOV only, link it, verify privacy exclusions, commit, push and check GitHub.
+HND-0060 · Prepare a private local Mac DMG from the existing Mixed 7 app. Verify the image and a fresh copy offline. No distribution.
