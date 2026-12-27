@@ -4,13 +4,15 @@
 
 Software for macOS · Independent maker [@MrNihalT](https://github.com/MrNihalT) · City withheld for privacy
 
-[Watch the 70-second walkthrough](media/vartha-demo.mp4) · [Install and use Vartha](docs/mac-guide.md) · [മലയാളത്തിൽ](docs/mac-guide.md#മലയാളത്തിൽ) · [Build from source](docs/build-mac.md)
+[Watch the screen recording](media/recorded.mov) · [Guided walkthrough](media/vartha-demo.mp4) · [Install and use Vartha](docs/mac-guide.md) · [മലയാളത്തിൽ](docs/mac-guide.md#മലയാളത്തിൽ) · [Build from source](docs/build-mac.md)
 
 ## The problem
 
 At a meetup, the person taking notes can miss a decision while trying to remember who said it. In Kerala, speakers often switch between Malayalam and English in the same sentence, which can leave gaps in the transcript. I built Vartha so an organiser can replay a turn, check the words and save a readable record on their own Mac.
 
 ## Demo
+
+[**Watch the original screen recording**](media/recorded.mov) · MOV · 1 min 10 s · Silent · [Download the video](https://raw.githubusercontent.com/MrNihalT/vartha/main/media/recorded.mov)
 
 [**Vartha Mixed 7 · MP4 · 1 min 10 s**](media/vartha-demo.mp4) shows the Mac app processing two synthetic English voices offline, correcting a speaker label and saving text. This silent walkthrough uses captures from an automated run. The input is 14.756 seconds long. Real participant recordings stay private.
 

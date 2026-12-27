@@ -154,3 +154,6 @@ Owner selected MIT for original work and confirmed solo entry. Use the public ma
 
 ## DEC-0037 — 2026-12-27 05:58 IST — Phase 01
 Limit extra long-pause cuts to recordings that produce one voice group. The wider rule produced 56 edits in 189 words on the repeated public control versus 49 after narrowing. Preserve this comparison in evidence/phase-01/mac-mixed7.json. Use a silent software walkthrough of actual offline inference with synthetic speech for README illustrations. Keep genuine participant and timed setup evidence outstanding. No publication or feature decision.
+
+## DEC-0038 — 2026-12-27 06:16 IST — Phase 01
+Owner expressly cleared media/recorded.mov for public GitHub publication. Use one anchored exception and preserve all general video and recording exclusions. The silent original is separate from the guided MP4. This clearance does not cover replacement recordings, event permissions or any other material.

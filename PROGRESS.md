@@ -1,12 +1,12 @@
 # Vartha · Phase 01 technical feasibility
 
-**BLOCKED** · Required 1/10 · Optional 0/2 · Updated 2026-12-27 05:58 IST
+**BLOCKED** · Required 1/10 · Optional 0/2 · Updated 2026-12-27 06:16 IST
 
-[Resume here](RESUME.md) · [Gate](evidence/phase-01/gate.md) · HND-0057 · DEC-0037 · CHG-0071
+[Resume here](RESUME.md) · [Gate](evidence/phase-01/gate.md) · HND-0059 · DEC-0038 · CHG-0072
 
-Main source checkpoint `844f024` builds the [Mixed 7 Mac preview](README.md). Installed separately beside Mixed 6 on this Mac. No public release or push.
+Main source checkpoint `844f024` builds the [Mixed 7 Mac preview](README.md). Installed separately beside Mixed 6 on this Mac. The owner pushed through 6d9b4b0.
 
-[Week 1 audit](docs/week-1-review.md) · [Mixed 7 checks](evidence/phase-01/mac-mixed7.json). Solo entry. MIT for original code. All README headings, 70-second silent synthetic demo and five software images are local. GitHub still showed 5999968 at the last public check. No permissions granted or form submitted.
+[Week 1 audit](docs/week-1-review.md) · [Mixed 7 checks](evidence/phase-01/mac-mixed7.json). Solo entry. MIT for original code. The README, synthetic demo and software images reached GitHub at 6d9b4b0. The owner approved the additional screen recording for public use. No event permissions changed or form submitted.
 
 ## Next experiment
 
@@ -140,3 +140,4 @@ CHG-0068 · Corrected the gain regression and installed Mixed 6 separately. Fina
 ## Plan — 2026-12-27 05:46 IST — Phase 01
 HND-0056. Add a conversation view, compare display and exports, build an isolated Mac preview, make an offline software walkthrough with synthetic input, update the README and document open proof requirements. Keep consent and licensing choices explicit.
 CHG-0070 · Mixed 7 built and review harness passed. Known count addressed the merged speaker fixture. Walkthrough and installed comparison pending.
+HND-0058 · 2026-12-27 06:16 IST. Plan to allow the approved MOV only, link it, verify privacy exclusions, commit, push and check GitHub.

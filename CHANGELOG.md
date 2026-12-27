@@ -295,3 +295,6 @@ DEC-0036. Added MIT LICENSE, Mixed 7 Mac view, known speaker count, corrected re
 
 ## CHG-0071 — 2026-12-27T05:58:00+05:30 — Phase 01 — Codex
 Source checkpoint 844f024. Corrected broad pause splitting (DEC-0037). Installed and launched Mixed 7. Direct replacement copy failed mid-copy. Staged a complete copy and verified it before and after moving it in place. Final offline public check, synthetic export, 54 Mac tests, 20 lab tests, 11 tooling tests, 8 Rust tests, Clippy, fmt, JS syntax, Swift review and local Markdown checks passed. Reworked README, added software media, licence, pinned Python package list, build guide, user guide, checklist and sanitized evidence. Video decoded all 560 frames without audio. No form changes, upload, push or real group evidence.
+
+## CHG-0072 — 2026-12-27 06:16 IST — Phase 01
+Added the owner-cleared original screen recording to media and linked it in README. Fixed the ignored-file cause with an exact .gitignore exception. Local checks verified a 70.41 s QuickTime file with one video track, zero audio tracks, valid documentation links and preserved ignores for other media. No application changes or gate changes.

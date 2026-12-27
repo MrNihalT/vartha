@@ -44,6 +44,8 @@ transcripts/
 *.webm
 *.mp4
 *.mov
+# Owner-approved Week 1 screen recording only.
+!/media/recorded.mov
 *.sqlite*
 *.db
 *.db-*

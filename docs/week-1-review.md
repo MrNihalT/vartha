@@ -2,7 +2,7 @@
 
 [Official documentation guide](https://makerfaire.in/makewithmakey/guide) · [Challenge](https://makerfaire.in/makewithmakey/challenges/1) · [Local README](../README.md)
 
-This audit covers the local files. The public repository still showed revision `5999968` on 27 December 2026 at the read-only check. Confirm that reviewers can open the revised README, demo and licence before marking the submission complete.
+This audit covers the local files. The public branch was verified at `6d9b4b0` before adding the [owner-approved recording](../media/recorded.mov). Confirm that reviewers can open the revised README, demo and licence before marking the submission complete.
 
 | README item | Local assessment |
 | --- | --- |
