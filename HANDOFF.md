@@ -617,3 +617,6 @@ Start with RESUME.md then git status -sb. Main f944990 on entry. Private install
 
 ## HND-0062 — 2026-12-27 06:28 IST — Phase 01
 Received HND-0061. Clean main a308033, local Mixed 7 DMG over the GitHub release limit. Owner now explicitly requests a public GitHub Mac version. Preserve private weights, recordings and local DMG. Prepare a separate first-run download preview with verified public artifacts. No event submission or phase advance.
+
+## HND-0063 — 2026-12-27 06:39 IST — Phase 01 — Codex
+Start with RESUME.md, git status -sb and git log -3 --oneline. Owner explicitly requested the Mac app on GitHub. Main was a308033 on entry. Preview implementation d9beb29, tagged release v0.1.0-preview.1 at 95f1dc4, then this tracking update. See DEC-0039 and CHG-0074–0076. The GitHub preview uses user-approved downloads from upstream. The private 3.29 GB Mixed 7 DMG stays local. Verify the public version with `gh release view v0.1.0-preview.1 --repo MrNihalT/vartha` and `cd dist && shasum -a 256 -c Vartha-macOS-arm64.dmg.sha256`. No need to republish. Preserve local models, apps and takes. No further publication or form submission authorised. The Mac preview is ad-hoc signed and lacks notarisation. Test on another Mac with protections enabled, then seek timed novice and consented real group evidence. Phase 00 passed. Phase 01 BLOCKED, required 1/10 optional 0/2.

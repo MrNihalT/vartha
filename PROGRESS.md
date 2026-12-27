@@ -1,14 +1,14 @@
 # Vartha · Phase 01 technical feasibility
 
-**BLOCKED** · Required 1/10 · Optional 0/2 · Updated 2026-12-27 06:21 IST
+**BLOCKED** · Required 1/10 · Optional 0/2 · Updated 2026-12-27 06:39 IST
 
-[Resume here](RESUME.md) · [Gate](evidence/phase-01/gate.md) · HND-0061 · DEC-0038 · CHG-0073
+[Resume here](RESUME.md) · [Gate](evidence/phase-01/gate.md) · HND-0063 · DEC-0039 · CHG-0076
 
-Main source checkpoint `844f024` builds the [Mixed 7 Mac preview](README.md). Installed separately beside Mixed 6 on this Mac. The owner pushed through 6d9b4b0.
+**[GitHub Mac preview](https://github.com/MrNihalT/vartha/releases/tag/v0.1.0-preview.1)** · Published from `95f1dc4`. Verified both anonymous asset downloads against the tested files. Apple Silicon and macOS 14+, ad-hoc signed, no Apple notarisation. First setup downloads and checks about 3.6 GB. The app then transcribes offline. See [setup guide](docs/mac-guide.md) and CHG-0074–0076.
 
-[Week 1 audit](docs/week-1-review.md) · [Mixed 7 checks](evidence/phase-01/mac-mixed7.json). Solo entry. MIT for original code. The README, synthetic demo and software images reached GitHub at 6d9b4b0. The owner approved the additional screen recording for public use. No event permissions changed or form submitted.
+**Local research build** · Mixed 7 from `844f024` and its full DMG remain private. Keep local models, spelling data, test controls and saved work separate from the public preview.
 
-**Local only** · The ignored Mixed 7 DMG and checksum in dist passed verification and offline file testing after a fresh copy on this Mac. No public installer URL.
+[Week 1 audit](docs/week-1-review.md) · [Mixed 7 checks](evidence/phase-01/mac-mixed7.json). Solo entry. MIT for original code. The owner approved the additional screen recording for public use. No event permissions changed or form submitted.
 
 ## Next experiment
 
@@ -16,7 +16,7 @@ Obtain independent natural references and turn boundaries for consented clips. C
 
 - [Evidence](evidence/phase-01/mac-mixed6.json) and [method](docs/mac-evaluation.md). Final reconciled 160/557 word edits versus 178/557 on 12 reused constructed pairs. Both had eight deletions. No 90% or real conversation accuracy claim.
 - Mixed 6 includes optional local speakers, manual labels, timestamps, recording warnings and WAV export. Speaker test on 144.48 s of repeated read speech produced three estimated groups. No real meeting, novice timing or live mic validation.
-- Mac tests 54, Swift review, lab tests 20, tooling tests 11, Rust tests 8, formatting, Clippy, JS syntax, local build and signature passed. Preserve ignored weights, caches, earlier builds and drafts.
+- Mac tests 58, Swift review, lab tests 20, tooling tests 11, Rust tests 8, formatting, Clippy, JS syntax, local build and signature passed. Preserve ignored weights, caches, earlier builds and drafts.
 
 ## Verified and remaining
 
@@ -32,7 +32,7 @@ Obtain independent natural references and turn boundaries for consented clips. C
 | 02 App foundation | NOT_STARTED | No Tauri UI |
 | 03 Recording/consent | NOT_STARTED | Development test only, product consent gate open |
 | 04 Offline transcription/editor | NOT_STARTED | Mac prototype only, product workflow pending |
-| 05 Distribution | NOT_STARTED | Local Mac app only, distribution pending |
+| 05 Distribution | NOT_STARTED | Phase 01 Mac preview published, full distribution validation pending |
 | 06 Real-world validation | NOT_STARTED | No packaged real120+sec/3+speaker or novice setup test |
 | 07 Reliability | NOT_STARTED | Installed cross-platform QA pending |
 | 07A LAN transcript sharing | NOT_STARTED | Specification only, required after00–07 pass |

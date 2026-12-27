@@ -307,3 +307,6 @@ Implemented DEC-0039. Added a clean Mac preview target, bilingual setup screen, 
 
 ## CHG-0075 — 2026-12-27 06:38 IST — Phase 01 — Codex
 Preview source d9beb29. Verified the 1,261,223-byte DMG, SHA-256 71092730c6bdca7988284725828ccc0709a5f6aa9f8063510b2f186e86a8209d. Inspected the app contents for weights, training data and machine-specific paths. Mounted read-only, copied the app, ejected and verified its ad-hoc signature. Network-denied checks passed for both languages together with speakers, English and Malayalam. Updated the README, build, user and review guides and included the rendered setup screen. Local links passed. No notarisation or independent device test.
+
+## CHG-0076 — 2026-12-27 06:39 IST — Phase 01 — Codex
+Published the owner-requested [Apple Silicon prerelease](https://github.com/MrNihalT/vartha/releases/tag/v0.1.0-preview.1) at 95f1dc4. GitHub listed exactly two uploaded assets. Anonymous requests returned HTTP 200 for the 1,261,223-byte DMG and its 89-byte SHA-256 file. Both matched local bytes, the checksum passed, the remote tag matched the commit and the public README included the direct link. No local models, recordings, private DMG or tuned data uploaded. No submission, signing purchase or gate change.

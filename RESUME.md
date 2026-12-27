@@ -1,10 +1,12 @@
-# Resume Vartha · HND-0061
+# Resume Vartha · HND-0063
 
-**Continue on this Mac.** Current Mac preview is **Vartha Mixed 7**, source checkpoint `844f024`. Models, the Python environment and private controls remain local. Keep all older apps, takes and drafts.
+**Continue on this Mac.** The local research app is **Vartha Mixed 7**, source checkpoint `844f024`. Models, the Python environment and private controls remain local. Keep all older apps, takes and drafts.
+
+**[GitHub prerelease](https://github.com/MrNihalT/vartha/releases/tag/v0.1.0-preview.1)** · The owner authorised the separate Mac preview from `95f1dc4`. The small DMG and SHA-256 file were verified anonymously. Keep the full local Mixed 7 image private. See [setup and limitations](docs/mac-guide.md). No further publication authorised.
 
 ## Paste into the next session
 
-> Continue Vartha Phase 01 in /Users/nihalt/Documents/projects/vartha. Start with RESUME.md and AGENTS.md. Read CODEX.md, PROGRESS.md, DECISIONS.md, CHANGELOG.md and the latest HANDOFF.md entry (HND-0061 at transfer). Verify Git, preserve local changes and append a receipt. Focus on human-verified natural language switches and anonymous speaker turns. Do not record people or share audio, transcripts or model files. Stop at the Phase 01 gate.
+> Continue Vartha Phase 01 in /Users/nihalt/Documents/projects/vartha. Start with RESUME.md and AGENTS.md. Read CODEX.md, PROGRESS.md, DECISIONS.md, CHANGELOG.md and the latest HANDOFF.md entry (HND-0063 at transfer). Verify Git, preserve local changes and append a receipt. Focus on human-verified natural language switches and anonymous speaker turns. Do not record people or share audio, transcripts or model files. Stop at the Phase 01 gate.
 
 ## Verify before editing
 
