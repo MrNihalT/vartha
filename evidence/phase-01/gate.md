@@ -39,3 +39,7 @@ On ten constructed pairs Full phrases reduced errors from 74 to 70 out of 263 wo
 ## Native Mac evaluation
 
 [Experiment](../../docs/mac-evaluation.md) · [Counts](mac-ml-v1.json). Offline file decoding worked on this host. Natural speech accuracy and the remaining gates are open.
+
+### Mixed 6 · 2026-12-27
+
+[Offline checks](mac-mixed6.json) · [Method and limits](../../docs/mac-evaluation.md). Private boundary control repaired with both originals retained. Reused constructed pairs still have 160 word edits in 557 words. The 144.48 s speaker test repeats public recordings and cannot establish diarization correctness or qualify as a real meeting. No product gate advances. No independent human conversational reference, novice setup timing, live group consent evidence, Windows proof or distribution approval.

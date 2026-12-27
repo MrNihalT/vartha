@@ -1,13 +1,43 @@
 # Vartha for Mac · Malayalam training trial
 
-## Current build · Vartha Mixed 5
+## Current build · Vartha Mixed 6
 
 For installation and use see the [user guide](../README.md). This is a local Phase 01 evaluation bundle. No public installer was listed by GitHub CLI at the 27 December check. The builder requires the existing Apple Silicon toolchain, standalone Python 3.12 environment, local models, adapted weights and spelling table. A checkout alone is insufficient. Run from the root of the provisioned Mac using a fresh build destination. The full builder copies dependencies, weights and code. Historical commands for prior names below refer to their respective revisions.
 
 ```sh
 .cache/bilingual/bin/python tools/mac/build.py
-codesign --verify --strict "dist/Vartha Mixed 5.app"
+codesign --verify --strict "dist/Vartha Mixed 6.app"
 ```
+
+### Mixed 6 checks
+
+The two additional local weights come from the [sherpa-onnx speaker models](https://k2-fsa.github.io/sherpa/onnx/speaker-diarization/models.html) and use the [offline Python API](https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/offline-speaker-diarization.py) with the existing sherpa-onnx 2.0.4. Before building, put the following files under ignored `models/weights/speakers/`. Use the digests in [speakers.py](../tools/mac/speakers.py) for the two ONNX files. Redistribution and dependencies still need review.
+
+- From the [segmentation archive](https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2) take model.onnx, LICENSE and README.md. Archive SHA-256 `24615ee884c897d9d2ba09bb4d30da6bb1b15e685065962db5b02e76e4996488`.
+- Keep the original filename for [3D-Speaker ERes2Net](https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx). No runtime download.
+
+Speaker detection defaults off. The worker verifies the weights and groups voices locally per job, using automatic clustering at threshold 0.8. Turn changes can move cuts. Sections retain continuous coverage, with short or uncertain turns left unlabelled or flagged for multiple voices. The numeric labels start in order of first appearance. These estimates need human correction. A missing or mismatched model falls back to manual labels. No profile persists. No claim of speaker accuracy, cross-session consistency or reliable recognition of rapid interruptions.
+
+Mixed mode tests an overlapping window of at most five seconds on either side only when a section starts with a Malayalam mark. A unique timed match to the stem between the same two neighbours allows the original suffix to rejoin. A Latin stem takes a hyphen and an independent vowel. The overlapping decode cannot substitute its own ending. The app keeps both originals together and includes 1.5 seconds of extra replay context on each side. Uncertain joins remain flagged. A separate filter checks sustained English text against two Malayalam-only readings, retaining the other draft. This can still drop English words. Robust gain uses median centering and the 99.9th percentile to handle an isolated peak. Only inference audio changes.
+
+Use the offline_python function below. Keep previous bundles installed. The comparison shares loaded recognizers between the Mixed 5 and 6 workers, using the original sectioning with speakers off. The bundle check runs the actual workers separately. Its optional --edge argument takes the authorized private control on this Mac with the local readtake helper. Never commit the input, raw results or temporary files.
+
+```sh
+offline_python -m unittest discover -s tools/mac
+offline_python tools/malayalam/check_mixed6.py 72 12
+offline_python tools/malayalam/check_bundle6.py --public
+sed '/^@main struct Launch/,$d' tools/mac/Vartha.swift > .cache/Studio6.swift
+swiftc -parse-as-library -module-cache-path .cache/swift-modules .cache/Studio6.swift tools/mac/ReviewCheck.swift -o .cache/review6
+.cache/review6
+```
+
+[Aggregate results](../evidence/phase-01/mac-mixed6.json) for reused FLEURS pairs 72–83 with speakers off. Initial word errors fell from 178/557 to 160/557 (31.96% to 28.73% WER), with 8 deletions in both. Three clips improved and nine were unchanged. A second run with broader gain changed only pair 76 and added one error. Final gain ignores ordinary peaks and requires a 10× outlier or median offset of at least 0.003 for an already audible section. All 36 prepared section inputs matched the initial run again and the affected pair scored 10/64 for both on rerun. The final aggregate uses that verification and the earlier full comparison. These are development regressions. All 84 eligible pairs have been used.
+
+The 42.453-second private control changed from one stranded mark to zero, with one reversible join at 35.76 s. The four time ranges stayed identical. Standalone English and Malayalam comparison outputs matched Mixed 5 exactly on this clip. The correct spoken ending is still unverified.
+
+The 28.44-second stress test attenuates public pair 0 to 72 PCM16 units and inserts one 32,000-unit sample. Word errors fell from 27 to 15 in 31 words. Deletions fell from 10 to 0. The constructed 144.48-second sequence uses public FLEURS pairs 0 and 1 in order A B A B A. With speakers enabled the bundle produced 13 contiguous sections, three anonymous groups and 49 edits in 189 reference words. This is repeated read speech, with no verified speaker ground truth. It cannot qualify as a real discussion.
+
+## Previous build · Vartha Mixed 5
 
 Mixed 5 keeps the single-language paths unchanged. In mixed mode it lifts low-amplitude sections with a varying energy envelope before the existing peak check. Constant inputs, steady noise and digital silence are excluded from amplification by level and variation tests. Variable noise can still be amplified. The extra pass costs more processing time. A new gap must agree with the joint reading, the adjacent words in a specialist reading and a shorter-window repeat. A stricter English check addresses sections partly rendered in Malayalam script. It must preserve all recognized English words in order, protect numbers and avoid overriding Malayalam supported by the joint and Malayalam readings. Changed drafts remain reversible in Review audio. An ear icon indicates sections to check, not proof of an error.
 

@@ -20,4 +20,4 @@ Read the full project docs and actual release tree. Verify every MUST HAVE indep
 
 ## 6. Continue the native Mac evaluation
 
-> Continue Vartha Phase 01 in /Users/nihalt/Documents/projects/vartha. Start with RESUME.md and AGENTS.md. Read CODEX.md, PROGRESS.md, DECISIONS.md, CHANGELOG.md and the latest HANDOFF.md entry (HND-0053 at transfer). Verify Git, preserve local changes and append a receipt. Fix the mixed Malayalam + English word split at 35.76 seconds in the existing 42.453-second sample. Compare against Mixed 5 offline, protect both single-language modes and keep private speech out of training and Git. Stop at the Phase 01 gate.
+> Continue Vartha Phase 01 in /Users/nihalt/Documents/projects/vartha. Start with RESUME.md and AGENTS.md. Read CODEX.md, PROGRESS.md, DECISIONS.md, CHANGELOG.md and the latest HANDOFF.md entry (HND-0055 at transfer). Verify Git, preserve local changes and append a receipt. Focus on human-verified natural language switches and anonymous speaker turns. Do not record people or share audio, transcripts or model files. Stop at the Phase 01 gate.

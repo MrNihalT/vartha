@@ -1,17 +1,18 @@
 # Vartha · Phase 01 technical feasibility
 
-**BLOCKED** · Required 1/10 · Optional 0/2 · Updated 2026-12-27 04:51 IST
+**BLOCKED** · Required 1/10 · Optional 0/2 · Updated 2026-12-27 05:42 IST
 
-[Resume here](RESUME.md) · [Gate](evidence/phase-01/gate.md) · HND-0053 · DEC-0033 · CHG-0065
+[Resume here](RESUME.md) · [Gate](evidence/phase-01/gate.md) · HND-0055 · DEC-0035 · CHG-0069
 
-Main at `fc973ef` includes Mixed 4. Preserve uncommitted Mixed 5 source, tests and updated [user guide](README.md). Mixed 5 is installed alongside earlier builds. There was no public GitHub release at the last check.
+Main source checkpoint `9617859` builds the [Mixed 6 Mac preview](README.md). Installed separately beside Mixed 5 on this Mac. No public release or push.
 
 ## Next experiment
 
-Fix the unresolved split at 35.76 s in the existing 42.453 s mixed sample. See [reproduction notes](RESUME.md#next-experiment). A local overlap probe ran but no boundary fix was made. The owner wants fewer missing words and over 90% accuracy. No independent conversational score yet.
+Obtain independent natural references and turn boundaries for consented clips. Compare speaker estimates and ASR with detection off and on. The original split at 35.76 s now has a reversible join. Human verification of that ending is outstanding.
 
-- 38 Python tests, Swift review checks, signature and installed quiet-audio replay passed. Mixed 5 transcribed three previously skipped quiet sections with 15 errors in 31 reference words.
-- Development pairs 60–71 improved on one pair. Final pairs 72–83 were unchanged at 178 edits in 557 words, including eight deletions. No broad accuracy gain established. Do not reuse these as unseen tests.
+- [Evidence](evidence/phase-01/mac-mixed6.json) and [method](docs/mac-evaluation.md). Final reconciled 160/557 word edits versus 178/557 on 12 reused constructed pairs. Both had eight deletions. No 90% or real conversation accuracy claim.
+- Mixed 6 includes optional local speakers, manual labels, timestamps, recording warnings and WAV export. Speaker test on 144.48 s of repeated read speech produced three estimated groups. No real meeting, novice timing or live mic validation.
+- Mac tests 51, Swift review, lab tests 20, tooling tests 11, Rust tests 8, formatting, Clippy, JS syntax, local build and signature passed. Preserve ignored weights, caches, earlier builds and drafts.
 
 ## Verified and remaining
 
@@ -127,3 +128,9 @@ CHG-0061 — three installed modes compared offline, initial automatic rule regr
 CHG-0062 — public pairs 48–59, 174 to 166 edits in 561 words. Verify exact installed specialist outputs and repeat earlier regressions.
 Plan 04:39 IST — compare omissions against Mixed 4, verify offline, update end-user README with truthful installation and recovery instructions. Gate still blocked.
 CHG-0064 — README updated, 6 focused tests passed. Validate the final build before transfer.
+
+## Plan — 2026-12-27 05:26 IST — Phase 01
+HND-0054. Compare Mixed 5 and a separate Mac evaluation build offline. Repair broken boundaries conservatively, test speaker labels and capture safeguards, rerun public and private checks without logging speech. Human references, novice setup, real group validation and Windows still missing.
+CHG-0066 · 50 Python tests passed. Installed verification, mixed comparison and reversible speaker review pending.
+CHG-0067 · Vartha Mixed 6 local build, boundary and both standalone modes checked. Real meeting and novice setup still unverified.
+CHG-0068 · Corrected the gain regression and installed Mixed 6 separately. Final installed checks running.

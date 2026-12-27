@@ -2,7 +2,7 @@
 
 Record a conversation or open an audio file, then review and save an editable transcript in **Malayalam, English, or both**. Vartha processes audio on your Mac. The app includes its speech models and works offline.
 
-**Current Mac preview · Vartha Mixed 5**
+**Current Mac preview · Vartha Mixed 6**
 
 This is an evaluation build. Mixed-language speech can lose words or use the wrong script. Check the audio before relying on a transcript, especially for names, numbers and decisions.
 
@@ -12,13 +12,13 @@ This is an evaluation build. Mixed-language speech can lose words or use the wro
 
 You need an **Apple Silicon Mac** (M-series), macOS 14 or later and about **4 GB** for the app, plus room for recordings. Testing so far covers the development Mac. Intel Macs and Windows do not have a verified build.
 
-**Already installed?** Open Finder, press **Shift–Command–G**, enter `~/Applications`, then open **Vartha Mixed 5**.
+**Already installed?** Open Finder, press **Shift–Command–G**, enter `~/Applications`, then open **Vartha Mixed 6**.
 
 **Have the complete app bundle?** Use these steps for a trusted preview copy.
 
 1. If you received a ZIP, double-click it to extract the app. Keep the app bundle intact.
 2. In Finder, choose **Go → Home**. Open **Applications** there, or create that folder if needed.
-3. Drag **Vartha Mixed 5.app** into that folder. Wait for the copy to finish, then double-click the app.
+3. Drag **Vartha Mixed 6.app** into that folder. Wait for the copy to finish, then double-click the app.
 4. Confirm you see the language selector and **Open audio**. The interface may start in Malayalam. Select **English** at the top to change the interface without changing the speech language.
 
 **Only have the GitHub source?** There is no public installer on [Releases](https://github.com/MrNihalT/vartha/releases) yet. GitHub’s **Download ZIP** contains source code and omits the speech models and runtime. A complete preview bundle is required for the steps above. Developers with the provisioned environment can use the [Mac build notes](docs/mac-evaluation.md).
@@ -37,25 +37,32 @@ Start with a short recording you have permission to use.
 
 For a first mixed transcript leave **Spelling** on, **Tuned Malayalam** off and **Extra review** off. The last option adds slower alternate readings for review. It does not switch the main transcript to a different mode.
 
+### Label a group conversation
+
+Turn on **Detect speakers** before recording or opening a file, with everyone’s agreement. This optional step groups similar voices on the Mac and adds timestamps. It can change where the app splits the audio. **Speaker 1**, **Speaker 2** and so on are guesses for this take. Check each turn, especially when people interrupt each other. Numbers can change on another run. Vartha doesn’t save a voice profile.
+
+For manual labels, leave detection off and choose **Add speaker** in **Review audio**. If you change the switch after transcription, save your edits before **Run again**.
+
 ### Open a recording
 
 Choose **Open audio**, select a WAV or M4A file up to 30 minutes long, and wait for **Draft ready**. The original file stays untouched. You can do this without microphone permission.
 
 ### Record a conversation
 
-1. Explain what will be recorded, who will see the transcript and how it will be kept. Get everyone’s agreement before checking the consent box.
-2. Select **Record** and allow microphone access if prompted. Keep the red recording indicator and timer visible to everyone.
-3. Select **Stop and transcribe** when finished, or immediately if anyone withdraws consent. Stop before 30 minutes.
-4. Let transcription finish before closing the app. Longer recordings can take several minutes.
+1. Explain what will be recorded, who will see the transcript and how it will be kept. Get everyone’s agreement before checking the consent box. Include speaker grouping if enabled.
+2. Select **Record** and allow microphone access if prompted. Keep the red recording panel and timer visible to everyone. The menu bar also shows **Vartha REC**. Watch for volume warnings. Hiding the app or minimizing its window stops the recording.
+3. Select **Stop and transcribe** when finished, or immediately if someone joins or withdraws consent. Stop before 30 minutes.
+4. Let transcription finish before closing the app. Longer recordings can take several minutes. **Cancel** stops transcription and keeps the audio open for another run.
 
 ## Check and save
 
 1. Open **Review audio** and play the time range you want to check. Start with any section marked **Check this section**. The app flags quiet audio, automatic changes and some possible omissions. It can still miss unflagged words.
-2. In mixed mode, compare the draft with **Malayalam only**, **English only** and any alternate reading. Identical or empty choices may be hidden. **Use for this section** changes just that time range. **Restore original** undoes that choice.
-3. Return to the editor and fix individual words. Once you edit manually, one-click replacements are disabled to protect your edits. You can still copy words from Review.
-4. Choose **Save text** to write a plain-text file, or **Copy** to put the transcript on the clipboard. Save before **Run again**, **Clear**, or closing the window.
+2. In mixed mode, compare the draft with **Malayalam only**, **English only** and any alternate reading. Identical or empty choices may be hidden. **Use for this section** selects that reading. **Restore original** undoes that choice. For a word joined across a cut, listen to both sides and use **Restore both readings** or **Rejoin word**. Changing the reading or speaker can split the word again.
+3. Use the menu next to each time range to assign a number, mark **Multiple voices**, or remove a label. **Reset label** returns to the original guess. Switch **Timestamps** on or off for the text file.
+4. Return to the editor and fix individual words. Once you edit manually, one-click replacements are disabled to protect your edits. You can still copy words from Review.
+5. Choose **Save text** to write a plain-text file, or **Copy** to put the transcript on the clipboard. Save before **Run again**, **Clear**, or closing the window.
 
-**Your microphone recording is temporary.** Save text exports words only. Clear and normal close remove the temporary take and discard the working draft. A forced quit can leave temporary audio behind. Run again replaces your edits. If you need to keep the original audio, import an authorized file you already have. Choose a private folder for exports and check whether it syncs to cloud storage.
+**Your microphone recording is temporary.** Save text exports words only. Clear and normal close remove the temporary take and discard the working draft. A forced quit can leave temporary audio behind. Run again replaces your edits. With everyone’s agreement, choose **Save audio** after transcription or cancellation to keep a separate WAV copy. Clearing the app leaves exported copies in place. Choose a private folder for exports and check whether it syncs to cloud storage.
 
 ## മലയാളത്തിൽ
 
@@ -63,7 +70,8 @@ Choose **Open audio**, select a WAV or M4A file up to 30 minutes long, and wait 
 2. രണ്ടു ഭാഷകളും ഇടകലർത്തി സംസാരിക്കുമ്പോൾ **മലയാളം + ഇംഗ്ലീഷ്** തിരഞ്ഞെടുക്കുക.
 3. **ഓഡിയോ തുറക്കുക** വഴി ഫയൽ തിരഞ്ഞെടുക്കാം. നേരിട്ട് റെക്കോർഡ് ചെയ്യാൻ എല്ലാവരുടെയും സമ്മതം വാങ്ങിയ ശേഷം **റെക്കോർഡ് ചെയ്യുക** അമർത്തുക.
 4. സംഭാഷണം കഴിഞ്ഞാൽ **നിർത്തി എഴുത്താക്കുക** അമർത്തുക. **കേട്ട് പരിശോധിക്കുക** വഴി ഓരോ ഭാഗവും കേട്ട് തിരുത്താം.
-5. ആപ്പ് അടയ്ക്കുന്നതിന് മുമ്പ് **സേവ് ചെയ്യുക** അമർത്തുക. എഴുത്ത് മാത്രമാണ് സേവ് ചെയ്യുന്നത്. മൈക്രോഫോണിലെ റെക്കോർഡിങ് താൽക്കാലികമാണ്.
+5. സംസാരിച്ചവരെ വേർതിരിക്കാൻ എല്ലാവരുടെയും സമ്മതത്തോടെ റെക്കോർഡിങ്ങിന് മുമ്പ് **സംസാരിക്കുന്നവരെ വേർതിരിക്കുക** ഓണാക്കാം. ആപ്പ് നൽകുന്ന നമ്പറുകൾ കേട്ട് പരിശോധിക്കുക. ഓരോ ഭാഗത്തെയും നമ്പർ മാറ്റാനും **സമയം ചേർക്കുക** തിരഞ്ഞെടുക്കാനും കഴിയും.
+6. ആപ്പ് അടയ്ക്കുന്നതിന് മുമ്പ് **സേവ് ചെയ്യുക** അമർത്തി എഴുത്ത് സൂക്ഷിക്കുക. റെക്കോർഡിങ് താൽക്കാലികമാണ്. എല്ലാവരുടെയും സമ്മതമുണ്ടെങ്കിൽ **ഓഡിയോ സേവ് ചെയ്യുക** വഴി ശബ്ദവും പ്രത്യേകം സൂക്ഷിക്കാം.
 
 ## Troubleshooting
 

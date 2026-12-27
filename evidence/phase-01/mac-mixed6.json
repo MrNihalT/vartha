@@ -1,0 +1,46 @@
+{
+  "phase": "01",
+  "build": "Vartha Mixed 6",
+  "source": "9617859",
+  "platform": "macOS arm64",
+  "network": "denied during inference",
+  "reference": "Reused FLEURS read speech with constructed language switches. No natural conversation or speaker accuracy claim.",
+  "mixed_regression": {
+    "pairs": [72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83],
+    "words": 557,
+    "speaker_detection": false,
+    "mixed5": {"errors": 178, "deletions": 8, "insertions": 33, "substitutions": 137},
+    "initial_script_and_join_pass": {"errors": 160, "deletions": 8, "insertions": 28, "substitutions": 124},
+    "intermediate_gain": {"errors": 161, "deletions": 9, "insertions": 27, "substitutions": 125},
+    "gain_recheck": "Only pair 76 changed inputs under intermediate gain. All 36 final section inputs matched initial pass. Repeated pair 76 returned 10 errors in 64 words for both builds.",
+    "final_reconciled": {"errors": 160, "deletions": 8, "insertions": 28, "substitutions": 124, "better_pairs": 3, "unchanged_pairs": 9, "worse_pairs": 0}
+  },
+  "private_boundary_control": {
+    "seconds": 42.453,
+    "cut_s": 35.76,
+    "leading_marks_before": 1,
+    "leading_marks_after": 0,
+    "same_time_ranges": 4,
+    "standalone_english_equal": true,
+    "standalone_malayalam_compare_equal": true,
+    "human_reference": false
+  },
+  "quiet_impulse": {
+    "words": 31,
+    "mixed5": {"errors": 27, "deletions": 10, "insertions": 0, "substitutions": 17},
+    "mixed6": {"errors": 15, "deletions": 0, "insertions": 4, "substitutions": 11}
+  },
+  "public_repeated_pairs": {
+    "sequence": [0, 1, 0, 1, 0],
+    "seconds": 144.48,
+    "speaker_detection": true,
+    "estimated_groups": 3,
+    "sections": 13,
+    "words": 189,
+    "errors": 49,
+    "deletions": 0,
+    "insertions": 16,
+    "substitutions": 33,
+    "real_discussion": false
+  }
+}

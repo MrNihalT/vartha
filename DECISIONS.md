@@ -142,3 +142,9 @@ Extend DEC-0031. Use both specialists for sustained switches around verified pau
 
 ## DEC-0033 — 2026-12-27 04:51 IST — Phase 01
 Extend DEC-0032 with quiet-speech recovery, corroborated gap checks and visible review flags. Preserve older readings. Keep Mixed 5 as a local evaluation build. The final public comparison was neutral. The cross-boundary diagnosis is unresolved and requires a separate experiment. No release or gate change.
+
+## DEC-0034 — 2026-12-27T05:30:00+05:30 — Phase 01 — Codex
+Extend DEC-0033 in a separate Mac evaluation build. A timed mixed window with both neighbouring anchors can support a stranded vowel join. Preserve the original sounds and both drafts because the suffix itself can differ. Guard unsupported English against two Malayalam readings. Test quiet AC signal despite isolated peaks. For requested speaker labels, use opt-in anonymous per-job grouping with local sherpa-onnx 2.0.4 and manual correction, no identity lookup, persistent profile or publishing. Separate speaker-based cuts can affect text. See docs/mac-evaluation.md. Revisit with annotated natural speech, licensing and setup evidence. No gate change.
+
+## DEC-0035 — 2026-12-27T05:41:00+05:30 — Phase 01 — Codex
+Narrow DEC-0034. Pair 76 regressed after indiscriminately lifting already audible low peaks. Preserve the prior route unless the peak is at least ten times the robust level or the median offset reaches 0.003. The rerun restored parity. See docs/mac-evaluation.md. Reassess with quiet-room speech and varied microphones. Speaker detection remains opt-in because it changes cuts and requires participant agreement.
